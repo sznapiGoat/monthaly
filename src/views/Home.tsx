@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HallCard, RealizationCard } from "@/components/Cards";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
-import { HeroSlideshow } from "@/components/HeroSlideshow";
+import { HeroPrumysl } from "@/components/HeroPrumysl";
 import { Testimonials } from "@/components/Testimonials";
 import { getContent } from "@/lib/content";
 import { testimonials } from "@/lib/data";
@@ -74,11 +74,11 @@ export function Home({ lang }: { lang: Lang }) {
     <>
       {/* Hero */}
       <section id="hero" className="relative isolate overflow-clip bg-night pt-[72px] text-white">
-        <HeroSlideshow lang={lang} />
+        <HeroPrumysl lang={lang} />
 
         <div className={`${container} flex min-h-[calc(100dvh-72px-64px)] flex-col justify-center py-16 md:min-h-[620px] lg:min-h-[680px]`}>
           <div className="max-w-[980px] [text-shadow:0_1px_2px_rgb(22_26_45/0.35),0_2px_28px_rgb(22_26_45/0.6)]">
-            <h1 className="font-display">
+            <h1 className="hero-in font-display">
               <span className="block text-[49px] leading-[0.93] sm:text-[67px] lg:text-[78px]">
                 Montované haly <br className="max-[379px]:hidden lg:hidden" />
                 <span className="whitespace-nowrap">{t("na míru.", "na mieru.")}</span>
@@ -87,13 +87,13 @@ export function Home({ lang }: { lang: Lang }) {
                 {t("Od návrhu po montáž.", "Od návrhu po montáž.")}
               </span>
             </h1>
-            <p className="mt-7 max-w-[540px] text-[18px] leading-relaxed text-white/85">
+            <p className="hero-in mt-7 max-w-[540px] text-[18px] leading-relaxed text-white/85 [animation-delay:120ms]">
               {t(
                 "Jakýkoli rozměr, přesně podle vašeho provozu a bez kompromisů. Vlastní projektanti a montáž, kalkulaci pošleme do několika dnů.",
                 "Akýkoľvek rozmer, presne podľa vašej prevádzky a bez kompromisov. Vlastní projektanti a montáž, kalkuláciu pošleme do niekoľkých dní.",
               )}
             </p>
-            <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+            <div className="hero-in mt-9 flex flex-col items-start gap-5 [animation-delay:240ms] sm:flex-row sm:items-center sm:gap-8">
               <Link href={l("/poptavka")} className={btn.primary}>
                 {t("Nezávazná poptávka", "Nezáväzný dopyt")}
               </Link>

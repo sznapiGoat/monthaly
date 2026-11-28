@@ -129,3 +129,28 @@ details > summary::-webkit-details-marker {
 dialog::backdrop {
   background: rgb(22 26 45 / 0.92);
 }
+
+/* Koncept hero Průmysl: nástup textu (nadpis, odstavec, tlačítka, razítko po sobě), video se rozsvítí přes poster. */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-in {
+  animation: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hero-video-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.hero-video-in {
+  animation: hero-video-in 1.2s ease-out both;
+}
+.hero-grain {
+  opacity: 0.05;
+  pointer-events: none;
+  background-size: 128px 128px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in, .hero-video-in { animation: none; }
+}
