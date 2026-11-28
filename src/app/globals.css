@@ -154,3 +154,49 @@ dialog::backdrop {
 @media (prefers-reduced-motion: reduce) {
   .hero-in, .hero-video-in { animation: none; }
 }
+
+/* Koncept Výkres → hala: linky se nakreslí, objeví se kóty, pak pod výkresem fotka. */
+.vk-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: vk-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes vk-draw { to { stroke-dashoffset: 0; } }
+.vk-fade { opacity: 0; animation: vk-fade 0.6s ease-out forwards; }
+@keyframes vk-fade { to { opacity: 1; } }
+.vk-photo { opacity: 0; animation: vk-photo 1.6s ease-out 2.8s forwards, vk-breathe 24s ease-in-out 4.4s infinite alternate; }
+@keyframes vk-photo { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+@keyframes vk-breathe { from { transform: none; } to { transform: scale(1.04); } }
+.vk-drawing { animation: vk-dim 1.2s ease-out 3.4s forwards; }
+@keyframes vk-dim { to { opacity: 0.6; } }
+
+/* Koncept Mapa: kruh kolem aktivní realizace, vodicí čára, štítek a karta. */
+.map-ping { animation: map-ping 1.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes map-ping { from { transform: scale(0.3); opacity: 1; } to { transform: scale(1); opacity: 0.35; } }
+.map-leader { stroke-dasharray: 1; stroke-dashoffset: 1; animation: vk-draw 0.5s ease-out 0.15s forwards; }
+.map-label, .map-card { animation: hero-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both; }
+
+/* Koncept Živá fotka: obloha pomalu pluje, vrstvy se posouvají podle --mx, --my a scrollu (--sc). */
+.foto-25d { --mx: 0; --my: 0; --sc: 0; }
+.foto-sky {
+  transform: translate3d(calc(var(--mx) * -10px), calc(var(--my) * -6px), 0) scale(calc(1.15 + var(--sc) * 0.02));
+  will-change: transform;
+}
+.foto-drift { animation: foto-drift 48s ease-in-out infinite alternate; will-change: transform; }
+@keyframes foto-drift { from { transform: translate3d(-3%, 0, 0); } to { transform: translate3d(3%, 0, 0); } }
+.foto-fg {
+  transform: translate3d(calc(var(--mx) * -22px), calc(var(--my) * -10px), 0) scale(calc(1.06 + var(--sc) * 0.08));
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vk-line { animation: none; stroke-dashoffset: 0; }
+  .vk-fade, .vk-photo { animation: none; opacity: 1; }
+  .vk-drawing { animation: none; opacity: 0.6; }
+  .map-ping, .map-leader, .map-label, .map-card { animation: none; stroke-dashoffset: 0; }
+  .foto-drift { animation: none; }
+}
+/* Skryté hrany jsou vidět jen na výkresu, s fotkou zmizí. */
+.vk-hidden { opacity: 0; animation: vk-fade 0.6s ease-out 1.7s forwards, vk-out 0.8s ease-out 2.9s forwards; }
+@keyframes vk-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .vk-hidden { animation: none; opacity: 0; } }

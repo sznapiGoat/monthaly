@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HallCard, RealizationCard } from "@/components/Cards";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
-import { HeroPrumysl } from "@/components/HeroPrumysl";
+import { HeroConcept } from "@/components/hero/HeroConcept";
 import { Testimonials } from "@/components/Testimonials";
 import { getContent } from "@/lib/content";
 import { testimonials } from "@/lib/data";
@@ -66,6 +66,20 @@ export function Home({ lang }: { lang: Lang }) {
     },
   };
 
+  // Koncepty hero dostávají jen výtah z realizací, ne celá data.
+  const heroRealizations = realizations.map((r) => ({
+    slug: r.slug,
+    place: r.place,
+    title: r.title,
+    areaM2: r.areaM2,
+    dimensions: r.dimensions,
+    year: r.year,
+    assemblyDays: r.assemblyDays,
+    coords: r.coords,
+    photo: r.photos[0].src,
+    country: r.country,
+  }));
+
   const featured = ["skladova-hala-lhotka-nad-becvou", "sportovni-hala-brno", "skladove-haly-mosnov"].map((s) => getRealization(s)!);
   // Pod třemi hlavními jen výběr, celý seznam je na stránce Realizace.
   const rest = realizations.filter((r) => !featured.some((f) => f.slug === r.slug)).slice(0, 8);
@@ -74,35 +88,7 @@ export function Home({ lang }: { lang: Lang }) {
     <>
       {/* Hero */}
       <section id="hero" className="relative isolate overflow-clip bg-night pt-[72px] text-white">
-        <HeroPrumysl lang={lang} />
-
-        <div className={`${container} flex min-h-[calc(100dvh-72px-64px)] flex-col justify-center py-16 md:min-h-[620px] lg:min-h-[680px]`}>
-          <div className="max-w-[980px] [text-shadow:0_1px_2px_rgb(22_26_45/0.35),0_2px_28px_rgb(22_26_45/0.6)]">
-            <h1 className="hero-in font-display">
-              <span className="block text-[49px] leading-[0.93] sm:text-[67px] lg:text-[78px]">
-                Montované haly <br className="max-[379px]:hidden lg:hidden" />
-                <span className="whitespace-nowrap">{t("na míru.", "na mieru.")}</span>
-              </span>
-              <span className="mt-2 block text-[31px] leading-[0.99] text-white/90 sm:text-[42px] lg:text-[49px]">
-                {t("Od návrhu po montáž.", "Od návrhu po montáž.")}
-              </span>
-            </h1>
-            <p className="hero-in mt-7 max-w-[540px] text-[18px] leading-relaxed text-white/85 [animation-delay:120ms]">
-              {t(
-                "Jakýkoli rozměr, přesně podle vašeho provozu a bez kompromisů. Vlastní projektanti a montáž, kalkulaci pošleme do několika dnů.",
-                "Akýkoľvek rozmer, presne podľa vašej prevádzky a bez kompromisov. Vlastní projektanti a montáž, kalkuláciu pošleme do niekoľkých dní.",
-              )}
-            </p>
-            <div className="hero-in mt-9 flex flex-col items-start gap-5 [animation-delay:240ms] sm:flex-row sm:items-center sm:gap-8">
-              <Link href={l("/poptavka")} className={btn.primary}>
-                {t("Nezávazná poptávka", "Nezáväzný dopyt")}
-              </Link>
-              <Link href={l("/realizace")} className="py-2 text-[15px] font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white">
-                {t("Prohlédnout realizace", "Pozrieť realizácie")}
-              </Link>
-            </div>
-          </div>
-        </div>
+        <HeroConcept lang={lang} realizations={heroRealizations} />
 
         <div className="border-t border-white/15 bg-night/80">
           <ul className={`${container} grid text-[14px] sm:grid-cols-3 sm:text-[15px]`}>

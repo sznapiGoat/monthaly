@@ -32,6 +32,11 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
   const stepNames = t(["Využití haly", "Vaše představa", "Kontakt"], ["Využitie haly", "Vaša predstava", "Kontakt"]);
   const getHall = (slug: string) => halls.find((h) => h.slug === slug);
   const params = useSearchParams();
+  // Rozměry z 3D modelu na úvodní stránce (?sirka=20&delka=30&vyska=6), jen rozumná čísla.
+  const dim = (v: string | null) => {
+    const n = Number(v?.replace(",", "."));
+    return n > 0 && n <= 300 ? String(v).replace(".", ",") : "";
+  };
   const [q, setQ] = useState<QuoteInput>(() => {
     const typ = params.get("typ");
     const empty = emptyQuote(lang);
@@ -40,6 +45,9 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
       typ: typ && getHall(typ) ? typ : empty.typ,
       zamer: params.get("zamer") === "pronajem" ? purposes[1] : empty.zamer,
       realizace: params.get("realizace")?.slice(0, 160) ?? "",
+      sirka: dim(params.get("sirka")),
+      delka: dim(params.get("delka")),
+      vyska: dim(params.get("vyska")),
     };
   });
   const [step, setStep] = useState(0);
