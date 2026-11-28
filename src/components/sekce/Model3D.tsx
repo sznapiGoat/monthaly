@@ -2,10 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { localize, pick } from "@/lib/i18n";
-import { HeroText, SplitLayout } from "./HeroText";
+import { localize, pick, type Lang } from "@/lib/i18n";
 import { Sheet } from "./Sheet";
-import type { HeroProps } from "./types";
 
 // 3D model ocelové konstrukce kreslený do canvasu (bez knihoven): rámy po 5 m, vaznice, ztužidla.
 // Rozměry z posuvníků jdou do poptávky. Orientační model, ne statický návrh.
@@ -26,30 +24,89 @@ function segments({ w, l, h }: Dims) {
   const brace: [V3, V3][] = [];
   for (let i = 0; i <= bays; i++) {
     const z = z0 + i * 5;
-    frame.push([[-x, 0, z], [-x, h, z]], [[x, 0, z], [x, h, z]], [[-x, h, z], [0, hr, z]], [[x, h, z], [0, hr, z]]);
+    frame.push(
+      [
+        [-x, 0, z],
+        [-x, h, z],
+      ],
+      [
+        [x, 0, z],
+        [x, h, z],
+      ],
+      [
+        [-x, h, z],
+        [0, hr, z],
+      ],
+      [
+        [x, h, z],
+        [0, hr, z],
+      ],
+    );
   }
   const zl = z0 + bays * 5;
   for (const [a, b] of [
-    [[-x, h], [-x, h]],
-    [[x, h], [x, h]],
-    [[0, hr], [0, hr]],
-    [[-x / 2, (h + hr) / 2], [-x / 2, (h + hr) / 2]],
-    [[x / 2, (h + hr) / 2], [x / 2, (h + hr) / 2]],
-    [[-x, h / 2], [-x, h / 2]],
-    [[x, h / 2], [x, h / 2]],
+    [
+      [-x, h],
+      [-x, h],
+    ],
+    [
+      [x, h],
+      [x, h],
+    ],
+    [
+      [0, hr],
+      [0, hr],
+    ],
+    [
+      [-x / 2, (h + hr) / 2],
+      [-x / 2, (h + hr) / 2],
+    ],
+    [
+      [x / 2, (h + hr) / 2],
+      [x / 2, (h + hr) / 2],
+    ],
+    [
+      [-x, h / 2],
+      [-x, h / 2],
+    ],
+    [
+      [x, h / 2],
+      [x, h / 2],
+    ],
   ] as [number, number][][])
-    longi.push([[a[0], a[1], z0], [b[0], b[1], zl]]);
+    longi.push([
+      [a[0], a[1], z0],
+      [b[0], b[1], zl],
+    ]);
   // Ztužidla v krajních polích stěn a střechy.
   for (const zs of [z0, zl - 5]) {
     for (const s of [-1, 1]) {
-      brace.push([[s * x, 0, zs], [s * x, h, zs + 5]], [[s * x, h, zs], [s * x, 0, zs + 5]]);
-      brace.push([[s * x, h, zs], [0, hr, zs + 5]], [[0, hr, zs], [s * x, h, zs + 5]]);
+      brace.push(
+        [
+          [s * x, 0, zs],
+          [s * x, h, zs + 5],
+        ],
+        [
+          [s * x, h, zs],
+          [s * x, 0, zs + 5],
+        ],
+      );
+      brace.push(
+        [
+          [s * x, h, zs],
+          [0, hr, zs + 5],
+        ],
+        [
+          [0, hr, zs],
+          [s * x, h, zs + 5],
+        ],
+      );
     }
   }
   return { frame, longi, brace, hr, bays };
 }
 
-export function HeroModel({ lang }: HeroProps) {
+export function Model3D({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const [dims, setDims] = useState<Dims>({ w: 20, l: 30, h: 6 });
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -65,7 +122,12 @@ export function HeroModel({ lang }: HeroProps) {
     const cv = canvas.current!;
     const ctx = cv.getContext("2d")!;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let W = 0, H = 0, yaw = -0.7, raf = 0, visible = true, last = 0;
+    let W = 0,
+      H = 0,
+      yaw = -0.7,
+      raf = 0,
+      visible = true,
+      last = 0;
     let drag: { x: number; yaw: number } | null = null;
     let idleUntil = 0;
 
@@ -81,7 +143,10 @@ export function HeroModel({ lang }: HeroProps) {
     const draw = () => {
       const dm = dimsRef.current;
       const { frame, longi, brace, hr } = segments(dm);
-      const cy = Math.cos(yaw), sy = Math.sin(yaw), ct = Math.cos(TILT), st = Math.sin(TILT);
+      const cy = Math.cos(yaw),
+        sy = Math.sin(yaw),
+        ct = Math.cos(TILT),
+        st = Math.sin(TILT);
       const focal = Math.min(W, H * 1.3) * 1.75;
       const midY = hr / 2;
       const dist = Math.max(DIST, 2.1 * Math.hypot(dm.w, dm.l, hr));
@@ -100,10 +165,14 @@ export function HeroModel({ lang }: HeroProps) {
       ctx.strokeStyle = "rgba(143,214,255,0.10)";
       ctx.beginPath();
       for (let g = -35; g <= 35; g += 5) {
-        let a = proj([g, 0, -35]), b = proj([g, 0, 35]);
-        ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
-        a = proj([-35, 0, g]); b = proj([35, 0, g]);
-        ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+        let a = proj([g, 0, -35]),
+          b = proj([g, 0, 35]);
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+        a = proj([-35, 0, g]);
+        b = proj([35, 0, g]);
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
       }
       ctx.stroke();
 
@@ -112,7 +181,8 @@ export function HeroModel({ lang }: HeroProps) {
         ctx.lineWidth = width;
         ctx.beginPath();
         for (const [a, b] of segs) {
-          const p = proj(a), q = proj(b);
+          const p = proj(a),
+            q = proj(b);
           ctx.moveTo(p[0], p[1]);
           ctx.lineTo(q[0], q[1]);
         }
@@ -123,18 +193,22 @@ export function HeroModel({ lang }: HeroProps) {
       line(frame, "#1bafff", 1.8);
 
       // Kóty a člověk pro měřítko (1,8 m) u předního rohu.
-      const x = dm.w / 2, z0 = -dm.l / 2, zl = z0 + Math.round(dm.l / 5) * 5;
+      const x = dm.w / 2,
+        z0 = -dm.l / 2,
+        zl = z0 + Math.round(dm.l / 5) * 5;
       ctx.font = "600 12px ui-monospace, monospace";
       ctx.fillStyle = "rgba(255,255,255,0.85)";
       ctx.textAlign = "center";
       const label = (a: V3, b: V3, text: string, dy = 0) => {
-        const p = proj(a), q = proj(b);
+        const p = proj(a),
+          q = proj(b);
         ctx.fillText(text, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2 + dy);
       };
       label([-x, 0, z0], [x, 0, z0], `${dm.w} m`, 18);
       label([x, 0, z0], [x, 0, zl], `${dm.l} m`, 18);
       label([-x, 0, z0], [-x, dm.h, z0], `${dm.h} m`);
-      const m0 = proj([x + 2, 0, z0 - 2]), m1 = proj([x + 2, 1.8, z0 - 2]);
+      const m0 = proj([x + 2, 0, z0 - 2]),
+        m1 = proj([x + 2, 1.8, z0 - 2]);
       ctx.strokeStyle = "rgba(255,255,255,0.8)";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
@@ -173,7 +247,10 @@ export function HeroModel({ lang }: HeroProps) {
     };
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
     io.observe(cv);
-    const onResize = () => { size(); draw(); };
+    const onResize = () => {
+      size();
+      draw();
+    };
     window.addEventListener("resize", onResize);
     cv.addEventListener("pointerdown", down);
     cv.addEventListener("pointermove", move);
@@ -181,7 +258,10 @@ export function HeroModel({ lang }: HeroProps) {
     cv.addEventListener("pointercancel", up);
     size();
     draw();
-    raf = requestAnimationFrame((n) => { last = n; loop(n); });
+    raf = requestAnimationFrame((n) => {
+      last = n;
+      loop(n);
+    });
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
@@ -212,48 +292,41 @@ export function HeroModel({ lang }: HeroProps) {
   );
 
   return (
-    <SplitLayout text={<HeroText lang={lang} split />}>
-      <Sheet
-        stamp={
-          <div className="grid gap-4 p-4 sm:grid-cols-[1fr_auto] sm:items-end">
-            <div className="grid gap-1.5 text-[13px]">
-              {slider("w", t("Šířka", "Šírka"), 10, 40, 1)}
-              {slider("l", t("Délka", "Dĺžka"), 15, 60, 5)}
-              {slider("h", t("Výška", "Výška"), 4, 10, 0.5)}
-            </div>
-            <div className="flex flex-col items-start gap-2 sm:items-end">
-              <div className="text-[13px] text-white/60">
-                {t("Plocha", "Plocha")}{" "}
-                <span className="font-mono text-[18px] font-semibold tabular-nums text-white">
-                  {(dims.w * lRounded).toLocaleString("cs-CZ")} m²
-                </span>
-              </div>
-              <Link
-                href={href}
-                className="inline-flex items-center gap-2 rounded-md bg-azure px-4 py-2.5 text-[14px] font-semibold text-night transition-colors hover:bg-azure-soft"
-              >
-                {t("Poptat tuto halu", "Dopytovať túto halu")} →
-              </Link>
-            </div>
-            <p className="text-[11px] text-white/45 sm:col-span-2">
-              {t(
-                "Orientační model. Konstrukci navrhne projektant podle zatížení v místě stavby. Model otočíte tažením.",
-                "Orientačný model. Konštrukciu navrhne projektant podľa zaťaženia v mieste stavby. Model otočíte ťahaním.",
-              )}
-            </p>
+    <Sheet
+      stamp={
+        <div className="grid gap-4 p-4 sm:grid-cols-[1fr_auto] sm:items-end">
+          <div className="grid gap-1.5 text-[13px]">
+            {slider("w", t("Šířka", "Šírka"), 10, 40, 1)}
+            {slider("l", t("Délka", "Dĺžka"), 15, 60, 5)}
+            {slider("h", t("Výška", "Výška"), 4, 10, 0.5)}
           </div>
-        }
-      >
-        <canvas
-          ref={canvas}
-          className="block aspect-[16/10] w-full cursor-grab touch-pan-y active:cursor-grabbing"
-          aria-label={t(
-            `3D model haly ${dims.w} × ${lRounded} × ${dims.h} m`,
-            `3D model haly ${dims.w} × ${lRounded} × ${dims.h} m`,
-          )}
-          role="img"
-        />
-      </Sheet>
-    </SplitLayout>
+          <div className="flex flex-col items-start gap-2 sm:items-end">
+            <div className="text-[13px] text-white/60">
+              {t("Plocha", "Plocha")}{" "}
+              <span className="font-mono text-[18px] font-semibold tabular-nums text-white">{(dims.w * lRounded).toLocaleString("cs-CZ")} m²</span>
+            </div>
+            <Link
+              href={href}
+              className="inline-flex items-center gap-2 rounded-md bg-azure px-4 py-2.5 text-[14px] font-semibold text-night transition-colors hover:bg-azure-soft"
+            >
+              {t("Poptat tuto halu", "Dopytovať túto halu")} →
+            </Link>
+          </div>
+          <p className="text-[11px] text-white/45 sm:col-span-2">
+            {t(
+              "Orientační model. Konstrukci navrhne projektant podle zatížení v místě stavby. Model otočíte tažením.",
+              "Orientačný model. Konštrukciu navrhne projektant podľa zaťaženia v mieste stavby. Model otočíte ťahaním.",
+            )}
+          </p>
+        </div>
+      }
+    >
+      <canvas
+        ref={canvas}
+        className="block aspect-[16/10] w-full cursor-grab touch-pan-y active:cursor-grabbing"
+        aria-label={t(`3D model haly ${dims.w} × ${lRounded} × ${dims.h} m`, `3D model haly ${dims.w} × ${lRounded} × ${dims.h} m`)}
+        role="img"
+      />
+    </Sheet>
   );
 }

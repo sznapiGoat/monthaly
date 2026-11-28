@@ -3,7 +3,12 @@ import Link from "next/link";
 import { HallCard, RealizationCard } from "@/components/Cards";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
-import { HeroConcept } from "@/components/hero/HeroConcept";
+import { Hero3D } from "@/components/sekce/Hero3D";
+import { HeroText } from "@/components/sekce/HeroText";
+import { MapaRealizaci } from "@/components/sekce/MapaRealizaci";
+import { Model3D } from "@/components/sekce/Model3D";
+import { VYKRES_SLUG } from "@/components/sekce/types";
+import { VykresSheet } from "@/components/sekce/Vykres";
 import { Testimonials } from "@/components/Testimonials";
 import { getContent } from "@/lib/content";
 import { testimonials } from "@/lib/data";
@@ -66,8 +71,8 @@ export function Home({ lang }: { lang: Lang }) {
     },
   };
 
-  // Koncepty hero dostávají jen výtah z realizací, ne celá data.
-  const heroRealizations = realizations.map((r) => ({
+  // Sekce Výkres a Mapa dostávají do prohlížeče jen výtah z realizací, ne celá data.
+  const realizationSummary = realizations.map((r) => ({
     slug: r.slug,
     place: r.place,
     title: r.title,
@@ -79,6 +84,7 @@ export function Home({ lang }: { lang: Lang }) {
     photo: r.photos[0].src,
     country: r.country,
   }));
+  const vykres = realizationSummary.find((r) => r.slug === VYKRES_SLUG)!;
 
   const featured = ["skladova-hala-lhotka-nad-becvou", "sportovni-hala-brno", "skladove-haly-mosnov"].map((s) => getRealization(s)!);
   // Pod třemi hlavními jen výběr, celý seznam je na stránce Realizace.
@@ -88,7 +94,8 @@ export function Home({ lang }: { lang: Lang }) {
     <>
       {/* Hero */}
       <section id="hero" className="relative isolate overflow-clip bg-night pt-[72px] text-white">
-        <HeroConcept lang={lang} realizations={heroRealizations} />
+        <Hero3D lang={lang} />
+        <HeroText lang={lang} />
 
         <div className="border-t border-white/15 bg-night/80">
           <ul className={`${container} grid text-[14px] sm:grid-cols-3 sm:text-[15px]`}>
@@ -203,6 +210,22 @@ export function Home({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      {/* Od výkresu po halu: úvod realizací. Výkres se kreslí, až k němu člověk doscrolluje. */}
+      <section className="bg-night py-20 text-white md:py-28">
+        <div className={`${container} grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
+          <div>
+            <h2 className="font-display text-[40px] leading-[0.95] sm:text-[51px]">{t("Od výkresu po hotovou halu.", "Od výkresu po hotovú halu.")}</h2>
+            <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-white/75">
+              {t(
+                `Každou halu nejdřív nakreslí naši projektanti, pak ji postaví vlastní montážníci. Tady skladová hala v Lhotce nad Bečvou: ${vykres.dimensions}, montáž za ${vykres.assemblyDays} dny.`,
+                `Každú halu najprv nakreslia naši projektanti, potom ju postavia vlastní montážnici. Tu skladová hala v Lhotke nad Bečvou: ${vykres.dimensions}, montáž za ${vykres.assemblyDays} dni.`,
+              )}
+            </p>
+          </div>
+          <VykresSheet lang={lang} item={vykres} />
+        </div>
+      </section>
+
       {/* Realizace */}
       <section className="py-20 md:py-28">
         <div className={container}>
@@ -258,6 +281,22 @@ export function Home({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      {/* Spočítejte si halu: 3D model, rozměry jdou do poptávky. */}
+      <section className="bg-night py-20 text-white md:py-28">
+        <div className={`${container} grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
+          <div>
+            <h2 className="font-display text-[40px] leading-[0.95] sm:text-[51px]">{t("Spočítejte si svou halu.", "Spočítajte si svoju halu.")}</h2>
+            <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-white/75">
+              {t(
+                "Nastavte šířku, délku a výšku. Rozměry se přenesou do poptávky a kalkulaci pošleme do několika dnů.",
+                "Nastavte šírku, dĺžku a výšku. Rozmery sa prenesú do dopytu a kalkuláciu pošleme do niekoľkých dní.",
+              )}
+            </p>
+          </div>
+          <Model3D lang={lang} />
+        </div>
+      </section>
+
       {/* Zákazníci */}
       <section aria-labelledby="zakaznici" className="border-t border-line py-16 md:py-20">
         <div className={container}>
@@ -275,6 +314,22 @@ export function Home({ lang }: { lang: Lang }) {
       </section>
 
       <Testimonials lang={lang} items={testimonials.filter((x) => x.topic === "haly").slice(0, 4)} />
+
+      {/* Mapa realizací */}
+      <section className="bg-night py-20 text-white md:py-28">
+        <div className={`${container} grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
+          <div>
+            <h2 className="font-display text-[40px] leading-[0.95] sm:text-[51px]">{t("Kde už naše haly stojí.", "Kde už naše haly stoja.")}</h2>
+            <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-white/75">
+              {t(
+                "Po celém Česku a na Slovensku. Najeďte na bod a uvidíte, co jsme tam postavili.",
+                "Po celom Česku a na Slovensku. Prejdite na bod a uvidíte, čo sme tam postavili.",
+              )}
+            </p>
+          </div>
+          <MapaRealizaci lang={lang} realizations={realizationSummary} />
+        </div>
+      </section>
 
       {/* Postup */}
       <section className="bg-mist py-20 md:py-28">

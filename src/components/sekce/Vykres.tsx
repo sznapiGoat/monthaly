@@ -2,16 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { localize, pick } from "@/lib/i18n";
-import { HeroText, SplitLayout } from "./HeroText";
+import { useEffect, useRef, useState } from "react";
+import { localize, pick, type Lang } from "@/lib/i18n";
 import { Sheet, StampCell } from "./Sheet";
-import type { HeroProps } from "./types";
+import type { HeroRealization } from "./types";
 
-// Výkres → hala: obrys skutečné haly z Lhotky nad Bečvou se nakreslí jako technický výkres
+// Výkres → hala (úvod sekce Realizace): obrys skutečné haly z Lhotky nad Bečvou se nakreslí jako technický výkres
 // a pak se pod ním objeví fotka. Souřadnice jsou odměřené z fotky lhotka.webp (1600 × 1200),
 // zadní hrany dopočtené z úběžníku. Kóty odpovídají rozměrům z dat (15 × 30 m).
-const SLUG = "skladova-hala-lhotka-nad-becvou";
 
 const VP = [198.7, 694.7] as const;
 const K = 0.374; // poměr zadní stěny k přední (perspektiva)
@@ -68,13 +66,29 @@ const L2: P = [BLB[0] + n[0] * off, BLB[1] + n[1] * off];
 const tick = (p: P) => d([p[0] - 9, p[1] + 9], [p[0] + 9, p[1] - 9]);
 const wAngle = (Math.atan2(FRB[1] - FLB[1], FRB[0] - FLB[0]) * 180) / Math.PI;
 
-export function HeroVykres({ lang, realizations }: HeroProps) {
+/** Výkresový list: kreslit se začne, až list vjede do obrazu. */
+export function VykresSheet({ lang, item: r }: { lang: Lang; item: HeroRealization }) {
   const t = pick(lang);
-  const r = realizations.find((x) => x.slug === SLUG)!;
   const [run, setRun] = useState(0);
+  const [started, setStarted] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setStarted(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.45 },
+    );
+    if (box.current) io.observe(box.current);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <SplitLayout text={<HeroText lang={lang} split />}>
+    <div ref={box}>
       <Sheet
         stamp={
           <div className="grid grid-cols-2 sm:grid-cols-[1.6fr_1fr_1fr_auto]">
@@ -88,24 +102,30 @@ export function HeroVykres({ lang, realizations }: HeroProps) {
               {r.assemblyDays} {t("dny", "dni")} · {r.year}
             </StampCell>
             <div className="flex items-center gap-4 px-3 py-2 max-sm:col-span-2 max-sm:border-t max-sm:border-white/20">
-              <Link href={localize(lang, `/realizace/${r.slug}`)} className="font-semibold text-azure underline decoration-azure/40 underline-offset-4 hover:decoration-azure">
+              <Link
+                href={localize(lang, `/realizace/${r.slug}`)}
+                className="font-semibold text-azure underline decoration-azure/40 underline-offset-4 hover:decoration-azure"
+              >
                 {t("Detail", "Detail")}
               </Link>
-              <button type="button" onClick={() => setRun((v) => v + 1)} className="text-white/60 underline decoration-white/30 underline-offset-4 hover:text-white">
+              <button
+                type="button"
+                onClick={() => setRun((v) => v + 1)}
+                className="text-white/60 underline decoration-white/30 underline-offset-4 hover:text-white"
+              >
                 {t("Znovu", "Znovu")}
               </button>
             </div>
           </div>
         }
       >
-        <div key={run} className="vk relative aspect-[4/3] overflow-hidden">
+        <div key={run} className={`vk relative aspect-[4/3] overflow-hidden ${started ? "" : "vk-wait"}`}>
           {/* Podklad výkresu, než se objeví fotka. */}
           <div
             aria-hidden
             className="absolute inset-0 opacity-[0.12]"
             style={{
-              backgroundImage:
-                "linear-gradient(to right, #8fd6ff 1px, transparent 1px), linear-gradient(to bottom, #8fd6ff 1px, transparent 1px)",
+              backgroundImage: "linear-gradient(to right, #8fd6ff 1px, transparent 1px), linear-gradient(to bottom, #8fd6ff 1px, transparent 1px)",
               backgroundSize: "40px 40px",
             }}
           />
@@ -116,7 +136,6 @@ export function HeroVykres({ lang, realizations }: HeroProps) {
               "Skladová hala s tmavým plechovým opláštením v Lhotke nad Bečvou pri západe slnka",
             )}
             fill
-            priority
             sizes="(min-width: 1024px) 700px, 100vw"
             className="vk-photo object-cover"
           />
@@ -159,6 +178,6 @@ export function HeroVykres({ lang, realizations }: HeroProps) {
           </svg>
         </div>
       </Sheet>
-    </SplitLayout>
+    </div>
   );
 }

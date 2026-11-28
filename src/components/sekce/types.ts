@@ -18,3 +18,6 @@ export type HeroProps = {
   lang: Lang;
   realizations: HeroRealization[];
 };
+
+/** Realizace na výkresu v sekci Od výkresu po halu (souřadnice výkresu jsou odměřené z její fotky). */
+export const VYKRES_SLUG = "skladova-hala-lhotka-nad-becvou";
