@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
-import { RealizationMap } from "@/components/RealizationMap";
+import { CallbackForm } from "@/components/CallbackForm";
 import { getContent } from "@/lib/content";
 import { alternates, localize, pick, type Lang } from "@/lib/i18n";
 import { btn, container } from "@/lib/ui";
@@ -18,7 +18,7 @@ export const contactMeta = (lang: Lang): Metadata => ({
 export function Contact({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const l = (href: string) => localize(lang, href);
-  const { company, contacts, realizations, rental, sales } = getContent(lang);
+  const { company, contacts, rental, sales } = getContent(lang);
   const team = contacts.filter((c) => c.kind === "team");
 
   return (
@@ -74,25 +74,12 @@ export function Contact({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="border-t border-line py-20 md:py-24">
-        <div className={`${container} grid gap-10 lg:grid-cols-12`}>
-          <div className="lg:col-span-4">
-            <h2 className="font-display text-[38px] leading-[1.12] text-ink sm:text-[45px]">{t("Kde už naše haly stojí.", "Kde už naše haly stoja.")}</h2>
-            <p className="mt-4 text-[17px] leading-relaxed text-dim">
-              {t(
-                "Stavíme po celém Česku i na Slovensku, ze sídla v Brně. Kliknutím na místo otevřete detail realizace.",
-                "Staviame po celom Česku aj na Slovensku, zo sídla v Brne. Kliknutím na miesto otvoríte detail realizácie.",
-              )}
-            </p>
-            <Link
-              href={l("/realizace")}
-              className="mt-6 inline-block text-[15px] font-semibold text-link underline decoration-link/30 underline-offset-4 hover:decoration-link"
-            >
-              {t("Všechny realizace", "Všetky realizácie")}
-            </Link>
-          </div>
+      {/* Zavolejte mi zpět místo druhé mapy realizací (mapa je na stránce Realizace). */}
+      <section className="border-t border-line py-16 md:py-20">
+        <div className={`${container} grid gap-8 lg:grid-cols-12 lg:items-center`}>
+          <h2 className="font-display text-[33px] leading-[1.12] text-ink sm:text-[40px] lg:col-span-4">{t("Zavoláme vám.", "Zavoláme vám.")}</h2>
           <div className="lg:col-span-8">
-            <RealizationMap lang={lang} realizations={realizations} />
+            <CallbackForm lang={lang} caller={sales.name} />
           </div>
         </div>
       </section>

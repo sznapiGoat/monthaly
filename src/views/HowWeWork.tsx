@@ -4,6 +4,8 @@ import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { PageIntro } from "@/components/PageIntro";
+import { toSummary, VYKRES_SLUG } from "@/components/sekce/types";
+import { VykresSheet } from "@/components/sekce/Vykres";
 import { getContent } from "@/lib/content";
 import { alternates, localize, pick, type Lang } from "@/lib/i18n";
 import { btn, container, link } from "@/lib/ui";
@@ -23,7 +25,9 @@ export const howWeWorkMeta = (lang: Lang): Metadata => {
 export function HowWeWork({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const l = (href: string) => localize(lang, href);
-  const { faq, steps } = getContent(lang);
+  const { faq, realizations, steps } = getContent(lang);
+  // Výkres dostává do prohlížeče jen výtah z jedné realizace.
+  const vykres = toSummary(realizations.find((r) => r.slug === VYKRES_SLUG)!);
 
   // Shrnuto z textů MontHaly: co pomůže k první nabídce.
   const needs = t(
@@ -104,6 +108,22 @@ export function HowWeWork({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      {/* Od výkresu po halu: krok Návrh v praxi. Výkres se kreslí, až k němu člověk doscrolluje. */}
+      <section className="bg-night py-20 text-white md:py-28">
+        <div className={`${container} grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
+          <div>
+            <h2 className="font-display text-[40px] leading-[0.95] sm:text-[51px]">{t("Od výkresu po hotovou halu.", "Od výkresu po hotovú halu.")}</h2>
+            <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-white/75">
+              {t(
+                `Každou halu nejdřív nakreslí naši projektanti, pak ji postaví vlastní montážníci. Tady skladová hala v Lhotce nad Bečvou: ${vykres.dimensions}, montáž za ${vykres.assemblyDays} dny.`,
+                `Každú halu najprv nakreslia naši projektanti, potom ju postavia vlastní montážnici. Tu skladová hala v Lhotke nad Bečvou: ${vykres.dimensions}, montáž za ${vykres.assemblyDays} dni.`,
+              )}
+            </p>
+          </div>
+          <VykresSheet lang={lang} item={vykres} />
+        </div>
+      </section>
+
       {/* Skutečný montážní tým (fotka ze starého webu nelpet.cz). */}
       <figure className="relative">
         <div className="relative aspect-[2000/773] w-full overflow-clip bg-mist">
@@ -145,7 +165,7 @@ export function HowWeWork({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
+      <section id="otazky" className="scroll-mt-[72px] py-20 md:py-28">
         <div className={`${container} grid gap-12 lg:grid-cols-12`}>
           <div className="lg:col-span-5">
             <h2 className="font-display text-[42px] leading-[0.92] text-ink sm:text-[49px]">{t("Na co se často ptáte", "Na čo sa často pýtate")}</h2>

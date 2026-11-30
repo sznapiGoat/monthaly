@@ -9,7 +9,7 @@ import { Gallery } from "@/components/Gallery";
 import { Testimonials } from "@/components/Testimonials";
 import { getContent } from "@/lib/content";
 import { halls, testimonials } from "@/lib/data";
-import { alternates, localize, pick, type Lang } from "@/lib/i18n";
+import { alternates, locales, localize, pick, type Lang } from "@/lib/i18n";
 import { btn, container, link } from "@/lib/ui";
 
 export const hallParams = () => halls.map((h) => ({ slug: h.slug }));
@@ -28,13 +28,16 @@ export const hallMeta = (lang: Lang, slug: string): Metadata => {
 export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
   const t = pick(lang);
   const l = (href: string) => localize(lang, href);
-  const { faq, getHall, getRealization, hallSpecs, halls } = getContent(lang);
+  const { faq, getHall, getRealization, hallSpecs, halls, realizations } = getContent(lang);
   const hall = getHall(slug);
   if (!hall) notFound();
 
   const idx = halls.indexOf(hall);
   const next = halls[(idx + 1) % halls.length];
   const related = hall.related.map((s) => getRealization(s)!).filter(Boolean);
+  // Všechny realizace tohoto typu, od nejmenší po největší.
+  const built = realizations.filter((r) => r.hallType === hall.slug).sort((a, b) => a.areaM2 - b.areaM2);
+  const fmt = (n: number) => n.toLocaleString(locales[lang]);
   const [hero, ...more] = hall.photos;
   const specs = hall.specs ?? hallSpecs;
   const isTent = hall.slug === "nuzkove-stany";
@@ -96,6 +99,37 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
         </div>
       </section>
 
+      {/* Realizace tohoto typu hned za přínosy: důkaz u slibu. */}
+      {related.length > 0 && (
+        <section className="pb-20 md:pb-28">
+          <div className={container}>
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div>
+                <h2 className="font-display text-[38px] leading-[0.94] text-ink sm:text-[45px]">{t("Z praxe", "Z praxe")}</h2>
+                {built.length > 1 && (
+                  <p className="mt-4 text-[17px] text-dim">
+                    {t(
+                      `Postavili jsme ${built.length} takových hal, od ${fmt(built[0].areaM2)} do ${fmt(built[built.length - 1].areaM2)} m².`,
+                      `Postavili sme ${built.length} takých hál, od ${fmt(built[0].areaM2)} do ${fmt(built[built.length - 1].areaM2)} m².`,
+                    )}
+                  </p>
+                )}
+              </div>
+              <Link href={l("/realizace")} className={link}>
+                {t("Všechny realizace", "Všetky realizácie")}
+              </Link>
+            </div>
+            <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((r) => (
+                <li key={r.slug}>
+                  <RealizationCard lang={lang} item={r} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       <section className="pb-20 md:pb-28">
         <div className={container}>
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
@@ -155,38 +189,21 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
 
       {isTent && <Testimonials lang={lang} items={testimonials.filter((x) => x.topic === "stany")} title={t("Co říkají zákazníci o stanech", "Čo hovoria zákazníci o stanoch")} />}
 
-      {related.length > 0 && (
-        <section className="py-20 md:py-28">
-          <div className={container}>
-            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <h2 className="font-display text-[38px] leading-[0.94] text-ink sm:text-[45px]">{t("Z praxe", "Z praxe")}</h2>
-              <Link href={l("/realizace")} className={link}>
-                {t("Všechny realizace", "Všetky realizácie")}
-              </Link>
-            </div>
-            <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((r) => (
-                <li key={r.slug}>
-                  <RealizationCard lang={lang} item={r} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
       {/* Otázky jsou o halách, u stanů je nemá smysl ukazovat. */}
       {!isTent && (
-      <section className={`py-20 md:py-28 ${related.length ? "bg-mist" : ""}`}>
+      <section className="border-t border-line py-20 md:py-28">
         <div className={`${container} grid gap-12 lg:grid-cols-12`}>
           <div className="lg:col-span-5">
             <h2 className="font-display text-[38px] leading-[0.94] text-ink sm:text-[45px]">{t("Časté otázky", "Časté otázky")}</h2>
             <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-dim">
               {t("Na co se zákazníci ptají, než pošlou poptávku.", "Na čo sa zákazníci pýtajú, než pošlú dopyt.")}
             </p>
+            <Link href={l("/jak-pracujeme#otazky")} className={`${link} mt-6 inline-block`}>
+              {t("Všechny otázky", "Všetky otázky")}
+            </Link>
           </div>
           <div className="lg:col-span-7">
-            <Faq items={[0, 2, 3, 4, 6].map((i) => faq[i])} />
+            <Faq items={[0, 3, 6].map((i) => faq[i])} />
           </div>
         </div>
       </section>

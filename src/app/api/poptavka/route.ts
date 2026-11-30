@@ -38,14 +38,25 @@ export async function POST(request: Request) {
   // Robot vyplnil skryté pole. Tváříme se, že je vše v pořádku.
   if (q.web) return Response.json({ ok: true });
 
+  // „Zavolejte mi zpět“: jen jméno a telefon, bez poptávkového formuláře.
+  const callback = body.druh === "zavolat";
   const errors = validateContact(q, lang);
+  if (callback && !q.telefon) errors.kontakt = lang === "sk" ? "Vyplňte telefón, aby sme vám mohli zavolať." : "Vyplňte telefon, ať vám můžeme zavolat.";
   if (Object.keys(errors).length) {
     return Response.json({ ok: false, errors }, { status: 422 });
   }
 
   const typLabel = getHall(q.typ)?.name ?? "Potřebuje poradit s výběrem";
   const plocha = area(q.sirka, q.delka);
-  const rows: [string, string][] = [
+  const rows: [string, string][] = callback
+    ? [
+        ["Požadavek", "Zavolat zpět"],
+        ["Jméno", q.jmeno],
+        ["Telefon", q.telefon],
+        ["Odesláno ze stránky", clip(body.stranka, 120) || "neuvedeno"],
+        ["Jazyk webu", lang === "sk" ? "slovenská verze" : "česká verze"],
+      ]
+    : [
     ["Typ haly", typLabel],
     ["Zájem o", q.zamer],
     ["Rozměry", [q.sirka && `šířka ${q.sirka} m`, q.delka && `délka ${q.delka} m`, q.vyska && `výška ${q.vyska} m`].filter(Boolean).join(", ") || "neuvedeno"],
@@ -61,7 +72,7 @@ export async function POST(request: Request) {
     ["Telefon", q.telefon || "neuvedeno"],
     ["Zpráva", q.zprava || "bez zprávy"],
     ["Jazyk webu", lang === "sk" ? "slovenská verze" : "česká verze"],
-  ];
+      ];
 
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.POPTAVKA_TO;
@@ -72,7 +83,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: true, demo: true });
   }
 
-  const html = `<h2 style="font-family:sans-serif">Nová poptávka z webu</h2><table style="font-family:sans-serif;border-collapse:collapse">${rows
+  const html = `<h2 style="font-family:sans-serif">${callback ? "Žádost o zavolání z webu" : "Nová poptávka z webu"}</h2><table style="font-family:sans-serif;border-collapse:collapse">${rows
     .map(
       ([k, v]) =>
         `<tr><td style="padding:6px 16px 6px 0;color:#4f5f6f;vertical-align:top">${escape(k)}</td><td style="padding:6px 0;white-space:pre-wrap">${escape(v)}</td></tr>`,
@@ -87,7 +98,7 @@ export async function POST(request: Request) {
       from: process.env.POPTAVKA_FROM ?? "MontHaly web <onboarding@resend.dev>",
       to: to.split(",").map((s) => s.trim()),
       reply_to: q.email || undefined,
-      subject: `${lang === "sk" ? "[SK] " : ""}Poptávka: ${typLabel}${q.misto ? `, ${q.misto}` : ""} (${q.jmeno})`,
+      subject: `${lang === "sk" ? "[SK] " : ""}${callback ? `Zavolejte mi zpět: ${q.jmeno}, ${q.telefon}` : `Poptávka: ${typLabel}${q.misto ? `, ${q.misto}` : ""} (${q.jmeno})`}`,
       html,
       text,
     }),

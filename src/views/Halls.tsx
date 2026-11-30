@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { HallCard } from "@/components/Cards";
 import { PageIntro } from "@/components/PageIntro";
 import { getContent } from "@/lib/content";
 import type { HallGroup } from "@/lib/data";
-import { alternates, pick, type Lang } from "@/lib/i18n";
+import { alternates, localize, pick, type Lang } from "@/lib/i18n";
 import { quoteOptions } from "@/lib/quote";
-import { container } from "@/lib/ui";
+import { container, link } from "@/lib/ui";
 
 export const hallsMeta = (lang: Lang): Metadata => {
   const t = pick(lang);
@@ -26,6 +27,7 @@ const cols: Record<number, string> = { 1: "", 2: "sm:grid-cols-2", 3: "sm:grid-c
 
 export function Halls({ lang }: { lang: Lang }) {
   const t = pick(lang);
+  const l = (href: string) => localize(lang, href);
   const { faq, hallGroups, halls } = getContent(lang);
   const { claddingGroups } = quoteOptions(lang);
   const byGroup = (id: HallGroup) => halls.filter((h) => h.group === id);
@@ -119,9 +121,12 @@ export function Halls({ lang }: { lang: Lang }) {
                 "Opíšte, čo chcete zastrešiť. Prejdeme vhodnú veľkosť, varianty opláštenia a prípravu miesta.",
               )}
             </p>
+            <Link href={l("/jak-pracujeme#otazky")} className={`${link} mt-6 inline-block`}>
+              {t("Všechny otázky", "Všetky otázky")}
+            </Link>
           </div>
           <div className="lg:col-span-7">
-            <Faq items={faq.slice(2)} />
+            <Faq items={[2, 4, 6].map((i) => faq[i])} />
           </div>
         </div>
       </section>

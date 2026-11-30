@@ -20,7 +20,7 @@ const lead = "mt-5 max-w-[60ch] text-[17px] leading-relaxed text-dim";
 export function Home({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const l = (href: string) => localize(lang, href);
-  const { clients, faq, getRealization, hallGroups, halls, realizations, rental, sales, steps } = getContent(lang);
+  const { clients, faq, getRealization, hallGroups, halls, realizations, rental, steps } = getContent(lang);
 
   const mosaic = hallGroups.flatMap((g) => halls.filter((h) => h.group === g.id));
 
@@ -55,17 +55,6 @@ export function Home({ lang }: { lang: Lang }) {
     },
   ];
 
-  const purchase = {
-    points: t(
-      ["Návrh podle provozu a projektová dokumentace", "Statický výpočet pro sníh a vítr v místě stavby", "Dodávka a montáž vlastními lidmi", "Záruka až 6 let u vybraných řešení"],
-      ["Návrh podľa prevádzky a projektová dokumentácia", "Statický výpočet na sneh a vietor v mieste stavby", "Dodávka a montáž vlastnými ľuďmi", "Záruka až 6 rokov pri vybraných riešeniach"],
-    ),
-    photo: {
-      src: "/foto/opatovice-2.webp",
-      alt: t("Montáž opláštění haly v Opatovicích nad Labem z pracovní plošiny", "Montáž opláštenia haly v Opatoviciach nad Labem z pracovnej plošiny"),
-    },
-  };
-
   const featured = ["skladova-hala-lhotka-nad-becvou", "sportovni-hala-brno", "skladove-haly-mosnov"].map((s) => getRealization(s)!);
   // Pod třemi hlavními jen výběr, celý seznam je na stránce Realizace.
   const rest = realizations.filter((r) => !featured.some((f) => f.slug === r.slug)).slice(0, 8);
@@ -88,6 +77,22 @@ export function Home({ lang }: { lang: Lang }) {
                 <Link href={item.href} className={`block py-4 text-white/70 hover:text-white sm:py-5 ${i === 0 ? "sm:pr-6" : "sm:px-6"}`}>
                   <span className="font-semibold text-azure">{item.strong}</span> {item.rest}
                 </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Zákazníci: tenký pruh hned pod hero, ať jsou známá jména vidět hned. */}
+      <section aria-labelledby="zakaznici" className="border-b border-line py-10 md:py-12">
+        <div className={container}>
+          <h2 id="zakaznici" className="text-[15px] font-semibold text-dim">
+            {t("Haly stavíme pro firmy i instituce", "Haly staviame pre firmy aj inštitúcie")}
+          </h2>
+          <ul className="mt-6 grid grid-cols-4 items-center gap-x-6 gap-y-5 sm:grid-cols-8 sm:gap-x-8">
+            {clients.map((c) => (
+              <li key={c.name} className="flex justify-center">
+                <Img src={c.logo} alt={c.name} width={200} height={133} className="h-auto w-full max-w-[110px] opacity-70" />
               </li>
             ))}
           </ul>
@@ -148,48 +153,6 @@ export function Home({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* Pořízení haly. Pronájem jen malým řádkem: primární je prodej (zadání 11/2026). */}
-      <section className="bg-mist py-20 md:py-28">
-        <div className={`${container} grid items-center gap-12 lg:grid-cols-12 lg:gap-16`}>
-          <div className="sd-reveal relative aspect-[4/3] overflow-clip rounded-md bg-line lg:col-span-6">
-            <Img src={purchase.photo.src} alt={purchase.photo.alt} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
-          </div>
-          <div className="lg:col-span-6">
-            <h2 className={h2}>{t("Hala na míru, která zůstane vaše.", "Hala na mieru, ktorá zostane vaša.")}</h2>
-            <p className={lead}>
-              {t(
-                "Navrhneme ji podle provozu a místa stavby, připravíme dokumentaci a postavíme ji. Rozměr přizpůsobíme vám, ne katalogu.",
-                "Navrhneme ju podľa prevádzky a miesta stavby, pripravíme dokumentáciu a postavíme ju. Rozmer prispôsobíme vám, nie katalógu.",
-              )}
-            </p>
-            <ul className="mt-7 border-t border-line text-[16px] text-ink">
-              {purchase.points.map((pt) => (
-                <li key={pt} className="border-b border-line py-3">
-                  {pt}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-col items-start gap-x-6 gap-y-3 sm:flex-row sm:items-center">
-              <Link href={l("/poptavka")} className={btn.primary}>
-                {t("Nezávazná poptávka", "Nezáväzný dopyt")}
-              </Link>
-              <a href={`tel:${sales.phone}`} className="text-[15px] leading-snug text-dim hover:text-brand">
-                <span className="font-semibold tabular-nums text-ink">{sales.phoneLabel}</span>
-                <span className="block text-[14px]">
-                  {sales.name}, {t("prodej", "predaj")}
-                </span>
-              </a>
-            </div>
-            <p className="mt-8 text-[14px] leading-relaxed text-dim">
-              {t("Halu potřebujete jen na čas? Zeptejte se na pronájem:", "Halu potrebujete len na čas? Opýtajte sa na prenájom:")}{" "}
-              <a href={`tel:${rental.phone}`} className="whitespace-nowrap font-semibold text-ink hover:text-brand">
-                {rental.name}, <span className="tabular-nums">{rental.phoneLabel}</span>
-              </a>
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Realizace */}
       <section className="py-20 md:py-28">
         <div className={container}>
@@ -241,22 +204,6 @@ export function Home({ lang }: { lang: Lang }) {
                 {t("Všechny realizace s fotografiemi", "Všetky realizácie s fotografiami")}
               </Link>
             </li>
-          </ul>
-        </div>
-      </section>
-
-      {/* Zákazníci */}
-      <section aria-labelledby="zakaznici" className="border-t border-line py-16 md:py-20">
-        <div className={container}>
-          <h2 id="zakaznici" className="font-display text-[31px] leading-[1.12] text-ink sm:text-[38px]">
-            {t("Haly stavíme pro firmy i instituce.", "Haly staviame pre firmy aj inštitúcie.")}
-          </h2>
-          <ul className="mt-10 grid grid-cols-2 items-center gap-x-6 gap-y-4 sm:grid-cols-4 sm:gap-x-8 sm:gap-y-8">
-            {clients.map((c) => (
-              <li key={c.name} className="flex justify-center">
-                <Img src={c.logo} alt={c.name} width={200} height={133} className="h-auto w-[120px] opacity-80 sm:w-[150px]" />
-              </li>
-            ))}
           </ul>
         </div>
       </section>
@@ -314,6 +261,13 @@ export function Home({ lang }: { lang: Lang }) {
             <Link href={l("/kontakt")} className={`${link} mt-6 inline-block`}>
               {t("Zeptejte se nás", "Opýtajte sa nás")}
             </Link>
+            {/* Pronájem jen malým řádkem: primární je prodej (zadání 11/2026). */}
+            <p className="mt-10 text-[14px] leading-relaxed text-dim">
+              {t("Halu potřebujete jen na čas? Zeptejte se na pronájem:", "Halu potrebujete len na čas? Opýtajte sa na prenájom:")}{" "}
+              <a href={`tel:${rental.phone}`} className="whitespace-nowrap font-semibold text-ink hover:text-brand">
+                {rental.name}, <span className="tabular-nums">{rental.phoneLabel}</span>
+              </a>
+            </p>
           </div>
           <div className="lg:col-span-7">
             <Faq items={[0, 1, 2, 6].map((i) => faq[i])} />
