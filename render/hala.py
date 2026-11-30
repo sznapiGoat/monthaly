@@ -5,8 +5,8 @@ Spuštění (Blender 5.3, bez okna):
   blender -b -P render/hala.py -- --mode final --out <složka>          # PNG sekvence, Cycles
 
 Klip A (snímky 1–216, 9 s): základy → rámy → vaznice → opláštění → štíty a vrata.
-Klip B (snímky 217–696, 20 s): kamera obletí hotovou halu o 360°, smyčka bez švu.
-Kamera jede stále stejnou rychlostí, takže A plynule navazuje na B.
+Klip B (snímky 217–590, 15,6 s): druhá kamera obletí hotovou halu o 360° stálou rychlostí, smyčka bez švu.
+Navazuje polohou i rychlostí na kameru klipu A, takže A plynule přejde v B.
 """
 
 import math
@@ -22,15 +22,16 @@ ap.add_argument("--frames", default="1,60,120,180,216,400")
 ap.add_argument("--out", required=True)
 ap.add_argument("--start", type=int, default=1)
 ap.add_argument("--end", type=int, default=696)
-ap.add_argument("--samples", type=int, default=48)
+ap.add_argument("--samples", type=int, default=24)
+ap.add_argument("--threshold", type=float, default=0.03, help="práh adaptivního vzorkování (snímky 1–152 stavby jely s 0.01 a 48 vzorky)")
+ap.add_argument("--persistent", action="store_true", help="scéna zůstane v paměti mezi snímky: rychlejší, ale Blender postupně nabírá RAM")
 ap.add_argument("--assets", default="", help="složka s CC0 podklady z Poly Haven (HDRI, asfalt, tráva)")
 args = ap.parse_args(argv)
 
 FPS = 24
 A_END = 216
-B_LEN = 480
+B_LEN = 374  # snímků na celé kolečko obletu (rychlost, kterou kamera přijíždí ze stavby)
 TOTAL = A_END + B_LEN
-DEG_PER_FRAME = 360 / B_LEN
 
 # Rozměry haly (m)
 W, L, H = 15.0, 30.0, 6.0
@@ -375,10 +376,40 @@ tt.track_axis = "TRACK_NEGATIVE_Z"
 tt.up_axis = "UP_Y"
 scene.camera = cam
 
-# Stálá rychlost po celou dobu: A plynule přejde v B a B je uzavřená smyčka.
+# Klip A: Blender 5.3 při keyframe_insert ignoruje typ interpolace z předvoleb, kamera stavby proto jede
+# po Bézierově křivce (pomalý rozjezd). Snímky 1–216 jsou tak už vyrendrované, křivka musí zůstat přesně takhle.
 A0 = math.radians(-40)
-key(pivot, "rotation_euler", 1, (0, 0, A0), "LINEAR")
-key(pivot, "rotation_euler", TOTAL + 1, (0, 0, A0 + math.radians(DEG_PER_FRAME * TOTAL)), "LINEAR")
+key(pivot, "rotation_euler", 1, (0, 0, A0))
+key(pivot, "rotation_euler", 697, (0, 0, A0 + math.radians(0.75 * 696)))
+
+
+def fcurves(ob):
+    act = ob.animation_data.action
+    try:
+        return list(act.fcurves)
+    except AttributeError:  # vrstvené akce (Blender 4.4+)
+        return [fc for layer in act.layers for strip in layer.strips for cb in strip.channelbags for fc in cb.fcurves]
+
+
+# Klip B: druhá kamera, stálá rychlost, přesně 360° za B_LEN snímků. Začíná tam, kde je kamera A ve snímku 217.
+rot_a = next(fc for fc in fcurves(pivot) if fc.data_path == "rotation_euler" and fc.array_index == 2)
+B0 = rot_a.evaluate(A_END + 1)
+pivot_b = empty("pivot_oblet")
+cam_b = bpy.data.objects.new("kamera_oblet", cam_data)
+cam_b.location = cam.location
+cam_b.parent = pivot_b
+scene.collection.objects.link(cam_b)
+tt_b = cam_b.constraints.new("TRACK_TO")
+tt_b.target = target
+tt_b.track_axis = "TRACK_NEGATIVE_Z"
+tt_b.up_axis = "UP_Y"
+key(pivot_b, "rotation_euler", A_END + 1, (0, 0, B0))
+key(pivot_b, "rotation_euler", A_END + 1 + B_LEN, (0, 0, B0 + 2 * math.pi))
+for fc in fcurves(pivot_b):
+    for kp in fc.keyframe_points:
+        kp.interpolation = "LINEAR"
+scene.timeline_markers.new("stavba", frame=1).camera = cam
+scene.timeline_markers.new("oblet", frame=A_END + 1).camera = cam_b
 
 # ---------------------------------------------------------------- render
 r = scene.render
@@ -407,6 +438,8 @@ if args.mode == "final":
     scene.cycles.samples = args.samples
     scene.cycles.use_denoising = True
     scene.cycles.use_adaptive_sampling = True
+    scene.cycles.adaptive_threshold = args.threshold
+    r.use_persistent_data = args.persistent
     scene.frame_start, scene.frame_end = args.start, args.end
     r.filepath = args.out.rstrip("/\\") + "/f_####"
     r.use_overwrite = False  # přerušený render jde navázat

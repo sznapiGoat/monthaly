@@ -2,7 +2,7 @@
 
   python render/encode.py <složka se snímky f_0001.png …>
 
-Klip stavba = snímky 1–216, oblet = 217–696 (smyčka). Každý ve 1080p a 720p (mobil).
+Klip stavba = snímky 1–216, oblet = 217–590 (smyčka, 374 snímků = 360°). Každý ve 1080p a 720p (mobil).
 Potřebuje `pip install imageio-ffmpeg` (ffmpeg je přibalený).
 """
 
@@ -18,7 +18,7 @@ src = Path(sys.argv[1])
 out = Path(__file__).resolve().parent.parent / "public" / "video"
 out.mkdir(parents=True, exist_ok=True)
 
-CLIPS = {"stavba": (1, 216), "oblet": (217, 696)}
+CLIPS = {"stavba": (1, 216), "oblet": (217, 590)}
 SIZES = {"1080": (1920, 26), "720": (1280, 28)}  # šířka, CRF
 
 for name, (a, b) in CLIPS.items():

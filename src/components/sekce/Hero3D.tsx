@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { pick, type Lang } from "@/lib/i18n";
 
 // Hero: 3D vizualizace z Blenderu (render/hala.py) podle haly v Lhotce nad Bečvou.
-// Nejdřív jednou klip „stavba“ (9 s), pak bez švu smyčka „oblet“ (20 s). Na mobilu 720p,
+// Nejdřív jednou klip „stavba“ (9 s), pak bez švu smyčka „oblet“ (15,6 s). Na mobilu 720p,
 // při omezení pohybu jen statický snímek hotové haly.
 const V = {
   stavba: { hd: "/video/hala-stavba-1080.mp4", sd: "/video/hala-stavba-720.mp4" },
