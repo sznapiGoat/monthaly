@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { pick, type Lang } from "@/lib/i18n";
 
 // Hero: 3D vizualizace z Blenderu (render/hala.py) podle haly v Lhotce nad Bečvou.
-// Nejdřív jednou klip „stavba“ (9 s), pak bez švu smyčka „oblet“ (15,6 s). Na mobilu 720p,
+// Nejdřív jednou klip „stavba“ (10 s), pak bez švu smyčka „oblet“ (18 s). Na mobilu 720p,
 // při omezení pohybu jen statický snímek hotové haly.
 const V = {
   stavba: { hd: "/video/hala-stavba-1080.mp4", sd: "/video/hala-stavba-720.mp4" },
@@ -85,8 +85,8 @@ export function Hero3D({ lang }: { lang: Lang }) {
             />
           </>
         )}
-        {/* Clona vlevo za textem, vpravo zůstává hala. */}
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(22_26_45/0.8)_0%,rgb(22_26_45/0.5)_40%,rgb(22_26_45/0)_72%)] max-md:bg-[linear-gradient(180deg,rgb(22_26_45/0.35)_0%,rgb(22_26_45/0.75)_100%)]" />
+        {/* Lehká clona vlevo za textem (čitelnost drží hlavně stín písma), vpravo zůstává hala. */}
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(22_26_45/0.55)_0%,rgb(22_26_45/0.25)_38%,rgb(22_26_45/0)_62%)] max-md:bg-[linear-gradient(180deg,rgb(22_26_45/0.35)_0%,rgb(22_26_45/0.75)_100%)]" />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-night/50 to-transparent" />
       </div>
 

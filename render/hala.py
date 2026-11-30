@@ -26,6 +26,10 @@ ap.add_argument("--samples", type=int, default=24)
 ap.add_argument("--threshold", type=float, default=0.03, help="práh adaptivního vzorkování (snímky 1–152 stavby jely s 0.01 a 48 vzorky)")
 ap.add_argument("--persistent", action="store_true", help="scéna zůstane v paměti mezi snímky: rychlejší, ale Blender postupně nabírá RAM")
 ap.add_argument("--assets", default="", help="složka s CC0 podklady z Poly Haven (HDRI, asfalt, tráva)")
+ap.add_argument("--hdri", default="kloppenheim_06_4k.hdr", help="obloha ze složky --assets")
+ap.add_argument("--sun-az", type=float, default=38.6, help="azimut slunce v HDRI (°): (x / šířka - 0,5) * 360 nejjasnějšího bodu")
+ap.add_argument("--sun-el", type=float, default=7.9, help="výška slunce v HDRI (°)")
+ap.add_argument("--sun-energy", type=float, default=3.0, help="lampa slunce; 0, když je slunce v HDRI zapečené naplno")
 args = ap.parse_args(argv)
 
 FPS = 24
@@ -325,14 +329,14 @@ world.use_nodes = True
 wn = world.node_tree
 bg = wn.nodes["Background"]
 if args.assets:
-    # Obloha z HDRI (Poly Haven, CC0). Slunce v HDRI: azimut 38,6°, výška 7,9° (zjištěno z nejjasnějšího bodu).
+    # Obloha z HDRI (Poly Haven, CC0). Poloha slunce zjištěná z nejjasnějšího bodu HDRI.
     import os
 
     env = wn.nodes.new("ShaderNodeTexEnvironment")
-    env.image = bpy.data.images.load(os.path.join(args.assets, "kloppenheim_06_4k.hdr"))
+    env.image = bpy.data.images.load(os.path.join(args.assets, args.hdri))
     wn.links.new(env.outputs["Color"], bg.inputs["Color"])
     bg.inputs["Strength"].default_value = 1.0
-    SUN_AZ, SUN_EL = math.radians(38.6), math.radians(7.9)
+    SUN_AZ, SUN_EL = math.radians(args.sun_az), math.radians(args.sun_el)
     sun_dir = Vector((-math.cos(SUN_AZ) * math.cos(SUN_EL), math.sin(SUN_AZ) * math.cos(SUN_EL), math.sin(SUN_EL)))
 else:
     sky = wn.nodes.new("ShaderNodeTexSky")
@@ -351,7 +355,7 @@ else:
     sun_dir = Vector((math.cos(SUN_ROT) * math.cos(SUN_EL), math.sin(SUN_ROT) * math.cos(SUN_EL), math.sin(SUN_EL)))
 
 sun_data = bpy.data.lights.new("slunce", "SUN")
-sun_data.energy = 3.0
+sun_data.energy = args.sun_energy if args.assets else 3.0
 sun_data.color = (1.0, 0.76, 0.55)
 sun_data.angle = math.radians(2.0)
 sun = bpy.data.objects.new("slunce", sun_data)

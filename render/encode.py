@@ -20,13 +20,14 @@ out.mkdir(parents=True, exist_ok=True)
 
 CLIPS = {"stavba": (1, 216), "oblet": (217, 590)}
 SIZES = {"1080": (1920, 26), "720": (1280, 28)}  # šířka, CRF
+FPS = 21  # render je ve 24 fps, přehrává se o 12,5 % pomaleji
 
 for name, (a, b) in CLIPS.items():
     for label, (width, crf) in SIZES.items():
         target = out / f"hala-{name}-{label}.mp4"
         cmd = [
             FFMPEG, "-y", "-loglevel", "error",
-            "-framerate", "24", "-start_number", str(a), "-i", str(src / "f_%04d.png"),
+            "-framerate", str(FPS), "-start_number", str(a), "-i", str(src / "f_%04d.png"),
             "-frames:v", str(b - a + 1),
             "-vf", f"scale={width}:-2:flags=lanczos",
             "-c:v", "libx264", "-preset", "slow", "-crf", str(crf),
