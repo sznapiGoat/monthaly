@@ -5,13 +5,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { HeroPozadi } from "@/components/sekce/HeroPozadi";
 import { HeroText } from "@/components/sekce/HeroText";
-import { MapaRealizaci } from "@/components/sekce/MapaRealizaci";
 import { Model3D } from "@/components/sekce/Model3D";
-import { VYKRES_SLUG } from "@/components/sekce/types";
-import { VykresSheet } from "@/components/sekce/Vykres";
-import { Testimonials } from "@/components/Testimonials";
 import { getContent } from "@/lib/content";
-import { testimonials } from "@/lib/data";
 import { localize, pick, type Lang } from "@/lib/i18n";
 import { btn, container, link } from "@/lib/ui";
 
@@ -70,21 +65,6 @@ export function Home({ lang }: { lang: Lang }) {
       alt: t("Montáž opláštění haly v Opatovicích nad Labem z pracovní plošiny", "Montáž opláštenia haly v Opatoviciach nad Labem z pracovnej plošiny"),
     },
   };
-
-  // Sekce Výkres a Mapa dostávají do prohlížeče jen výtah z realizací, ne celá data.
-  const realizationSummary = realizations.map((r) => ({
-    slug: r.slug,
-    place: r.place,
-    title: r.title,
-    areaM2: r.areaM2,
-    dimensions: r.dimensions,
-    year: r.year,
-    assemblyDays: r.assemblyDays,
-    coords: r.coords,
-    photo: r.photos[0].src,
-    country: r.country,
-  }));
-  const vykres = realizationSummary.find((r) => r.slug === VYKRES_SLUG)!;
 
   const featured = ["skladova-hala-lhotka-nad-becvou", "sportovni-hala-brno", "skladove-haly-mosnov"].map((s) => getRealization(s)!);
   // Pod třemi hlavními jen výběr, celý seznam je na stránce Realizace.
@@ -265,22 +245,6 @@ export function Home({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* Mapa realizací: hned pod výběrem, ať je vidět, kde všude stavíme. */}
-      <section className="bg-night py-20 text-white md:py-28">
-        <div className={`${container} grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
-          <div>
-            <h2 className="font-display text-[40px] leading-[0.95] sm:text-[51px]">{t("Kde už naše haly stojí.", "Kde už naše haly stoja.")}</h2>
-            <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-white/75">
-              {t(
-                "Po celém Česku a na Slovensku. Najeďte na bod a uvidíte, co jsme tam postavili.",
-                "Po celom Česku a na Slovensku. Prejdite na bod a uvidíte, čo sme tam postavili.",
-              )}
-            </p>
-          </div>
-          <MapaRealizaci lang={lang} realizations={realizationSummary} />
-        </div>
-      </section>
-
       {/* Zákazníci */}
       <section aria-labelledby="zakaznici" className="border-t border-line py-16 md:py-20">
         <div className={container}>
@@ -294,24 +258,6 @@ export function Home({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <Testimonials lang={lang} items={testimonials.filter((x) => x.topic === "haly").slice(0, 4)} />
-
-      {/* Od výkresu po halu: úvod postupu. Výkres se kreslí, až k němu člověk doscrolluje. */}
-      <section className="bg-night py-20 text-white md:py-28">
-        <div className={`${container} grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
-          <div>
-            <h2 className="font-display text-[40px] leading-[0.95] sm:text-[51px]">{t("Od výkresu po hotovou halu.", "Od výkresu po hotovú halu.")}</h2>
-            <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-white/75">
-              {t(
-                `Každou halu nejdřív nakreslí naši projektanti, pak ji postaví vlastní montážníci. Tady skladová hala v Lhotce nad Bečvou: ${vykres.dimensions}, montáž za ${vykres.assemblyDays} dny.`,
-                `Každú halu najprv nakreslia naši projektanti, potom ju postavia vlastní montážnici. Tu skladová hala v Lhotke nad Bečvou: ${vykres.dimensions}, montáž za ${vykres.assemblyDays} dni.`,
-              )}
-            </p>
-          </div>
-          <VykresSheet lang={lang} item={vykres} />
         </div>
       </section>
 
