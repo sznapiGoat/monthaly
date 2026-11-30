@@ -224,7 +224,7 @@ export const skRealizations: Record<string, RealizationText> = {
     kind: "Skladové haly",
     summary: "Dvojica veľkokapacitných skladových hál. Každá z hál ponúka pôdorysnú plochu 960 m² a rozmery 16 × 60 × 7 m.",
     notes: ["Dve samostatné haly", "Celková pôdorysná plocha 1 920 m²", "Rozmery jednej haly 16 × 60 × 7 m"],
-    alts: ["Dve biele skladové haly v Mošnove", "Skladové haly v Mošnove za oplotením areálu", "Montáž konštrukcie haly v Mošnove z plošiny"],
+    alts: ["Dve biele skladové haly v Mošnove za oplotením areálu", "Montáž konštrukcie haly v Mošnove z plošiny"],
   },
   "skladova-hala-litvinov": {
     title: "Skladová hala v Litvínove",
@@ -363,7 +363,7 @@ export const skRealizations: Record<string, RealizationText> = {
     summary: "Skladová hala na plastové obaly pre OMA CZ v Černej Hore. Montáž 12 × 26 m trvala dva dni.",
     notes: ["Plocha 312 m²", "Sklad obalov", "Montáž za 2 dni"],
     use: "Skladovanie plastových obalov",
-    alts: ["Skladová hala pre OMA CZ", "Skladová hala pre OMA CZ, ďalší pohľad", "Skladová hala pre OMA CZ, ďalší pohľad", "Skladová hala pre OMA CZ, ďalší pohľad"],
+    alts: ["Skladová hala pre OMA CZ", "Skladová hala pre OMA CZ, ďalší pohľad", "Skladová hala pre OMA CZ, ďalší pohľad"],
   },
   "skladova-hala-gienger-ostrava": {
     title: "Skladová hala pre GIENGER v Ostrave",

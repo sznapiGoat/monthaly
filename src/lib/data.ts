@@ -355,8 +355,8 @@ export const realizations: Realization[] = [
     summary: "Dvojice velkokapacitních skladových hal. Každá z hal nabízí půdorysnou plochu 960 m² a rozměry 16 × 60 × 7 m.",
     notes: ["Dvě samostatné haly", "Celková půdorysná plocha 1 920 m²", "Rozměry jedné haly 16 × 60 × 7 m"],
     photos: [
-      r("mosnov.webp", "Dvě bílé skladové haly v Mošnově"),
-      r("mosnov-1.webp", "Skladové haly v Mošnově za oplocením areálu"),
+      // mosnov.webp vyřazena: na plotě visí cedule „Stavbu provádí NADIR“.
+      r("mosnov-1.webp", "Dvě bílé skladové haly v Mošnově za oplocením areálu"),
       r("mosnov-2.webp", "Montáž konstrukce haly v Mošnově z plošiny"),
     ],
   },
@@ -743,7 +743,6 @@ export const realizations: Realization[] = [
     photos: [
       r("skladova-hala-oma-cerna-hora.webp", "Skladová hala pro OMA CZ"),
       r("skladova-hala-oma-cerna-hora-1.webp", "Skladová hala pro OMA CZ, další pohled"),
-      r("skladova-hala-oma-cerna-hora-2.webp", "Skladová hala pro OMA CZ, další pohled"),
       r("skladova-hala-oma-cerna-hora-3.webp", "Skladová hala pro OMA CZ, další pohled"),
     ],
   },
