@@ -69,7 +69,7 @@ export type Hall = {
   specs?: { k: string; v: string }[];
 };
 
-// Technické provedení montovaných hal. Zdroj: stránky typů hal na nelpet.cz (2020–2025), před spuštěním potvrdit u klienta.
+// Technické provedení montovaných hal. Zdroj: stránky typů hal na nelpet.cz (2020-2025), před spuštěním potvrdit u klienta.
 export const hallSpecs: { k: string; v: string }[] = [
   { k: "Rozměry", v: "Šířka až 60 m podle potřeby, délka bez omezení v modulech po 5 m." },
   { k: "Konstrukce", v: "Hliníkové slitiny 6005 AT6, 6061 T6 a 6082 T6, nebo žárově zinkovaná ocel S235JR a S355JR." },

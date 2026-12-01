@@ -46,7 +46,7 @@ export function Realizations({ lang }: { lang: Lang }) {
       </section>
       <CtaBand
         lang={lang}
-        title={t("Podobný prostor pro vás?", "Podobný priestor pre vás?")}
+        title={t("Postavíme podobnou i vám.", "Postavíme podobnú aj vám.")}
         text={t(
           "Napište, která realizace se vám líbí a co potřebujete vy. Navrhneme řešení pro vaše místo a provoz.",
           "Napíšte, ktorá realizácia sa vám páči a čo potrebujete vy. Navrhneme riešenie pre vaše miesto a prevádzku.",

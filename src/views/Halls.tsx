@@ -113,7 +113,7 @@ export function Halls({ lang }: { lang: Lang }) {
         <div className={`${container} grid gap-12 lg:grid-cols-12`}>
           <div className="lg:col-span-5">
             <h2 className="font-display text-[42px] leading-[0.92] text-ink sm:text-[49px]">
-              {t("Ještě nevíte, která je ta pravá?", "Ešte neviete, ktorá je tá pravá?")}
+              {t("S výběrem vám pomůžeme.", "S výberom vám pomôžeme.")}
             </h2>
             <p className="mt-6 max-w-sm text-[17px] leading-relaxed text-dim">
               {t(

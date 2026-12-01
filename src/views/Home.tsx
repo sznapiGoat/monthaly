@@ -134,22 +134,28 @@ export function Home({ lang }: { lang: Lang }) {
 
       {/* Poutáky ze zadání */}
       <section aria-labelledby="poutaky" className="bg-brand py-20 text-white md:py-28">
-        <div className={container}>
-          <h2 id="poutaky" className="font-display text-[40px] leading-[0.95] sm:text-[51px]">
-            {t("Velké plány. Výjimečný prostor.", "Veľké plány. Výnimočný priestor.")}
-          </h2>
-          <ol className="mt-14 grid gap-12 lg:grid-cols-3 lg:gap-8">
+        <div className={`${container} grid gap-12 lg:grid-cols-12 lg:gap-16`}>
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <h2 id="poutaky" className="font-display text-[40px] leading-[0.95] sm:text-[51px]">
+                {t("Velké plány. Výjimečný prostor.", "Veľké plány. Výnimočný priestor.")}
+              </h2>
+              <Link href={l("/poptavka")} className={`${btn.primary} mt-10`}>
+                {t("Nezávazná poptávka", "Nezáväzný dopyt")}
+              </Link>
+            </div>
+          </div>
+          <ol className="flex flex-col lg:col-span-8">
             {banners.map((b) => (
-              <li key={b.label} className={`border-t-[3px] border-azure pt-7 ${b.order}`}>
+              <li key={b.label} className={`grid gap-3 border-t border-white/20 py-9 first:border-t-[3px] first:border-azure first:pt-8 sm:grid-cols-[140px_1fr] sm:gap-8 ${b.order}`}>
                 <p className="text-[15px] font-semibold text-azure">{b.label}</p>
-                <h3 className="mt-4 font-display text-[29px] leading-[1.08] sm:text-[33px]">{b.title}</h3>
-                <p className="mt-4 text-[16px] leading-relaxed text-white/75">{b.text}</p>
+                <div>
+                  <h3 className="font-display text-[29px] leading-[1.08] sm:text-[33px]">{b.title}</h3>
+                  <p className="mt-4 max-w-[58ch] text-[16px] leading-relaxed text-white/75">{b.text}</p>
+                </div>
               </li>
             ))}
           </ol>
-          <Link href={l("/poptavka")} className={`${btn.primary} mt-14`}>
-            {t("Nezávazná poptávka", "Nezáväzný dopyt")}
-          </Link>
         </div>
       </section>
 
@@ -254,13 +260,21 @@ export function Home({ lang }: { lang: Lang }) {
 
       {/* FAQ */}
       <section id="otazky" className="scroll-mt-[72px] py-20 md:py-28">
-        <div className={`${container} grid gap-12 lg:grid-cols-12`}>
-          <div className="lg:col-span-5">
+        <div className={container}>
+          <div className="mx-auto max-w-3xl">
             <h2 className={h2}>{t("Ještě než začneme.", "Ešte než začneme.")}</h2>
             <p className={lead}>{t("Nemusíte mít všechno vyřešené. Pro první rozhovor stačí váš záměr.", "Nemusíte mať všetko vyriešené. Na prvý rozhovor stačí váš zámer.")}</p>
-            <Link href={l("/kontakt")} className={`${link} mt-6 inline-block`}>
-              {t("Zeptejte se nás", "Opýtajte sa nás")}
-            </Link>
+            <div className="mt-10">
+              <Faq items={[0, 1, 2, 6].map((i) => faq[i])} />
+            </div>
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+              <Link href={l("/jak-pracujeme#otazky")} className={link}>
+                {t("Všechny otázky", "Všetky otázky")}
+              </Link>
+              <Link href={l("/kontakt")} className={link}>
+                {t("Zeptejte se nás", "Opýtajte sa nás")}
+              </Link>
+            </div>
             {/* Pronájem jen malým řádkem: primární je prodej (zadání 11/2026). */}
             <p className="mt-10 text-[14px] leading-relaxed text-dim">
               {t("Halu potřebujete jen na čas? Zeptejte se na pronájem:", "Halu potrebujete len na čas? Opýtajte sa na prenájom:")}{" "}
@@ -268,9 +282,6 @@ export function Home({ lang }: { lang: Lang }) {
                 {rental.name}, <span className="tabular-nums">{rental.phoneLabel}</span>
               </a>
             </p>
-          </div>
-          <div className="lg:col-span-7">
-            <Faq items={[0, 1, 2, 6].map((i) => faq[i])} />
           </div>
         </div>
       </section>

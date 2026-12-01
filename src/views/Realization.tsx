@@ -112,7 +112,7 @@ export function Realization({ lang, slug }: { lang: Lang; slug: string }) {
       <section className="bg-night text-white">
         <div className={`${container} grid gap-8 py-16 md:grid-cols-12 md:items-center md:py-20`}>
           <div className="md:col-span-8">
-            <h2 className="font-display text-[33px] leading-[1.12] sm:text-[40px]">{t("Podobný prostor pro váš záměr?", "Podobný priestor pre váš zámer?")}</h2>
+            <h2 className="font-display text-[33px] leading-[1.12] sm:text-[40px]">{t("Podobnou halu postavíme i vám.", "Podobnú halu postavíme aj vám.")}</h2>
             <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-white/70">
               {t(
                 "Napište nám, co vás na této realizaci zaujalo. Navrhneme řešení pro vaše podmínky.",

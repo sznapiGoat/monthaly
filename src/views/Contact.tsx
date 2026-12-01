@@ -120,7 +120,7 @@ export function Contact({ lang }: { lang: Lang }) {
             </dl>
           </div>
           <div className="border-t-[3px] border-azure pt-8 lg:col-span-5 lg:col-start-8">
-            <h2 className="font-display text-[33px] leading-[1.12] text-ink">{t("Raději všechno sepíšete?", "Radšej všetko spíšete?")}</h2>
+            <h2 className="font-display text-[33px] leading-[1.12] text-ink">{t("Poptávka ve třech krocích.", "Dopyt v troch krokoch.")}</h2>
             <p className="mt-4 text-[17px] leading-relaxed text-dim">
               {t(
                 "Poptávka vás provede třemi kroky: využití, orientační rozměry a kontakt. Na jejím základě připravíme kalkulaci.",
