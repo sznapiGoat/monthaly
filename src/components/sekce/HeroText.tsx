@@ -15,7 +15,7 @@ export function HeroText({ lang }: { lang: Lang }) {
             Montované haly <br className="max-[379px]:hidden lg:hidden" />
             <span className="whitespace-nowrap">{t("na míru.", "na mieru.")}</span>
           </span>
-          <span className="mt-2 block text-[31px] leading-[0.99] text-white/90 sm:text-[42px] lg:text-[49px]">
+          <span className="mt-2 block text-[31px] font-medium leading-[0.99] text-white/90 sm:text-[42px] lg:text-[49px]">
             {t("Od návrhu po montáž.", "Od návrhu po montáž.")}
           </span>
         </h1>

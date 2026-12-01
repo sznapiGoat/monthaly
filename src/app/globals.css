@@ -14,8 +14,8 @@
   --color-line: #d6dfe7;
   --color-line-dark: #343b5c;
 
-  --font-display: var(--font-display-face), Georgia, serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
 
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -33,10 +33,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.font-display {
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  font-feature-settings: "kern", "liga";
+/* V base vrstvě, aby šla váha jednotlivých nadpisů přepsat utilitou (např. font-medium u podnadpisu). */
+@layer base {
+  .font-display {
+    font-weight: 700;
+    font-stretch: 108%;
+    letter-spacing: -0.025em;
+    font-feature-settings: "kern", "liga";
+  }
 }
 
 ::selection {

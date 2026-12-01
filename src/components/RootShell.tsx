@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { EB_Garamond, Manrope } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Footer } from "@/components/Footer";
 import { MobileCta } from "@/components/MobileCta";
@@ -10,21 +10,13 @@ import { absolute, alternates, pick, type Lang } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
 import "@/app/globals.css";
 
-// Nadpisy: patkový řez podle konceptu klienta. Cormorant z konceptu má v češtině vadné háčky (ž, ě), EB Garamond je kreslí správně.
-const display = EB_Garamond({
-  // Jen řez 600, který nadpisy používají: písma se před vykreslením stahuje co nejméně.
+// Koncept: jedno grotesk písmo na nadpisy i text. Logomanuál předepisuje Helvetica Neue, Archivo je volně dostupný
+// grotesk podobného ražení s osou šířky (nadpisy v rozšířeném řezu, text v běžném).
+const archivo = Archivo({
   subsets: ["latin", "latin-ext"],
-  weight: "600",
-  variable: "--font-display-face",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-manrope",
-  display: "swap",
-  // Text těla se vykreslí náhradním písmem s upravenými metrikami, stahování nesmí brzdit písmo nadpisu.
-  preload: false,
 });
 
 export const rootMetadata = (lang: Lang): Metadata => {
@@ -78,7 +70,7 @@ const jsonLd = (lang: Lang) => ({
 
 export function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
-    <html lang={lang} className={`${display.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={archivo.variable} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: seasonScript }} />
         <a
