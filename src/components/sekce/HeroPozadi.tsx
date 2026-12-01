@@ -32,7 +32,7 @@ export function HeroPozadi({ lang }: { lang: Lang }) {
       {variant === "render" ? <Hero3D key="render" lang={lang} /> : <HeroStock key="stock" lang={lang} />}
 
       <div className="fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/20 bg-night/90 p-1 text-[12px] shadow-lg backdrop-blur max-md:bottom-[84px]">
-        <span className="whitespace-nowrap px-2 text-white/50">Pozadí</span>
+        <span className="whitespace-nowrap px-2 text-white/65">Pozadí</span>
         {variants.map((v) => (
           <button
             key={v.id}

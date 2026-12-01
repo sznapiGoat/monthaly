@@ -50,9 +50,16 @@ body {
     outline: 2px solid var(--color-azure);
     outline-offset: 3px;
   }
-  /* Bez osamocených slov na konci odstavce. */
-  p {
+  /* Bez osamocených slov na konci odstavce a nadpisů. */
+  p,
+  dd,
+  li {
     text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 }
 

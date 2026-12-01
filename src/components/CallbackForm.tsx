@@ -35,9 +35,9 @@ export function CallbackForm({ lang, caller, tone = "light" }: { lang: Lang; cal
     }
   };
 
-  const muted = tone === "azure" ? "text-night/75" : "text-dim";
+  const muted = tone === "azure" ? "text-night/90" : "text-dim";
   const field =
-    "block w-full rounded-md border bg-white px-4 py-3 text-[16px] text-ink placeholder:text-dim/60 focus:outline-none focus:ring-2 " +
+    "mt-1.5 block w-full rounded-md border bg-white px-4 py-3 text-[16px] text-ink focus:outline-none focus:ring-2 " +
     (tone === "azure" ? "border-night/20 focus:border-night focus:ring-night/30" : "border-line focus:border-brand focus:ring-azure/40");
 
   if (status === "done") {
@@ -53,30 +53,15 @@ export function CallbackForm({ lang, caller, tone = "light" }: { lang: Lang; cal
       <p className="text-[15px] font-semibold">
         {t(`Nechcete vyplňovat? Nechte nám číslo, ${caller} vám zavolá.`, `Nechcete vypĺňať? Nechajte nám číslo, ${caller} vám zavolá.`)}
       </p>
-      <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
-        <label className="sr-only" htmlFor={`cb-jmeno-${tone}`}>
+      <div className="mt-4 grid items-end gap-3 sm:grid-cols-[1fr_1fr_auto]">
+        <label className="block text-[14px] font-semibold">
           {t("Jméno", "Meno")}
+          <input value={jmeno} onChange={(e) => setJmeno(e.target.value)} autoComplete="name" className={field} />
         </label>
-        <input
-          id={`cb-jmeno-${tone}`}
-          value={jmeno}
-          onChange={(e) => setJmeno(e.target.value)}
-          autoComplete="name"
-          placeholder={t("Jméno", "Meno")}
-          className={field}
-        />
-        <label className="sr-only" htmlFor={`cb-tel-${tone}`}>
+        <label className="block text-[14px] font-semibold">
           {t("Telefon", "Telefón")}
+          <input type="tel" value={telefon} onChange={(e) => setTelefon(e.target.value)} autoComplete="tel" className={`${field} tabular-nums`} />
         </label>
-        <input
-          id={`cb-tel-${tone}`}
-          type="tel"
-          value={telefon}
-          onChange={(e) => setTelefon(e.target.value)}
-          autoComplete="tel"
-          placeholder={t("Telefon", "Telefón")}
-          className={`${field} tabular-nums`}
-        />
         <button
           type="submit"
           disabled={status === "sending"}

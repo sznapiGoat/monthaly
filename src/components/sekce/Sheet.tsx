@@ -20,7 +20,7 @@ export function Sheet({ children, stamp }: { children: React.ReactNode; stamp: R
 export function StampCell({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
   return (
     <div className={`px-3 py-2 ${className}`}>
-      <div className="text-white/45">{label}</div>
+      <div className="text-white/60">{label}</div>
       <div className="font-semibold text-white">{children}</div>
     </div>
   );

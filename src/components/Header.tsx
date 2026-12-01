@@ -25,7 +25,7 @@ function LangSwitch({ lang, pathname, light }: { lang: Lang; pathname: string; l
             hrefLang={l}
             lang={l}
             aria-label={l === "cs" ? "Česky" : "Slovensky"}
-            className={`rounded px-1.5 py-1 underline-offset-4 hover:underline ${light ? "text-white/60 hover:text-white" : "text-dim hover:text-brand"}`}
+            className={`rounded px-1.5 py-1 underline-offset-4 hover:underline ${light ? "text-white/85 hover:text-white" : "text-dim hover:text-brand"}`}
           >
             {l === "cs" ? "CZ" : "SK"}
           </a>

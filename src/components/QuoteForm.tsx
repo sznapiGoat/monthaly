@@ -20,7 +20,7 @@ const pill = (on: boolean) =>
   }`;
 
 const input =
-  "mt-2 block w-full scroll-mt-32 rounded-md border border-line bg-white px-4 py-3 text-[16px] text-ink placeholder:text-dim/60 focus:border-brand focus:outline-none focus:ring-2 focus:ring-azure/40";
+  "mt-2 block w-full scroll-mt-32 rounded-md border border-line bg-white px-4 py-3 text-[16px] text-ink placeholder:text-dim/90 focus:border-brand focus:outline-none focus:ring-2 focus:ring-azure/40";
 
 const label = "block text-[15px] font-semibold text-ink";
 

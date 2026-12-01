@@ -145,9 +145,10 @@ export function Home({ lang }: { lang: Lang }) {
               </Link>
             </div>
           </div>
-          <ol className="flex flex-col lg:col-span-8">
+          {/* Silná linka patří celému seznamu, ne prvnímu bodu: pořadí bodů se mění podle sezóny (CSS order). */}
+          <ol className="flex flex-col border-t-[3px] border-azure lg:col-span-8">
             {banners.map((b) => (
-              <li key={b.label} className={`grid gap-3 border-t border-white/20 py-9 first:border-t-[3px] first:border-azure first:pt-8 sm:grid-cols-[140px_1fr] sm:gap-8 ${b.order}`}>
+              <li key={b.label} className={`grid gap-3 border-b border-white/20 py-9 sm:grid-cols-[140px_1fr] sm:gap-8 ${b.order}`}>
                 <p className="text-[15px] font-semibold text-azure">{b.label}</p>
                 <div>
                   <h3 className="font-display text-[29px] leading-[1.08] sm:text-[33px]">{b.title}</h3>

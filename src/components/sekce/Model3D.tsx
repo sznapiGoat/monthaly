@@ -312,7 +312,7 @@ export function Model3D({ lang }: { lang: Lang }) {
               {t("Poptat tuto halu", "Dopytovať túto halu")} →
             </Link>
           </div>
-          <p className="text-[11px] text-white/45 sm:col-span-2">
+          <p className="text-[12px] text-white/65 sm:col-span-2">
             {t(
               "Orientační model. Konstrukci navrhne projektant podle zatížení v místě stavby. Model otočíte tažením.",
               "Orientačný model. Konštrukciu navrhne projektant podľa zaťaženia v mieste stavby. Model otočíte ťahaním.",
