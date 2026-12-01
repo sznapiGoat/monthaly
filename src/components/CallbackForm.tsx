@@ -12,7 +12,7 @@ export function CallbackForm({ lang, caller, tone = "light" }: { lang: Lang; cal
   const [jmeno, setJmeno] = useState("");
   const [telefon, setTelefon] = useState("");
   const [web, setWeb] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "done" | "demo" | "error">("idle");
   const [error, setError] = useState("");
 
   const submit = async (e: React.FormEvent) => {
@@ -29,7 +29,9 @@ export function CallbackForm({ lang, caller, tone = "light" }: { lang: Lang; cal
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ druh: "zavolat", jmeno, telefon, web, stranka: pathname, lang }),
       });
-      setStatus(res.ok ? "done" : "error");
+      const data = await res.json().catch(() => ({}));
+      // Bez nastaveného odesílání (ukázková verze) se nic neodešle: nepředstírat, že někdo zavolá.
+      setStatus(!res.ok ? "error" : data.demo ? "demo" : "done");
     } catch {
       setStatus("error");
     }
@@ -39,6 +41,14 @@ export function CallbackForm({ lang, caller, tone = "light" }: { lang: Lang; cal
   const field =
     "mt-1.5 block w-full rounded-md border bg-white px-4 py-3 text-[16px] text-ink focus:outline-none focus:ring-2 " +
     (tone === "azure" ? "border-night/20 focus:border-night focus:ring-night/30" : "border-line focus:border-brand focus:ring-azure/40");
+
+  if (status === "demo") {
+    return (
+      <p role="status" className="text-[17px] font-semibold">
+        {t("Toto je ukázková verze webu, číslo se nikam neodeslalo.", "Toto je ukážková verzia webu, číslo sa nikam neodoslalo.")}
+      </p>
+    );
+  }
 
   if (status === "done") {
     return (
