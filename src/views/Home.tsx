@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HallCard, RealizationCard } from "@/components/Cards";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
-import { HeroPozadi } from "@/components/sekce/HeroPozadi";
+import { Hero3D } from "@/components/sekce/Hero3D";
 import { HeroText } from "@/components/sekce/HeroText";
 import { Model3D } from "@/components/sekce/Model3D";
 import { getContent } from "@/lib/content";
@@ -63,7 +63,7 @@ export function Home({ lang }: { lang: Lang }) {
     <>
       {/* Hero */}
       <section id="hero" className="relative isolate overflow-clip bg-night pt-[72px] text-white">
-        <HeroPozadi lang={lang} />
+        <Hero3D lang={lang} />
         <HeroText lang={lang} />
 
         <div className="border-t border-white/15 bg-night/80">
