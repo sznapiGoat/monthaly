@@ -83,22 +83,6 @@ export function Home({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* Zákazníci: tenký pruh hned pod hero, ať jsou známá jména vidět hned. */}
-      <section aria-labelledby="zakaznici" className="border-b border-line py-10 md:py-12">
-        <div className={container}>
-          <h2 id="zakaznici" className="text-[15px] font-semibold text-dim">
-            {t("Haly stavíme pro firmy i instituce", "Haly staviame pre firmy aj inštitúcie")}
-          </h2>
-          <ul className="mt-6 grid grid-cols-4 items-center gap-x-6 gap-y-5 sm:grid-cols-8 sm:gap-x-8">
-            {clients.map((c) => (
-              <li key={c.name} className="flex justify-center">
-                <Img src={c.logo} alt={c.name} width={200} height={133} className="h-auto w-full max-w-[110px] opacity-70" />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* Typy hal */}
       <section className="py-20 md:py-28">
         <div className={container}>
@@ -128,6 +112,22 @@ export function Home({ lang }: { lang: Lang }) {
                 </li>
               );
             })}
+          </ul>
+        </div>
+      </section>
+
+      {/* Zákazníci: tenký pruh pod výběrem typů hal. */}
+      <section aria-labelledby="zakaznici" className="border-t border-line py-10 md:py-12">
+        <div className={container}>
+          <h2 id="zakaznici" className="text-[15px] font-semibold text-dim">
+            {t("Haly stavíme pro firmy i instituce", "Haly staviame pre firmy aj inštitúcie")}
+          </h2>
+          <ul className="mt-6 grid grid-cols-4 items-center gap-x-6 gap-y-5 sm:grid-cols-8 sm:gap-x-8">
+            {clients.map((c) => (
+              <li key={c.name} className="flex justify-center">
+                <Img src={c.logo} alt={c.name} width={200} height={133} className="h-auto w-full max-w-[110px] opacity-70" />
+              </li>
+            ))}
           </ul>
         </div>
       </section>
