@@ -224,6 +224,73 @@ export const skRealizationCategories: Record<RealizationCategory, string> = {
 };
 
 export const skRealizations: Record<string, RealizationText> = {
+  "zateplena-hala-kresice": {
+    title: "Zateplená hala v Křešiciach",
+    kind: "Zateplená hala",
+    summary: "Montovaná zateplená hala s oceľovou pozinkovanou konštrukciou a opláštením zo sendvičových PIR panelov s rozmermi 24 × 17 × 5,3 m. Dodali a nainštalovali sme 3 únikové dvere, 8 plastových okien a dažďový odkvapový systém. Štyri elektrické sekcionálne brány a betónovú podlahu si klient doplní sám.",
+    notes: ["Opláštenie zo sendvičových PIR panelov", "Oceľová pozinkovaná konštrukcia", "Montáž za 12 pracovných dní"],
+    alts: ["Zateplená hala v Křešiciach so štyrmi otvormi na brány", "Hala v Křešiciach s červeným oplechovaním", "Bočná stena haly v Křešiciach s oknami", "Interiér zateplenej haly v Křešiciach", "Zadná stena haly v Křešiciach s radom okien", "Oceľová konštrukcia haly v Křešiciach počas montáže"],
+  },
+  "hala-v-hale-ostrava": {
+    title: "Hala v hale v Ostrave",
+    kind: "Hala v hale",
+    summary: "Vstavba typu „hala v hale“ na úpravu a servis lokomotív a vagónov. Ľahká a odolná hliníková konštrukcia s izolačným termo opláštením udržiava vo vnútri pracovného priestoru príjemnú teplotu. Hala má jednu posuvnú bránu a únikové dvere, postavili sme ju za 2 dni.",
+    notes: ["Vstavba do existujúcej haly", "Hliníková konštrukcia s termo opláštením", "Montáž za 2 dni"],
+    use: "Servis lokomotív a vagónov",
+    alts: ["Hala v hale s posuvnou bránou v ostravskom depe", "Lokomotíva vo vnútri haly v hale v Ostrave", "Čelo haly v hale v Ostrave s bránou", "Lokomotíva pri bočnej stene haly v Ostrave", "Hala v hale v Ostrave z ochodze"],
+  },
+  "prestresek-kalinkovo": {
+    title: "Oceľový prístrešok v Kalinkove",
+    kind: "Oceľový prístrešok",
+    summary: "Oceľový prístrešok 12 × 4,2 m s výškou 6 m slúži ako kryté prekladisko. Pultová strecha aj bočné steny sú opláštené trapézovým plechom, zadnú stenu tvorí sieťovina. Súčasťou dodávky bol odkvapový systém, stavba bola hotová za 3 dni.",
+    notes: ["Kryté prekladisko", "Pultová strecha z trapézového plechu", "Realizácia na Slovensku"],
+    use: "Kryté prekladisko",
+    alts: ["Oceľový prístrešok v Kalinkove za súmraku", "Prístrešok v Kalinkove v logistickom areáli", "Bočná stena prístrešku v Kalinkove z trapézového plechu", "Konštrukcia prístrešku v Kalinkove zhora počas montáže"],
+  },
+  "skladove-haly-turnov": {
+    title: "Dve skladové haly v Turnove",
+    kind: "Skladové haly",
+    summary: "Dve plachtové skladové haly s rozmermi 8,5 × 10 × 5,5 m a 10 × 12 × 5,5 m na nerovnom teréne. Každý stĺpik konštrukcie sme výškovo upravili podľa podložia. Obe haly majú odolnú PVC plachtu a posuvné brány, montáž oboch trvala 2 dni.",
+    notes: ["Stĺpiky upravené podľa terénu", "PVC plachta a posuvné brány", "Montáž za 2 dni"],
+    alts: ["Plachtová skladová hala v Turnove s posuvnou bránou", "Obe skladové haly v Turnove v areáli firmy", "Hala v Turnove pri existujúcej budove", "Haly v Turnove na nerovnom teréne", "Hala v Turnove za oplotením"],
+  },
+  "jezdecka-hala-lojovice": {
+    title: "Jazdecká hala v Lojoviciach",
+    kind: "Jazdecká hala",
+    summary: "Krytá jazdiareň na celoročný tréning koní a jazdcov s odolným PVC opláštením a kompletným odkvapovým systémom. Svetlo a cirkuláciu vzduchu zabezpečuje transparentný štít, druhý štít z protiveternej sieťoviny a prevzdušňovací pás zo sieťoviny po celej 65-metrovej dĺžke. Dve posuvné brány, jedna s prejazdom širokým 10 m, pustia dnu aj veľkú techniku.",
+    notes: ["Transparentný štít a prevzdušňovací pás", "Brána s prejazdom 10 m", "Montáž za 2 týždne"],
+    use: "Jazdiareň pre kone",
+    alts: ["Hotová jazdecká hala v Lojoviciach s transparentným štítom", "Krytá jazdiareň v Lojoviciach zvnútra", "Bočná stena jazdiarne v Lojoviciach s prevzdušňovacím pásom", "Strešná konštrukcia jazdiarne v Lojoviciach", "Divácka tribúna v jazdiarni v Lojoviciach", "Konštrukcia jazdiarne v Lojoviciach z dronu", "Montáž konštrukcie jazdiarne v Lojoviciach so žeriavom"],
+  },
+  "kompaktni-hala-vrable": {
+    title: "Kompaktná hala vo Vrábľoch",
+    kind: "Skladová hala",
+    summary: "Kompaktná montovaná hala 12 × 12 × 5 m na skladovanie aj prevádzku. Antikondenzačná membrána chráni uskladnený materiál pred vlhkosťou a odkvapkávaním vody. Vjazd zabezpečuje elektrická sekcionálna brána, na bezpečný pohyb osôb slúžia únikové dvere. Montáž trvala 2 dni.",
+    notes: ["Antikondenzačná membrána", "Elektrická sekcionálna brána", "Realizácia na Slovensku"],
+    alts: ["Kompaktná hala vo Vrábľoch s otvorenou bránou", "Hala vo Vrábľoch s únikovými dverami", "Interiér haly vo Vrábľoch s antikondenzačnou membránou"],
+  },
+  "zateplena-hala-nahy-ujezdec": {
+    title: "Zateplená hala v Nahom Újezdci",
+    kind: "Zateplená hala",
+    summary: "Zateplená montovaná hala 8 × 12 × 4,5 m spája dobré izolačné vlastnosti s rýchlou výstavbou. Obvodový plášť tvoria izolačné sendvičové PIR panely, strechu odolná plachta Thermo PVC so svetlíkmi na prirodzené presvetlenie. Prístup zabezpečuje posuvná brána a únikové dvere. Montáž trvala 2 dni.",
+    notes: ["PIR panely a strecha Thermo PVC", "Svetlíky v streche", "Montáž za 2 dni"],
+    alts: ["Zateplená hala v Nahom Újezdci s oknami a posuvnou bránou", "Hala v Nahom Újezdci za plotom", "Montáž sendvičových panelov v Nahom Újezdci"],
+  },
+  "skladova-hala-doudleby-nad-orlici": {
+    title: "Skladová hala v Doudleboch nad Orlicí",
+    kind: "Skladová hala",
+    summary: "Montovaná hala 12 × 20 × 5 m navrhnutá na efektívnu logistiku a manipuláciu s tovarom. Presah strechy vytvára krytý priestor na nájazd a vykládku kamióna za každého počasia. Do haly vedie päť posuvných brán, štít a strešné volány majú zákazkovú potlač. Montáž trvala 2 dni.",
+    notes: ["Presah strechy na vykládku kamióna", "5 posuvných brán", "Potlač štítu a volánov"],
+    use: "Logistika a manipulácia s tovarom",
+    alts: ["Skladová hala v Doudleboch nad Orlicí s potlačou štítu", "Rad posuvných brán haly v Doudleboch nad Orlicí", "Hala v Doudleboch nad Orlicí s presahom strechy"],
+  },
+  "zateplena-hala-rokytnice-v-orlickych-horach": {
+    title: "Zateplená hala v Rokytnici v Orlických horách",
+    kind: "Zateplená hala",
+    summary: "Odolná zateplená montovaná hala 10 × 20 × 4 m do náročnejších horských podmienok. Obvodový plášť tvoria izolačné sendvičové PIR panely, strechu termo plachta s odkvapovým systémom na spoľahlivý odvod vody. Hala má dve posuvné brány a únikové dvere, montáž trvala 2 dni.",
+    notes: ["PIR panely a termo plachta", "2 posuvné brány a únikové dvere", "Montáž za 2 dni"],
+    alts: ["Zateplená hala v Rokytnici v Orlických horách s posuvnými bránami", "Čelo haly v Rokytnici v Orlických horách", "Hala v Rokytnici v Orlických horách z diaľky"],
+  },
   "skladova-hala-steti": {
     title: "Skladová hala v Štětí",
     kind: "Skladová hala",

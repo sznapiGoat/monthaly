@@ -22,7 +22,8 @@ export const realizationsMeta = (lang: Lang): Metadata => {
 export function Realizations({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const { realizations, realizationCategories } = getContent(lang);
-  const bySize = [...realizations].sort((a, b) => a.areaM2 - b.areaM2);
+  // Přístřešek není hala, do „od kompaktní haly … m²“ se nepočítá.
+  const bySize = realizations.filter((r) => !r.slug.startsWith("prestresek-")).sort((a, b) => a.areaM2 - b.areaM2);
   const smallest = bySize[0];
   const largest = bySize[bySize.length - 1];
   const fmt = (n: number) => n.toLocaleString(locales[lang]);
