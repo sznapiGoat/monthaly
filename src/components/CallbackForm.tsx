@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { localize, pick, type Lang } from "@/lib/i18n";
 
-// „Zavolejte mi zpět“ pro ty, kdo nechtějí vyplňovat celou poptávku: jméno a telefon, ozve se obchodník.
-export function CallbackForm({ lang, caller, tone = "light" }: { lang: Lang; caller: string; tone?: "light" | "azure" }) {
+// „Zavolejte mi zpět“ pro ty, kdo nechtějí vyplňovat celou poptávku: jméno a telefon. Bez jména obchodníka (klient 2. 12. 2026).
+export function CallbackForm({ lang, tone = "light" }: { lang: Lang; tone?: "light" | "azure" }) {
   const t = pick(lang);
   const pathname = usePathname();
   const [jmeno, setJmeno] = useState("");
@@ -53,7 +53,7 @@ export function CallbackForm({ lang, caller, tone = "light" }: { lang: Lang; cal
   if (status === "done") {
     return (
       <p role="status" className="text-[17px] font-semibold">
-        {t(`Děkujeme. ${caller} vám zavolá.`, `Ďakujeme. ${caller} vám zavolá.`)}
+        {t("Děkujeme. Brzy se vám ozveme.", "Ďakujeme. Čoskoro sa vám ozveme.")}
       </p>
     );
   }
@@ -61,7 +61,7 @@ export function CallbackForm({ lang, caller, tone = "light" }: { lang: Lang; cal
   return (
     <form onSubmit={submit} noValidate>
       <p className="text-[15px] font-semibold">
-        {t(`Nechcete vyplňovat? Nechte nám číslo, ${caller} vám zavolá.`, `Nechcete vypĺňať? Nechajte nám číslo, ${caller} vám zavolá.`)}
+        {t("Nechcete vyplňovat? Nechte nám číslo, brzy se vám ozveme.", "Nechcete vypĺňať? Nechajte nám číslo, čoskoro sa vám ozveme.")}
       </p>
       <div className="mt-4 grid items-end gap-3 sm:grid-cols-[1fr_1fr_auto]">
         <label className="block text-[14px] font-semibold">

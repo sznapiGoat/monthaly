@@ -40,11 +40,11 @@ export function Realization({ lang, slug }: { lang: Lang; slug: string }) {
   const query = new URLSearchParams({ typ: item.hallType, realizace: item.title }).toString();
 
   const specs = [
-    { k: t("Místo", "Miesto"), v: item.country === "SK" ? `${item.place}, ${t("Slovensko", "Slovensko")}` : item.place },
+    // „Adresa“ místo „Obec“ a bez jména zákazníka (klient 2. 12. 2026).
+    { k: t("Adresa", "Adresa"), v: item.country === "SK" ? `${item.place}, ${t("Slovensko", "Slovensko")}` : item.place },
     { k: t("Využití", "Využitie"), v: item.use ?? item.kind },
     ...(item.dimensions ? [{ k: t("Rozměry", "Rozmery"), v: item.dimensions }] : []),
     ...(item.area ? [{ k: t("Půdorysná plocha", "Pôdorysná plocha"), v: item.area }] : []),
-    ...(item.client ? [{ k: t("Zákazník", "Zákazník"), v: item.client }] : []),
     ...(item.year ? [{ k: t("Rok realizace", "Rok realizácie"), v: String(item.year) }] : []),
     ...(item.assemblyDays ? [{ k: t("Montáž", "Montáž"), v: days(lang, item.assemblyDays) }] : []),
   ];

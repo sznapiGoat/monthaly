@@ -140,6 +140,13 @@ export function Home({ lang }: { lang: Lang }) {
               <h2 id="poutaky" className="font-display text-[40px] leading-[0.95] sm:text-[51px]">
                 {t("Velké plány. Výjimečný prostor.", "Veľké plány. Výnimočný priestor.")}
               </h2>
+              {/* Text od klienta (2. 12. 2026), stejně jako doložka v patičce. */}
+              <p className="mt-6 max-w-[46ch] text-[16px] leading-relaxed text-white/75">
+                {t(
+                  "Společnost MontHaly s.r.o. navazuje na dlouholeté zkušenosti a tradici značky NELPET, jejíž kompletní portfolio realizací, know‑how i užívací práva k obchodní značce jsme oficiálně převzali.",
+                  "Spoločnosť MontHaly s.r.o. nadväzuje na dlhoročné skúsenosti a tradíciu značky NELPET, ktorej kompletné portfólio realizácií, know‑how aj užívacie práva k obchodnej značke sme oficiálne prevzali.",
+                )}
+              </p>
               <Link href={l("/poptavka")} className={`${btn.primary} mt-10`}>
                 {t("Nezávazná poptávka", "Nezáväzný dopyt")}
               </Link>
@@ -165,7 +172,13 @@ export function Home({ lang }: { lang: Lang }) {
         <div className={container}>
           <div>
             <h2 className={h2}>{t("Haly, které už slouží.", "Haly, ktoré už slúžia.")}</h2>
-            <p className={lead}>
+            <p className="mt-5 max-w-[60ch] text-[19px] leading-snug text-ink">
+              {t(
+                "Prohlédněte si vybrané projekty z našeho portfolia, které zahrnuje také veškeré dosavadní realizace převzaté od společnosti NELPET s.r.o.",
+                "Pozrite si vybrané projekty z nášho portfólia, ktoré zahŕňa aj všetky doterajšie realizácie prevzaté od spoločnosti NELPET s.r.o.",
+              )}
+            </p>
+            <p className="mt-3 max-w-[60ch] text-[17px] leading-relaxed text-dim">
               {t(
                 "Konkrétní místa, skutečné projekty. U každé realizace najdete rozměry, plochu a fotografie ze stavby.",
                 "Konkrétne miesta, skutočné projekty. Pri každej realizácii nájdete rozmery, plochu a fotografie zo stavby.",

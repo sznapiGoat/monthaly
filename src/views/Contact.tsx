@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
 import { CallbackForm } from "@/components/CallbackForm";
+import { MapaRealizaci } from "@/components/sekce/MapaRealizaci";
+import { toSummary } from "@/components/sekce/types";
 import { getContent } from "@/lib/content";
 import { alternates, localize, pick, type Lang } from "@/lib/i18n";
 import { btn, container } from "@/lib/ui";
@@ -18,7 +20,7 @@ export const contactMeta = (lang: Lang): Metadata => ({
 export function Contact({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const l = (href: string) => localize(lang, href);
-  const { company, contacts, rental, sales } = getContent(lang);
+  const { company, contacts, realizations, rental, sales } = getContent(lang);
   const team = contacts.filter((c) => c.kind === "team");
 
   return (
@@ -74,19 +76,19 @@ export function Contact({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* Zavolejte mi zpět místo druhé mapy realizací (mapa je na stránce Realizace). */}
+      {/* Zavolejte mi zpět pro ty, kdo nechtějí vyplňovat celou poptávku. */}
       <section className="border-t border-line py-16 md:py-20">
         <div className={`${container} grid gap-8 lg:grid-cols-12 lg:items-center`}>
           <h2 className="font-display text-[33px] leading-[1.12] text-ink sm:text-[40px] lg:col-span-4">{t("Zavoláme vám.", "Zavoláme vám.")}</h2>
           <div className="lg:col-span-8">
-            <CallbackForm lang={lang} caller={sales.name} />
+            <CallbackForm lang={lang} />
           </div>
         </div>
       </section>
 
       <section className="bg-mist">
         <div className={`${container} grid gap-12 py-20 md:py-24 lg:grid-cols-12`}>
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5">
             <h2 className="font-display text-[38px] leading-[1.12] text-ink sm:text-[45px]">{company.name}</h2>
             <dl className="mt-8 grid gap-x-8 gap-y-6 text-[16px] sm:grid-cols-2">
               <div>
@@ -95,12 +97,6 @@ export function Contact({ lang }: { lang: Lang }) {
                   {company.street}
                   <br />
                   {company.city}, {t(company.country, "Česká republika")}
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&query=Pavlovsk%C3%A1+21%2C+623+00+Brno"
-                    className="mt-2 block text-[15px] font-semibold text-link underline decoration-link/30 underline-offset-4 hover:decoration-link"
-                  >
-                    {t("Otevřít v mapách", "Otvoriť v mapách")}
-                  </a>
                 </dd>
               </div>
               <div>
@@ -118,18 +114,27 @@ export function Contact({ lang }: { lang: Lang }) {
                 <dd className="mt-1 text-ink">{company.dataBox}</dd>
               </div>
             </dl>
+            <div className="mt-14 border-t-[3px] border-azure pt-8">
+              <h2 className="font-display text-[33px] leading-[1.12] text-ink">{t("Poptávka ve třech krocích.", "Dopyt v troch krokoch.")}</h2>
+              <p className="mt-4 text-[17px] leading-relaxed text-dim">
+                {t(
+                  "Poptávka vás provede třemi kroky: využití, orientační rozměry a kontakt. Na jejím základě připravíme kalkulaci.",
+                  "Dopyt vás prevedie tromi krokmi: využitie, orientačné rozmery a kontakt. Na jeho základe pripravíme kalkuláciu.",
+                )}
+              </p>
+              <Link href={l("/poptavka")} className={`${btn.primary} mt-8`}>
+                {t("Nezávazná poptávka", "Nezáväzný dopyt")}
+              </Link>
+            </div>
           </div>
-          <div className="border-t-[3px] border-azure pt-8 lg:col-span-5 lg:col-start-8">
-            <h2 className="font-display text-[33px] leading-[1.12] text-ink">{t("Poptávka ve třech krocích.", "Dopyt v troch krokoch.")}</h2>
-            <p className="mt-4 text-[17px] leading-relaxed text-dim">
-              {t(
-                "Poptávka vás provede třemi kroky: využití, orientační rozměry a kontakt. Na jejím základě připravíme kalkulaci.",
-                "Dopyt vás prevedie tromi krokmi: využitie, orientačné rozmery a kontakt. Na jeho základe pripravíme kalkuláciu.",
-              )}
-            </p>
-            <Link href={l("/poptavka")} className={`${btn.primary} mt-8`}>
-              {t("Nezávazná poptávka", "Nezáväzný dopyt")}
-            </Link>
+          {/* Mapa všech realizací místo odkazu do map (klient 2. 12. 2026). Bílý kroužek je sídlo v Brně. */}
+          <div className="rounded-md bg-night p-4 text-white sm:p-6 lg:col-span-7">
+            <h2 className="text-[15px] font-semibold text-white/75">
+              {t("Kde už naše haly stojí. Kroužek označuje sídlo v Brně.", "Kde už naše haly stoja. Krúžok označuje sídlo v Brne.")}
+            </h2>
+            <div className="mt-4">
+              <MapaRealizaci lang={lang} realizations={realizations.map(toSummary)} />
+            </div>
           </div>
         </div>
       </section>

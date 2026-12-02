@@ -89,7 +89,7 @@ export function MapaRealizaci({ lang, realizations }: HeroProps) {
         <Link
           key={`c-${a.slug}`}
           href={localize(lang, `/realizace/${a.slug}`)}
-          className="map-card group absolute bottom-3 left-3 flex w-[min(300px,calc(100%-24px))] gap-3 border border-white/20 bg-night/85 p-2 backdrop-blur-sm sm:bottom-5 sm:left-6"
+          className="map-card group relative mt-3 flex w-full gap-3 border border-white/20 bg-night/85 p-2 backdrop-blur-sm sm:absolute sm:bottom-5 sm:left-6 sm:mt-0 sm:w-[min(300px,calc(100%-24px))]"
         >
           <span className="relative block h-[68px] w-[90px] shrink-0 overflow-hidden">
             <Image src={a.photo} alt="" fill sizes="90px" className="object-cover" />

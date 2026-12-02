@@ -64,8 +64,8 @@ export const quoteOptions = (lang: Lang) => {
     // Do e-mailu jde hodnota i se skupinou, třeba „Zateplené: Sendvičové panely“ (sestavuje QuoteForm).
     claddingAdvice: t("Potřebuji poradit", "Potrebujem poradiť"),
     equipment: t(
-      ["Vrata", "Personální dveře", "Okna a prosvětlení", "Osvětlení", "Větrání", "Vytápění", "Podlaha"],
-      ["Brány", "Dvere pre personál", "Okná a presvetlenie", "Osvetlenie", "Vetranie", "Vykurovanie", "Podlaha"],
+      ["Vrata", "Personální dveře", "Okna a prosvětlení", "Osvětlení", "Větrání", "Vytápění", "Okapy"],
+      ["Brány", "Dvere pre personál", "Okná a presvetlenie", "Osvetlenie", "Vetranie", "Vykurovanie", "Odkvapy"],
     ),
     times: t(
       ["Zatím bez konkrétního termínu", "Co nejdříve", "V následujících 3 měsících", "V následujících 6 měsících", "Později, nyní plánuji"],

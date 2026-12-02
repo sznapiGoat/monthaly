@@ -2,7 +2,7 @@
 // Klíčem je slug, ať se nic nerozjede, když se v data.ts změní pořadí.
 import type { Hall, HallGroup, RealizationCategory } from "./data";
 
-type HallText = Pick<Hall, "name" | "short" | "tagline" | "lead" | "features" | "uses" | "prompt" | "specs"> & { alts: string[] };
+type HallText = Pick<Hall, "name" | "short" | "tagline" | "lead" | "features" | "uses" | "prompt" | "specs" | "offer"> & { alts: string[] };
 type RealizationText = { title: string; kind: string; summary: string; notes: string[]; use?: string; alts: string[] };
 
 export const skHallGroups: Record<HallGroup, { label: string; text: string }> = {
@@ -163,25 +163,37 @@ export const skHalls: Record<string, HallText> = {
   "nuzkove-stany": {
     name: "Nožnicové stany",
     short: "Rýchle zastrešenie na trhy a akcie.",
-    tagline: "Stan, ktorý postavíte do minúty a odveziete osobným autom.",
-    lead: "Ľahká hliníková konštrukcia s nožnicovým systémom. Stan rozložíte za chvíľu, menšie rozmery postaví aj jeden človek a plachty potlačíme vaším logom.",
-    features: [
-      { title: "Postavíte do 60 sekúnd", text: "Push systém konštrukciu rýchlo rozloží, zloží aj zaistí. Výšku nastavíte podľa potreby." },
-      { title: "Potlač podľa vás", text: "Strechu aj bočnice potlačíme sublimačnou tlačou. Na bočnice sa dajú aj vymeniteľné bannery na suchý zips." },
-      { title: "Stabilná konštrukcia", text: "Šesťhranné hliníkové profily 40 alebo 50 mm, eloxované proti korózii, s oceľovými pätkami na pevné ukotvenie." },
-    ],
+    tagline: "Rýchle zastrešenie na trhy, firemné akcie aj športové zázemie.",
+    lead: "Stan postavíte za chvíľu bez použitia náradia a jednoducho ho prevezete aj v osobnom aute. Šesťuholníková konštrukcia HEXAGON zaisťuje spoľahlivú stabilitu aj pri menej priaznivých poveternostných podmienkach.",
+    features: [],
     uses: ["Predajné a výstavné stánky", "Firemné a športové akcie", "Trhy a festivaly"],
     prompt: {
       title: "Koľko stanov a v akom rozmere potrebujete?",
       text: "Napíšte rozmer, počet stanov a či chcete potlač. Pošlite logo alebo grafiku a pripravíme návrh.",
     },
-    specs: [
-      { k: "Rozmery", v: "2 × 2, 2 × 3, 2 × 4, 3 × 3, 3 × 4,5, 3 × 6, 4 × 4, 4 × 6, 4 × 8 a 5 × 5 m. Stan 4 × 6 m aj bez stredových nôh." },
-      { k: "Konštrukcia", v: "Hexagon 40 (profil 40 mm, stena 1,5 mm) alebo Hexagon 50 (profil 50 mm, stena 2 mm), push systém, nastaviteľná výška." },
-      { k: "Opláštenie", v: "100 % PES s úpravou proti plesni, špineniu a UV, 200 až 270 g/m² s potlačou, 300 až 450 g/m² bez potlače." },
-      { k: "Farby a potlač", v: "17 základných farieb, digitálna sublimačná tlač so svetlostálosťou 6 až 7 z 8." },
-      { k: "V balení", v: "Prepravný vak, kotviace klince a návod." },
-      { k: "Príslušenstvo", v: "Bočnice plné, s oknami aj dverami, polobočnice, záťažové dosky a pieskové vaky, dažďové odkvapy, bannery." },
+    offer: [
+      {
+        title: "Rozmery na výber",
+        items: [
+          { k: "Štandardné", v: "2 × 2 m, 2 × 3 m, 2 × 4 m, 3 × 3 m, 3 × 4,5 m, 3 × 6 m, 4 × 4 m, 4 × 6 m, 4 × 8 m, 5 × 5 m, 6 × 6 m, 3 × 9 m a 4 × 12 m." },
+          { k: "Atypické", v: "3 × 3 × 3 m a 2 × 2 × 4 m." },
+        ],
+      },
+      {
+        title: "Konštrukcia podľa záťaže",
+        items: [
+          { k: "Ľahká hliníková", v: "Profil 45 mm na jednoduchú manipuláciu a montáž aj v menšom počte osôb." },
+          { k: "Masívna hliníková", v: "Profil 57 mm s kovovými spojmi, určený na časté používanie a náročnejšie poveternostné podmienky." },
+        ],
+      },
+      {
+        title: "Opláštenie, potlač a príslušenstvo",
+        items: [
+          { k: "17 farieb na sklade", v: "Nepremokavý polyester s UV ochranou (300 g/m² alebo zosilnený variant 450 g/m²) a odolné PVC (520 g/m²)." },
+          { k: "Reklamná potlač", v: "Celoplošná potlač stanovej látky alebo našité či vymeniteľné bannery na suchý zips. Digitálna sublimačná tlač so svetlostálosťou 6 až 7 z 8." },
+          { k: "Príslušenstvo", v: "Bočnice s oknami a dverami, polobočnice, odkvapy, klince a záťaže." },
+        ],
+      },
     ],
     alts: [
       "Nožnicové stany Pivovaru Chmelnice s pivnými setmi na námestí",
@@ -293,50 +305,50 @@ export const skRealizations: Record<string, RealizationText> = {
     notes: ["Hrací priestor bez stredových stĺpov", "Vykurovanie v zime, otvorené bočnice v lete", "Plachty s potlačou partnerov"],
     alts: ["Hráči plážového volejbalu v športovej hale v Brne", "Interiér haly v Brne s otvorenou strešnou konštrukciou", "Večerný pohľad na nasvietenú športovú halu v Brne"],
   },
-  "hala-alza-praha": {
-    title: "Hala s pultovou strechou pre Alzu",
+  "atypicka-hala-praha": {
+    title: "Hala s pultovou strechou v Prahe",
     kind: "Atypická hala",
-    summary: "Manipulačný sklad s pultovou strechou pre Alzu v Prahe. Hala 15 × 40 m je na jednej strane vysoká 4,5 m, na druhej 9 m.",
+    summary: "Manipulačný sklad s pultovou strechou v Prahe. Hala 15 × 40 m je na jednej strane vysoká 4,5 m, na druhej 9 m.",
     notes: ["Pultová strecha, výška 4,5 až 9 m", "Manipulačný sklad", "Montáž za 4 dni"],
     use: "Manipulačný sklad",
-    alts: ["Hala s pultovou strechou pre Alzu", "Hala s pultovou strechou pre Alzu, ďalší pohľad", "Hala s pultovou strechou pre Alzu, ďalší pohľad", "Hala s pultovou strechou pre Alzu, ďalší pohľad"],
+    alts: ["Hala s pultovou strechou v Prahe", "Hala s pultovou strechou v Prahe, ďalší pohľad", "Hala s pultovou strechou v Prahe, ďalší pohľad", "Hala s pultovou strechou v Prahe, ďalší pohľad"],
   },
-  "skladova-hala-dsv-pavlov": {
-    title: "Skladová hala pre DSV Solutions",
+  "skladova-hala-pavlov": {
+    title: "Skladová hala v Pavlove",
     kind: "Skladová hala",
-    summary: "Skladová hala 18 × 40 m pre logistickú firmu DSV Solutions v Pavlove. Plocha 720 m², montáž za dva dni.",
+    summary: "Skladová hala 18 × 40 m pre logistickú firmu v Pavlove. Plocha 720 m², montáž za dva dni.",
     notes: ["Plocha 720 m²", "Logistický sklad", "Montáž za 2 dni"],
     use: "Skladovanie",
-    alts: ["Skladová hala pre DSV Solutions", "Skladová hala pre DSV Solutions, ďalší pohľad", "Skladová hala pre DSV Solutions, ďalší pohľad", "Skladová hala pre DSV Solutions, ďalší pohľad"],
+    alts: ["Skladová hala v Pavlove", "Skladová hala v Pavlove, ďalší pohľad", "Skladová hala v Pavlove, ďalší pohľad", "Skladová hala v Pavlove, ďalší pohľad"],
   },
-  "skladova-hala-mahle-mnichovo-hradiste": {
-    title: "Skladová hala pre MAHLE Behr",
+  "skladova-hala-mnichovo-hradiste": {
+    title: "Skladová hala v Mnichovom Hradišti",
     kind: "Skladová hala",
-    summary: "Skladová hala 18 × 31 m pre závod MAHLE Behr v Mnichovom Hradišti. Montáž trvala dva dni.",
+    summary: "Skladová hala 18 × 31 m pri výrobnom závode v Mnichovom Hradišti. Montáž trvala dva dni.",
     notes: ["Plocha 558 m²", "Sklad pri výrobnom závode", "Montáž za 2 dni"],
     use: "Skladovanie",
-    alts: ["Skladová hala pre MAHLE Behr", "Skladová hala pre MAHLE Behr, ďalší pohľad", "Skladová hala pre MAHLE Behr, ďalší pohľad"],
+    alts: ["Skladová hala v Mnichovom Hradišti", "Skladová hala v Mnichovom Hradišti, ďalší pohľad", "Skladová hala v Mnichovom Hradišti, ďalší pohľad"],
   },
-  "skladova-hala-heineken-hurbanovo": {
-    title: "Skladová hala pre Heineken Slovensko",
+  "skladova-hala-hurbanovo": {
+    title: "Skladová hala v Hurbanove",
     kind: "Skladová hala",
-    summary: "Skladová hala pre pivovar Heineken v Hurbanove. Rozmery 14 × 20 m a bočná výška 6 m, montáž za dva dni.",
+    summary: "Skladová hala v areáli pivovaru v Hurbanove. Rozmery 14 × 20 m a bočná výška 6 m, montáž za dva dni.",
     notes: ["Bočná výška 6 m", "Areál pivovaru", "Realizácia na Slovensku"],
     use: "Skladovanie",
-    alts: ["Skladová hala pre Heineken Slovensko", "Skladová hala pre Heineken Slovensko, ďalší pohľad", "Skladová hala pre Heineken Slovensko, ďalší pohľad", "Skladová hala pre Heineken Slovensko, ďalší pohľad"],
+    alts: ["Skladová hala v Hurbanove", "Skladová hala v Hurbanove, ďalší pohľad", "Skladová hala v Hurbanove, ďalší pohľad", "Skladová hala v Hurbanove, ďalší pohľad"],
   },
-  "skladova-hala-kongsberg-vrable": {
-    title: "Skladová hala pre Kongsberg Automotive",
+  "skladova-hala-vrable": {
+    title: "Skladová hala vo Vrábľoch",
     kind: "Skladová hala",
-    summary: "Skladová hala na materiál pre Kongsberg Automotive vo Vrábľoch. Bočná výška 7 m, montáž za štyri dni.",
+    summary: "Skladová hala na materiál pre výrobnú firmu vo Vrábľoch. Bočná výška 7 m, montáž za štyri dni.",
     notes: ["Plocha 576 m²", "Bočná výška 7 m", "Realizácia na Slovensku"],
     use: "Skladovanie materiálu",
-    alts: ["Skladová hala pre Kongsberg Automotive", "Skladová hala pre Kongsberg Automotive, ďalší pohľad", "Skladová hala pre Kongsberg Automotive, ďalší pohľad"],
+    alts: ["Skladová hala vo Vrábľoch", "Skladová hala vo Vrábľoch, ďalší pohľad", "Skladová hala vo Vrábľoch, ďalší pohľad"],
   },
   "skladova-hala-dolny-kubin": {
     title: "Skladová hala v Dolnom Kubíne",
     kind: "Skladová hala",
-    summary: "Skladová hala na výrobky pre firmu ITOSS v Dolnom Kubíne. Opláštenie v červenej farbe, montáž za dva dni.",
+    summary: "Skladová hala na výrobky v Dolnom Kubíne. Opláštenie v červenej farbe, montáž za dva dni.",
     notes: ["Farebné opláštenie", "Bočná výška 6 m", "Realizácia na Slovensku"],
     use: "Skladovanie výrobkov",
     alts: ["Skladová hala v Dolnom Kubíne", "Skladová hala v Dolnom Kubíne, ďalší pohľad", "Skladová hala v Dolnom Kubíne, ďalší pohľad"],
@@ -344,39 +356,39 @@ export const skRealizations: Record<string, RealizationText> = {
   "skladova-hala-kysucke-nove-mesto": {
     title: "Skladová hala v Kysuckom Novom Meste",
     kind: "Skladová hala",
-    summary: "Skladová hala 15 × 15 m pre firmu ZIZIN. Plechové opláštenie so zeleným pruhom, postavená za jediný deň.",
+    summary: "Skladová hala 15 × 15 m v Kysuckom Novom Meste. Plechové opláštenie so zeleným pruhom, postavená za jediný deň.",
     notes: ["Plechové opláštenie", "Montáž za 1 deň", "Realizácia na Slovensku"],
     use: "Skladovanie",
     alts: ["Skladová hala v Kysuckom Novom Meste", "Skladová hala v Kysuckom Novom Meste, ďalší pohľad", "Skladová hala v Kysuckom Novom Meste, ďalší pohľad"],
   },
-  "skladova-hala-algeco-presov": {
-    title: "Skladová hala pre Algeco v Prešove",
+  "skladova-hala-presov": {
+    title: "Skladová hala v Prešove",
     kind: "Skladová hala",
-    summary: "Kompaktná skladová hala 10 × 15 m pre Algeco v Prešove, postavená za jeden deň.",
+    summary: "Kompaktná skladová hala 10 × 15 m v Prešove, postavená za jeden deň.",
     notes: ["Plocha 150 m²", "Montáž za 1 deň", "Realizácia na Slovensku"],
     use: "Skladovanie",
-    alts: ["Skladová hala pre Algeco v Prešove", "Skladová hala pre Algeco v Prešove, ďalší pohľad"],
+    alts: ["Skladová hala v Prešove", "Skladová hala v Prešove, ďalší pohľad"],
   },
-  "skladova-hala-oma-cerna-hora": {
-    title: "Skladová hala pre OMA CZ",
+  "skladova-hala-cerna-hora": {
+    title: "Skladová hala v Černej Hore",
     kind: "Skladová hala",
-    summary: "Skladová hala na plastové obaly pre OMA CZ v Černej Hore. Montáž 12 × 26 m trvala dva dni.",
+    summary: "Skladová hala na plastové obaly v Černej Hore. Montáž 12 × 26 m trvala dva dni.",
     notes: ["Plocha 312 m²", "Sklad obalov", "Montáž za 2 dni"],
     use: "Skladovanie plastových obalov",
-    alts: ["Skladová hala pre OMA CZ", "Skladová hala pre OMA CZ, ďalší pohľad", "Skladová hala pre OMA CZ, ďalší pohľad"],
+    alts: ["Skladová hala v Černej Hore", "Skladová hala v Černej Hore, ďalší pohľad", "Skladová hala v Černej Hore, ďalší pohľad"],
   },
-  "skladova-hala-gienger-ostrava": {
-    title: "Skladová hala pre GIENGER v Ostrave",
+  "skladova-hala-ostrava": {
+    title: "Skladová hala v Ostrave",
     kind: "Skladová hala",
-    summary: "Veľkoplošný sklad 20 × 60 m pre veľkoobchod GIENGER. Plocha 1 200 m², montáž za dva dni.",
+    summary: "Veľkoplošný sklad 20 × 60 m pre veľkoobchod v Ostrave. Plocha 1 200 m², montáž za dva dni.",
     notes: ["Plocha 1 200 m²", "Dĺžka 60 m", "Montáž za 2 dni"],
     use: "Skladovanie",
-    alts: ["Skladová hala pre GIENGER v Ostrave", "Skladová hala pre GIENGER v Ostrave, ďalší pohľad", "Skladová hala pre GIENGER v Ostrave, ďalší pohľad"],
+    alts: ["Skladová hala v Ostrave", "Skladová hala v Ostrave, ďalší pohľad", "Skladová hala v Ostrave, ďalší pohľad"],
   },
   "skladova-hala-kelcany": {
     title: "Skladová hala v Kelčanoch",
     kind: "Skladová hala",
-    summary: "Skladová hala 25 × 35 m pre firmu Luve Plast. Široký priestor bez vnútorných podpier, montáž za tri dni.",
+    summary: "Skladová hala 25 × 35 m v Kelčanoch. Široký priestor bez vnútorných podpier, montáž za tri dni.",
     notes: ["Šírka 25 m", "Plocha 875 m²", "Montáž za 3 dni"],
     use: "Skladovanie",
     alts: ["Skladová hala v Kelčanoch", "Skladová hala v Kelčanoch, ďalší pohľad", "Skladová hala v Kelčanoch, ďalší pohľad", "Skladová hala v Kelčanoch, ďalší pohľad"],
@@ -384,7 +396,7 @@ export const skRealizations: Record<string, RealizationText> = {
   "skladova-hala-maly-rohozec": {
     title: "Skladová hala v Malom Rohozci",
     kind: "Skladová hala",
-    summary: "Dlhá skladová hala 17 × 75 m pre výrobcu obalov Mypak. Plocha 1 275 m², montáž za štyri dni.",
+    summary: "Dlhá skladová hala 17 × 75 m pre výrobcu obalov. Plocha 1 275 m², montáž za štyri dni.",
     notes: ["Dĺžka 75 m", "Plocha 1 275 m²", "Montáž za 4 dni"],
     use: "Skladovanie",
     alts: ["Skladová hala v Malom Rohozci", "Skladová hala v Malom Rohozci, ďalší pohľad"],
@@ -400,18 +412,18 @@ export const skRealizations: Record<string, RealizationText> = {
   "skladova-hala-kladno": {
     title: "Skladová hala v Kladne",
     kind: "Skladová hala",
-    summary: "Skladová hala 20 × 50 m pre firmu Solvent. Plocha 1 000 m², montáž za tri dni.",
+    summary: "Skladová hala 20 × 50 m v Kladne. Plocha 1 000 m², montáž za tri dni.",
     notes: ["Plocha 1 000 m²", "Šírka 20 m", "Montáž za 3 dni"],
     use: "Skladovanie",
     alts: ["Skladová hala v Kladne", "Skladová hala v Kladne, ďalší pohľad", "Skladová hala v Kladne, ďalší pohľad"],
   },
-  "hala-prefa-veseli-nad-moravou": {
-    title: "Montovaná hala pre Prefa Brno",
+  "skladova-hala-veseli-nad-moravou": {
+    title: "Skladová hala vo Veselí nad Moravou",
     kind: "Skladová hala",
-    summary: "Montovaná skladová hala pre Prefa Brno vo Veselí nad Moravou. Plechové opláštenie, postavená za jeden deň.",
+    summary: "Montovaná skladová hala vo Veselí nad Moravou. Plechové opláštenie, postavená za jeden deň.",
     notes: ["Plechové opláštenie", "Plocha 192 m²", "Montáž za 1 deň"],
     use: "Skladovanie",
-    alts: ["Montovaná hala pre Prefa Brno", "Montovaná hala pre Prefa Brno, ďalší pohľad", "Montovaná hala pre Prefa Brno, ďalší pohľad", "Montovaná hala pre Prefa Brno, ďalší pohľad"],
+    alts: ["Skladová hala vo Veselí nad Moravou", "Skladová hala vo Veselí nad Moravou, ďalší pohľad", "Skladová hala vo Veselí nad Moravou, ďalší pohľad", "Skladová hala vo Veselí nad Moravou, ďalší pohľad"],
   },
   "zemedelska-hala-stary-jicin": {
     title: "Poľnohospodárska hala v Starom Jičíne",
@@ -422,17 +434,17 @@ export const skRealizations: Record<string, RealizationText> = {
     alts: ["Poľnohospodárska hala v Starom Jičíne", "Poľnohospodárska hala v Starom Jičíne, ďalší pohľad", "Poľnohospodárska hala v Starom Jičíne, ďalší pohľad", "Poľnohospodárska hala v Starom Jičíne, ďalší pohľad"],
   },
   "letecky-hangar-nachod": {
-    title: "Letecký hangár pre Aeroklub Náchod",
+    title: "Letecký hangár v Náchode",
     kind: "Letecký hangár",
-    summary: "Hangár 25 × 15 m na lietadlá Aeroklubu Náchod na letisku vo Vysokove. Montáž za tri dni.",
+    summary: "Hangár 25 × 15 m na lietadlá na letisku vo Vysokove pri Náchode. Montáž za tri dni.",
     notes: ["Šírka 25 m pre lietadlá", "Letisko Vysokov", "Montáž za 3 dni"],
     use: "Sklad lietadiel",
-    alts: ["Letecký hangár pre Aeroklub Náchod", "Letecký hangár pre Aeroklub Náchod, ďalší pohľad", "Letecký hangár pre Aeroklub Náchod, ďalší pohľad", "Letecký hangár pre Aeroklub Náchod, ďalší pohľad"],
+    alts: ["Letecký hangár v Náchode", "Letecký hangár v Náchode, ďalší pohľad", "Letecký hangár v Náchode, ďalší pohľad", "Letecký hangár v Náchode, ďalší pohľad"],
   },
   "letecky-hangar-vyskov": {
     title: "Letecký hangár vo Vyškove",
     kind: "Letecký hangár",
-    summary: "Hangár pre dve lietadlá firmy Swissgreen. Zelené plechové opláštenie, montáž za tri dni.",
+    summary: "Hangár pre dve lietadlá vo Vyškove. Zelené plechové opláštenie, montáž za tri dni.",
     notes: ["Pre 2 lietadlá", "Plechové opláštenie", "Montáž za 3 dni"],
     use: "Garáž pre 2 lietadlá",
     alts: ["Letecký hangár vo Vyškove", "Letecký hangár vo Vyškove, ďalší pohľad"],
@@ -454,12 +466,12 @@ export const skRealizations: Record<string, RealizationText> = {
     alts: ["Jazdecká hala v Pavloviciach u Přerova", "Jazdecká hala v Pavloviciach u Přerova, ďalší pohľad", "Jazdecká hala v Pavloviciach u Přerova, ďalší pohľad"],
   },
   "party-stan-horni-dvur": {
-    title: "Párty stan pre Hotel Horní Dvůr",
+    title: "Párty stan v Hornom Dvore",
     kind: "Párty stan",
-    summary: "Párty stan 10 × 20 m s presklenými bočnicami na akcie hotela Horní Dvůr. Postavený za jeden deň.",
+    summary: "Párty stan 10 × 20 m s presklenými bočnicami na hotelové akcie. Postavený za jeden deň.",
     notes: ["Presklené bočnice", "Plocha 200 m²", "Montáž za 1 deň"],
     use: "Eventové akcie",
-    alts: ["Párty stan pre Hotel Horní Dvůr", "Párty stan pre Hotel Horní Dvůr, ďalší pohľad", "Párty stan pre Hotel Horní Dvůr, ďalší pohľad"],
+    alts: ["Párty stan v Hornom Dvore", "Párty stan v Hornom Dvore, ďalší pohľad", "Párty stan v Hornom Dvore, ďalší pohľad"],
   },
 };
 
@@ -470,7 +482,7 @@ export const skFaq = [
   },
   {
     q: "Ako dlho trvá dodanie a montáž?",
-    a: "Halu na kľúč staviame v termínoch už od štyroch týždňov. Presný termín závisí od typu haly, rozsahu dodávky, pripravenosti podkladu a potrebnej dokumentácie. Samotná montáž haly trvá zvyčajne 1 až 3 dni. Čas prípravy, dodania a samotnej montáže vám rozpíšeme v konkrétnej ponuke.",
+    a: "Halu na kľúč staviame v termínoch už od štyroch týždňov. Presný termín závisí od typu haly, rozsahu dodávky, pripravenosti podkladu a potrebnej dokumentácie. Dĺžka samotnej montáže závisí od rozmerov, typu a konkrétneho vybavenia haly. Napríklad plachtovú (PVC) halu s rozmermi 20 × 50 × 4 m, vybavenú jednou posuvnou bránou a vchodovými dverami, dokážeme postaviť za 3 dni. Čas prípravy, dodania a samotnej montáže vám rozpíšeme v konkrétnej ponuke.",
   },
   {
     q: "Musím poznať presné rozmery?",

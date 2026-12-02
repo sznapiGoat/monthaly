@@ -298,7 +298,7 @@ export function Model3D({ lang }: { lang: Lang }) {
           <div className="grid gap-1.5 text-[13px]">
             {slider("w", t("Šířka", "Šírka"), 10, 40, 1)}
             {slider("l", t("Délka", "Dĺžka"), 15, 60, 5)}
-            {slider("h", t("Výška", "Výška"), 4, 10, 0.5)}
+            {slider("h", t("Boční výška", "Bočná výška"), 4, 10, 0.5)}
           </div>
           <div className="flex flex-col items-start gap-2 sm:items-end">
             <div className="text-[13px] text-white/60">

@@ -34,10 +34,22 @@ export function Realizations({ lang }: { lang: Lang }) {
         lang={lang}
         crumbs={[{ label: t("Realizace", "Realizácie") }]}
         title={t("Podívejte se, co už stojí.", "Pozrite sa, čo už stojí.")}
-        lead={t(
-          `${realizations.length} realizací v Česku i na Slovensku, od kompaktní haly ${fmt(smallest.areaM2)} m² po ${pair ? "dvojici skladových hal" : "halu"} s ${fmt(largest.areaM2)} m². U každé najdete rozměry, plochu a fotografie.`,
-          `${realizations.length} realizácií v Česku aj na Slovensku, od kompaktnej haly ${fmt(smallest.areaM2)} m² po ${pair ? "dvojicu skladových hál" : "halu"} s ${fmt(largest.areaM2)} m². Pri každej nájdete rozmery, plochu a fotografie.`,
-        )}
+        lead={
+          <>
+            <span className="block text-[20px] leading-snug text-ink">
+              {t(
+                "Prohlédněte si vybrané projekty z našeho portfolia, které zahrnuje také veškeré dosavadní realizace převzaté od společnosti NELPET s.r.o.",
+                "Pozrite si vybrané projekty z nášho portfólia, ktoré zahŕňa aj všetky doterajšie realizácie prevzaté od spoločnosti NELPET s.r.o.",
+              )}
+            </span>
+            <span className="mt-3 block">
+              {t(
+                `${realizations.length} realizací v Česku i na Slovensku, od kompaktní haly ${fmt(smallest.areaM2)} m² po ${pair ? "dvojici skladových hal" : "halu"} s ${fmt(largest.areaM2)} m². U každé najdete rozměry, plochu a fotografie.`,
+                `${realizations.length} realizácií v Česku aj na Slovensku, od kompaktnej haly ${fmt(smallest.areaM2)} m² po ${pair ? "dvojicu skladových hál" : "halu"} s ${fmt(largest.areaM2)} m². Pri každej nájdete rozmery, plochu a fotografie.`,
+              )}
+            </span>
+          </>
+        }
       />
       <section className="py-14 md:py-20">
         <div className={container}>

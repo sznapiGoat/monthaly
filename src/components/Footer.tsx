@@ -10,7 +10,7 @@ const heading = "text-[16px] font-semibold text-white";
 export function Footer({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const l = (href: string) => localize(lang, href);
-  const { company, hallGroups, halls, sales } = getContent(lang);
+  const { company, hallGroups, halls } = getContent(lang);
 
   return (
     <footer className="bg-night text-white/75">
@@ -73,16 +73,18 @@ export function Footer({ lang }: { lang: Lang }) {
           <a href={`mailto:${company.email}`} className="mt-3 block text-[15px] hover:text-white">
             {company.email}
           </a>
-          <p className="mt-1 text-[14px] text-white/55">
-            {sales.name}, {sales.role.toLowerCase()}
-          </p>
         </div>
       </div>
 
       <div className="border-t border-line-dark">
         <div className={`${container} flex flex-col gap-3 py-6 text-[14px] text-white/60 sm:flex-row sm:items-center sm:justify-between`}>
-          <p>
-            © {new Date().getFullYear()} {company.name}
+          {/* Právní doložka od klienta (2. 12. 2026). */}
+          <p className="max-w-[72ch] leading-relaxed">
+            © {new Date().getFullYear()} {company.name}{" "}
+            {t(
+              "Společnost MontHaly s.r.o. je oprávněným uživatelem značky NELPET, domén nelpet.cz a nelpet.sk a právním nástupcem portfolia realizací společnosti NELPET s.r.o.",
+              "Spoločnosť MontHaly s.r.o. je oprávneným používateľom značky NELPET, domén nelpet.cz a nelpet.sk a právnym nástupcom portfólia realizácií spoločnosti NELPET s.r.o.",
+            )}
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href={l("/ochrana-osobnich-udaju")} className="hover:text-white">

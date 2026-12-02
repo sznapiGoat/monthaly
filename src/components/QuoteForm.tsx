@@ -213,7 +213,7 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
                     [
                       ["sirka", t("Šířka", "Šírka"), "15"],
                       ["delka", t("Délka", "Dĺžka"), "30"],
-                      ["vyska", t("Výška", "Výška"), "5"],
+                      ["vyska", t("Boční výška", "Bočná výška"), "5"],
                     ] as const
                   ).map(([k, l, ph]) => (
                     <label key={k} className="block text-[14px] text-dim">
@@ -462,7 +462,6 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
             <a href={`tel:${company.phone}`} className="mt-1 block font-display text-[29px] leading-[1.12] tabular-nums text-ink hover:text-brand">
               {company.phoneIntl}
             </a>
-            <p className="text-[14px] text-dim">{t("Roman Chalupka, prodej hal", "Roman Chalupka, predaj hál")}</p>
           </div>
         </div>
       </aside>

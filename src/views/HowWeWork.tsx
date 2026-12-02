@@ -124,21 +124,7 @@ export function HowWeWork({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* Skutečný montážní tým (fotka ze starého webu nelpet.cz). */}
-      <figure className="relative">
-        <div className="relative aspect-[2000/773] w-full overflow-clip bg-mist">
-          <Img
-            src="/foto/tym.webp"
-            alt={t("Montážní tým MontHaly v rozestavěné hale", "Montážny tím MontHaly v rozostavanej hale")}
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-        <figcaption className={`${container} py-4 text-[14px] text-dim`}>
-          {t("Náš montážní tým. Haly stavíme vlastními montážníky.", "Náš montážny tím. Haly staviame vlastnými montážnikmi.")}
-        </figcaption>
-      </figure>
+      {/* Sekce Náš montážní tým: starou fotku klient 2. 12. 2026 stáhl, novou dodá. Pak vrátit figure s fotkou /foto/tym.webp z gitu (commit 26bfb63). */}
 
       <section className="bg-night text-white">
         <div className={`${container} grid gap-12 py-20 md:py-24 lg:grid-cols-12`}>

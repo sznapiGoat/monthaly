@@ -70,23 +70,52 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
 
       <section className="py-20 md:py-28">
         <div className={container}>
-          <h2 className="max-w-2xl font-display text-[38px] leading-[0.94] text-ink sm:text-[49px]">
-            {t("Řešení začíná u vašeho provozu.", "Riešenie začína pri vašej prevádzke.")}
-          </h2>
-          <div className="mt-12 grid gap-10 md:grid-cols-12 md:gap-12">
-            <div className="border-t-[3px] border-azure pt-8 md:col-span-6">
-              <h3 className="font-display text-[33px] leading-[1.12] text-ink sm:text-[40px]">{hall.features[0].title}</h3>
-              <p className="mt-4 max-w-[46ch] text-[18px] leading-relaxed text-dim">{hall.features[0].text}</p>
-            </div>
-            <div className="grid gap-8 md:col-span-6">
-              {hall.features.slice(1).map((f) => (
-                <div key={f.title} className="border-t border-line pt-6">
-                  <h3 className="text-[19px] font-bold text-ink">{f.title}</h3>
-                  <p className="mt-2 text-[16px] leading-relaxed text-dim">{f.text}</p>
+          {hall.offer ? (
+            <>
+              {/* Nabídka stanů po skupinách, texty od klienta (2. 12. 2026). */}
+              <div className="grid gap-12 lg:grid-cols-3 lg:gap-10">
+                {hall.offer.map((g) => (
+                  <div key={g.title} className="border-t-[3px] border-azure pt-6">
+                    <h2 className="font-display text-[29px] leading-[1.08] text-ink sm:text-[33px]">{g.title}</h2>
+                    <dl className="mt-6 grid gap-5">
+                      {g.items.map((i) => (
+                        <div key={i.k}>
+                          <dt className="text-[16px] font-semibold text-ink">{i.k}</dt>
+                          <dd className="mt-1 text-[16px] leading-relaxed text-dim">{i.v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-12 text-[19px] text-ink">
+                {t("Nevíte si rady s výběrem?", "Neviete si rady s výberom?")}{" "}
+                <Link href={l("/kontakt")} className={link}>
+                  {t("Ozvěte se nám.", "Ozvite sa nám.")}
+                </Link>
+              </p>
+            </>
+          ) : (
+            <>
+              <h2 className="max-w-2xl font-display text-[38px] leading-[0.94] text-ink sm:text-[49px]">
+                {t("Řešení začíná u vašeho provozu.", "Riešenie začína pri vašej prevádzke.")}
+              </h2>
+              <div className="mt-12 grid gap-10 md:grid-cols-12 md:gap-12">
+                <div className="border-t-[3px] border-azure pt-8 md:col-span-6">
+                  <h3 className="font-display text-[33px] leading-[1.12] text-ink sm:text-[40px]">{hall.features[0].title}</h3>
+                  <p className="mt-4 max-w-[46ch] text-[18px] leading-relaxed text-dim">{hall.features[0].text}</p>
                 </div>
-              ))}
-            </div>
-          </div>
+                <div className="grid gap-8 md:col-span-6">
+                  {hall.features.slice(1).map((f) => (
+                    <div key={f.title} className="border-t border-line pt-6">
+                      <h3 className="text-[19px] font-bold text-ink">{f.title}</h3>
+                      <p className="mt-2 text-[16px] leading-relaxed text-dim">{f.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
 
           <div className="mt-16 flex flex-col gap-4 border-y border-line py-6 md:flex-row md:items-center md:gap-10">
             <p className="shrink-0 text-[14px] font-semibold text-dim">{t("Typické využití", "Typické využitie")}</p>
@@ -150,16 +179,15 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
         </div>
       </section>
 
+      {!hall.offer && (
       <section aria-labelledby="provedeni" className="border-t border-line bg-mist py-20 md:py-24">
         <div className={`${container} grid gap-10 lg:grid-cols-12`}>
           <div className="lg:col-span-4">
             <h2 id="provedeni" className="font-display text-[38px] leading-[0.94] text-ink sm:text-[45px]">
-              {isTent ? t("Technické parametry", "Technické parametre") : t("Technické provedení", "Technické prevedenie")}
+              {t("Technické provedení", "Technické prevedenie")}
             </h2>
             <p className="mt-5 max-w-[40ch] text-[16px] leading-relaxed text-dim">
-              {isTent
-                ? t("Rozměr, konstrukci i potisk vybereme podle toho, jak a kde budete stan používat.", "Rozmer, konštrukciu aj potlač vyberieme podľa toho, ako a kde budete stan používať.")
-                : t("Konkrétní rozměry, opláštění a vybavení navrhneme pro vaši halu a místo stavby.", "Konkrétne rozmery, opláštenie a vybavenie navrhneme pre vašu halu a miesto stavby.")}
+              {t("Konkrétní rozměry, opláštění a vybavení navrhneme pro vaši halu a místo stavby.", "Konkrétne rozmery, opláštenie a vybavenie navrhneme pre vašu halu a miesto stavby.")}
             </p>
           </div>
           <dl className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
@@ -172,6 +200,7 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
           </dl>
         </div>
       </section>
+      )}
 
       <section className="bg-night text-white">
         <div className={`${container} grid gap-8 py-16 md:grid-cols-12 md:items-center md:py-20`}>

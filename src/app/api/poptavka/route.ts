@@ -59,7 +59,7 @@ export async function POST(request: Request) {
     : [
     ["Typ haly", typLabel],
     ["Zájem o", q.zamer],
-    ["Rozměry", [q.sirka && `šířka ${q.sirka} m`, q.delka && `délka ${q.delka} m`, q.vyska && `výška ${q.vyska} m`].filter(Boolean).join(", ") || "neuvedeno"],
+    ["Rozměry", [q.sirka && `šířka ${q.sirka} m`, q.delka && `délka ${q.delka} m`, q.vyska && `boční výška ${q.vyska} m`].filter(Boolean).join(", ") || "neuvedeno"],
     ["Plocha", plocha ? `${plocha} m²` : "neuvedeno"],
     ["Místo stavby", q.misto || "neuvedeno"],
     ["Opláštění", q.oplasteni],
