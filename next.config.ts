@@ -35,6 +35,17 @@ const securityHeaders = [
 const skUrl = process.env.NEXT_PUBLIC_SK_URL?.replace(/\/$/, "");
 const skHost = skUrl ? `(www\\.)?${new URL(skUrl).hostname.replace(/^www\./, "").replace(/\./g, "\\.")}` : null;
 
+// mont-haly.sk byl dosud alias českého WordPressu, takže vyhledávače znají i české adresy na .sk.
+// Na .sk je převedeme na slovenské (stejná slova jako skSegments v src/lib/i18n.ts); /kontakt a /haly platí v obou jazycích.
+const skLegacy: [string, string][] = [
+  ["/realizace", "/realizacie"],
+  ["/realizace/:slug", "/realizacie/:slug"],
+  ["/jak-pracujeme", "/ako-pracujeme"],
+  ["/poptavka", "/dopyt"],
+  ["/ochrana-osobnich-udaju", "/ochrana-osobnych-udajov"],
+  ["/mimosoudni-reseni-spotrebitelskych-sporu", "/alternativne-riesenie-sporov"],
+];
+
 const nextConfig: NextConfig = {
   turbopack: { root: process.cwd() },
   // Dva kořenové layouty (čeština a slovenština), neznámé adresy proto chytá app/global-not-found.tsx.
@@ -49,10 +60,16 @@ const nextConfig: NextConfig = {
     return [
       ...legacy.map(([source, destination]) => ({ source, destination, permanent: true })),
       // Slovenské stránky mají jedinou adresu: mont-haly.cz/sk/realizacie → mont-haly.sk/realizacie.
-      ...(skUrl
+      ...(skUrl && skHost
         ? [
             { source: "/sk", destination: skUrl, permanent: true },
             { source: "/sk/:path*", destination: `${skUrl}/:path*`, permanent: true },
+            ...skLegacy.map(([source, destination]) => ({
+              source,
+              has: [{ type: "host" as const, value: skHost }],
+              destination,
+              permanent: true,
+            })),
           ]
         : []),
     ];
