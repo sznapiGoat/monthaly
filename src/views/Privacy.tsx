@@ -11,9 +11,7 @@ export const privacyMeta = (lang: Lang): Metadata => ({
 
 export function Privacy({ lang }: { lang: Lang }) {
   const t = pick(lang);
-  // Kudy údaje tečou: Vercel (hosting a formulář), Resend (doručení e-mailu), Microsoft 365 (schránka MontHal),
-  // Google Analytics přes GTM jen se souhlasem (CookieConsent.tsx).
-  // Když přibude další nástroj (Sklik, Google Ads), doplnit ho sem i do lišty cookies.
+  // Konkrétní služby (hosting, e-mail, analytika) záměrně nejmenujeme, jen jejich druh.
   const sections: { id?: string; h: string; p: string[] }[] = t(
     [
       {
@@ -42,8 +40,8 @@ export function Privacy({ lang }: { lang: Lang }) {
         h: "Cookies a měření návštěvnosti",
         p: [
           "Bez souhlasu ukládá web do prohlížeče jen vaši volbu ohledně cookies (položka cookie-consent). Zůstane tam, dokud ji nesmažete nebo nezměníte.",
-          "Pokud zvolíte Přijmout vše, načteme přes Google Tag Manager službu Google Analytics, která nám ukazuje, které stránky se čtou a odkud návštěvníci přicházejí. Ukládá cookies _ga a _ga_* s platností až 2 roky. Poskytovatelem je Google Ireland Limited, právním základem váš souhlas.",
-          "Reklamní nástroje zatím nepoužíváme. Pokud je přidáme, doplníme je sem a načtou se zase jen s vaším souhlasem. Souhlas můžete kdykoli odvolat odkazem Nastavení cookies v patičce webu.",
+          "Pokud zvolíte Přijmout vše, načteme také analytické nástroje třetích stran, které nám ukazují, které stránky se čtou a odkud návštěvníci přicházejí. Ukládají do prohlížeče cookies s platností až 2 roky. Právním základem je váš souhlas.",
+          "Reklamní nástroje, které měří účinnost reklamy, se načtou rovněž jen s vaším souhlasem. Souhlas můžete kdykoli odvolat odkazem Nastavení cookies v patičce webu.",
         ],
       },
       {
@@ -55,8 +53,8 @@ export function Privacy({ lang }: { lang: Lang }) {
       {
         h: "Kdo k údajům má přístup",
         p: [
-          "Údaje nikomu neprodáváme. Pracují s nimi jen naši pracovníci a zpracovatelé, kteří pro nás zajišťují provoz: správce webu, Vercel Inc. (hosting webu a odeslání formuláře), Resend (doručení poptávky e-mailem), Microsoft (e-mailová schránka) a s vaším souhlasem Google (měření návštěvnosti).",
-          "Vercel a Resend sídlí v USA. Předání údajů je zajištěno rámcem EU–USA pro ochranu osobních údajů nebo standardními smluvními doložkami schválenými Evropskou komisí.",
+          "Údaje nikomu neprodáváme. Pracují s nimi jen naši pracovníci a zpracovatelé, kteří pro nás zajišťují provoz: správce webu, poskytovatel hostingu, služba pro doručování e-mailů, poskytovatel naší e-mailové schránky a s vaším souhlasem poskytovatelé analytických a reklamních nástrojů.",
+          "Někteří zpracovatelé mohou sídlit mimo Evropskou unii. Předání údajů je v takovém případě zajištěno rámcem EU–USA pro ochranu osobních údajů nebo standardními smluvními doložkami schválenými Evropskou komisí.",
         ],
       },
       {
@@ -94,8 +92,8 @@ export function Privacy({ lang }: { lang: Lang }) {
         h: "Cookies a meranie návštevnosti",
         p: [
           "Bez súhlasu ukladá web do prehliadača len vašu voľbu týkajúcu sa cookies (položka cookie-consent). Zostane tam, kým ju nezmažete alebo nezmeníte.",
-          "Ak zvolíte Prijať všetko, načítame cez Google Tag Manager službu Google Analytics, ktorá nám ukazuje, ktoré stránky sa čítajú a odkiaľ návštevníci prichádzajú. Ukladá cookies _ga a _ga_* s platnosťou až 2 roky. Poskytovateľom je Google Ireland Limited, právnym základom váš súhlas.",
-          "Reklamné nástroje zatiaľ nepoužívame. Ak ich pridáme, doplníme ich sem a načítajú sa opäť len s vaším súhlasom. Súhlas môžete kedykoľvek odvolať odkazom Nastavenie cookies v pätičke webu.",
+          "Ak zvolíte Prijať všetko, načítame aj analytické nástroje tretích strán, ktoré nám ukazujú, ktoré stránky sa čítajú a odkiaľ návštevníci prichádzajú. Ukladajú do prehliadača cookies s platnosťou až 2 roky. Právnym základom je váš súhlas.",
+          "Reklamné nástroje, ktoré merajú účinnosť reklamy, sa načítajú rovnako len s vaším súhlasom. Súhlas môžete kedykoľvek odvolať odkazom Nastavenie cookies v pätičke webu.",
         ],
       },
       {
@@ -107,8 +105,8 @@ export function Privacy({ lang }: { lang: Lang }) {
       {
         h: "Kto má k údajom prístup",
         p: [
-          "Údaje nikomu nepredávame. Pracujú s nimi len naši pracovníci a sprostredkovatelia, ktorí pre nás zabezpečujú prevádzku: správca webu, Vercel Inc. (hosting webu a odoslanie formulára), Resend (doručenie dopytu e-mailom), Microsoft (e-mailová schránka) a s vaším súhlasom Google (meranie návštevnosti).",
-          "Vercel a Resend sídlia v USA. Prenos údajov je zabezpečený rámcom EÚ – USA pre ochranu osobných údajov alebo štandardnými zmluvnými doložkami schválenými Európskou komisiou.",
+          "Údaje nikomu nepredávame. Pracujú s nimi len naši pracovníci a sprostredkovatelia, ktorí pre nás zabezpečujú prevádzku: správca webu, poskytovateľ hostingu, služba na doručovanie e-mailov, poskytovateľ našej e-mailovej schránky a s vaším súhlasom poskytovatelia analytických a reklamných nástrojov.",
+          "Niektorí sprostredkovatelia môžu sídliť mimo Európskej únie. Prenos údajov je v takom prípade zabezpečený rámcom EÚ – USA pre ochranu osobných údajov alebo štandardnými zmluvnými doložkami schválenými Európskou komisiou.",
         ],
       },
       {
