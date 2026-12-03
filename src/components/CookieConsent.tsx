@@ -77,8 +77,8 @@ export function CookieConsent({ lang }: { lang: Lang }) {
     >
       <p className="text-[15px] leading-relaxed text-dim">
         {t(
-          "Nezbytné cookies potřebuje web ke svému fungování. Analytické a reklamní použijeme jen s vaším souhlasem.",
-          "Nevyhnutné cookies potrebuje web na svoje fungovanie. Analytické a reklamné použijeme len s vaším súhlasom.",
+          "Nezbytné cookies potřebuje web ke svému fungování. Analytické (Google Analytics) použijeme jen s vaším souhlasem.",
+          "Nevyhnutné cookies potrebuje web na svoje fungovanie. Analytické (Google Analytics) použijeme len s vaším súhlasom.",
         )}{" "}
         <Link href={localize(lang, "/ochrana-osobnich-udaju#cookies")} className="font-semibold text-link underline underline-offset-4">
           {t("Více informací", "Viac informácií")}
