@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { company } from "@/lib/company";
-import { localize, pick, type Lang } from "@/lib/i18n";
+import { localize, pagePath, pick, type Lang } from "@/lib/i18n";
 import { btn } from "@/lib/ui";
 
 // Na mobilu je poptávka i telefon stále po ruce (zadání 11/2026). Lišta vyjede až po odscrollování úvodu,
@@ -12,7 +12,7 @@ import { btn } from "@/lib/ui";
 export function MobileCta({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const quote = localize(lang, "/poptavka");
-  const pathname = usePathname();
+  const pathname = pagePath(lang, usePathname());
   const [shown, setShown] = useState(false);
   const sentinel = useRef<HTMLDivElement>(null);
 

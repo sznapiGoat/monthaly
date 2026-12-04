@@ -51,6 +51,13 @@ export const alternates = (lang: Lang, csHref: string) => ({
   languages: { "cs-CZ": absolute("cs", csHref), "sk-SK": absolute("sk", csHref), "x-default": absolute("cs", csHref) },
 });
 
+/** Adresa stránky, jak ji vidí návštěvník. Na mont-haly.sk server vykresluje slovenskou větev pod /sk (rewrite),
+ *  takže `usePathname()` při prerenderu vrací `/sk/realizacie`, kdežto v prohlížeči `/realizacie`. Sjednotí obojí. */
+export function pagePath(lang: Lang, pathname: string): string {
+  if (lang !== "sk" || !skUrl) return pathname;
+  return pathname === "/sk" ? "/" : pathname.startsWith("/sk/") ? pathname.slice(3) : pathname;
+}
+
 /** Opak `localize`: z adresy v prohlížeči zjistí českou adresu stránky (pro přepínač jazyka). */
 export function toCs(lang: Lang, pathname: string): string {
   if (lang === "cs") return pathname;

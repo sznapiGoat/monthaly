@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { localize, pick, type Lang } from "@/lib/i18n";
+import { localize, pagePath, pick, type Lang } from "@/lib/i18n";
 
 // „Zavolejte mi zpět“ pro ty, kdo nechtějí vyplňovat celou poptávku: jméno a telefon. Bez jména obchodníka (klient 2. 12. 2026).
 export function CallbackForm({ lang, tone = "light" }: { lang: Lang; tone?: "light" | "azure" }) {
   const t = pick(lang);
-  const pathname = usePathname();
+  const pathname = pagePath(lang, usePathname());
   const [jmeno, setJmeno] = useState("");
   const [telefon, setTelefon] = useState("");
   const [web, setWeb] = useState("");

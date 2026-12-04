@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { company } from "@/lib/company";
-import { localize, pick, switchHref, toCs, type Lang } from "@/lib/i18n";
+import { localize, pagePath, pick, switchHref, toCs, type Lang } from "@/lib/i18n";
 import { btn, container } from "@/lib/ui";
 
 /** Přepínač CZ / SK. Vede na tutéž stránku v druhém jazyce (jiný kořenový layout, proto obyčejný odkaz). */
@@ -45,7 +45,7 @@ export function Header({ lang }: { lang: Lang }) {
   ];
   const home = localize(lang, "/");
   const quote = localize(lang, "/poptavka");
-  const pathname = usePathname();
+  const pathname = pagePath(lang, usePathname());
   const [open, setOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
 

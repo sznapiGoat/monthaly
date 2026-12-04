@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { pick, type Lang } from "@/lib/i18n";
 
 // Hero: 3D vizualizace z Blenderu (render/hala.py) podle haly v Lhotce nad Bečvou.
-// Nejdřív jednou klip „stavba“ (10 s), pak bez švu smyčka „oblet“ (18 s). Na mobilu 720p,
-// při omezení pohybu jen statický snímek hotové haly.
+// Nejdřív jednou klip „stavba“ (10 s), pak bez švu smyčka „oblet“ (18 s). Oblet se stahuje až ve chvíli, kdy je
+// stavba načtená, 1080p jen na velkých displejích, jinak 720p. Při omezení pohybu jen statický snímek hotové haly.
 const V = {
   stavba: { hd: "/video/hala-stavba-1080.mp4", sd: "/video/hala-stavba-720.mp4" },
   oblet: { hd: "/video/hala-oblet-1080.mp4", sd: "/video/hala-oblet-720.mp4" },
@@ -23,19 +23,22 @@ export function Hero3D({ lang }: { lang: Lang }) {
   const [phase, setPhase] = useState<"stavba" | "oblet">("stavba");
   const [reduced, setReduced] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
-  const [visible, setVisible] = useState(true);
+  const [inView, setInView] = useState(true);
+  const [pageShown, setPageShown] = useState(true);
+  const [loadOblet, setLoadOblet] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReduced(mq.matches);
     update();
     mq.addEventListener("change", update);
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting));
     if (root.current) io.observe(root.current);
-    const onVis = () => setVisible(!document.hidden);
+    const onVis = () => setPageShown(!document.hidden);
     document.addEventListener("visibilitychange", onVis);
     // Video se začne stahovat až po načtení stránky, první vykreslení nese plakát.
-    const pickSize = () => setSize(window.matchMedia("(max-width: 768px)").matches ? "sd" : "hd");
+    // 1080p se vyplatí až na širokém displeji; 720p roztažené na notebook nebo tablet rozdíl nepozná.
+    const pickSize = () => setSize(window.matchMedia("(min-width: 1440px)").matches ? "hd" : "sd");
     if (document.readyState === "complete") pickSize();
     else window.addEventListener("load", pickSize, { once: true });
     return () => {
@@ -46,7 +49,7 @@ export function Hero3D({ lang }: { lang: Lang }) {
     };
   }, []);
 
-  const running = !!size && !reduced && !userPaused && visible;
+  const running = !!size && !reduced && !userPaused && inView && pageShown;
 
   useEffect(() => {
     const cur = phase === "stavba" ? stavba.current : oblet.current;
@@ -55,12 +58,12 @@ export function Hero3D({ lang }: { lang: Lang }) {
     if (!cur) return;
     if (running) cur.play().catch(() => {});
     else cur.pause();
-  }, [running, phase, size]);
+  }, [running, phase, size, loadOblet]);
 
   return (
     <>
       <div ref={root} className="absolute inset-0 -z-10 overflow-hidden">
-        <Image src={reduced ? POSTER_DONE : POSTER} alt="" fill priority sizes="100vw" quality={80} className="object-cover" />
+        <Image src={reduced ? POSTER_DONE : POSTER} alt="" fill preload sizes="100vw" quality={80} className="object-cover" />
         {size && !reduced && (
           <>
             <video
@@ -69,13 +72,17 @@ export function Hero3D({ lang }: { lang: Lang }) {
               muted
               playsInline
               preload="auto"
-              onEnded={() => setPhase("oblet")}
+              onCanPlayThrough={() => setLoadOblet(true)}
+              onEnded={() => {
+                setLoadOblet(true);
+                setPhase("oblet");
+              }}
               aria-hidden
               className={`absolute inset-0 h-full w-full object-cover ${phase === "stavba" ? "" : "invisible"}`}
             />
             <video
               ref={oblet}
-              src={V.oblet[size]}
+              src={loadOblet ? V.oblet[size] : undefined}
               muted
               playsInline
               loop

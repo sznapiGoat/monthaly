@@ -4,12 +4,48 @@ import { area, emptyQuote, validateContact, type QuoteInput } from "@/lib/quote"
 
 const clip = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
+// Jednoduchý limit proti skriptům, které by zahltily schránku a vyčerpaly kvótu Resendu: nejvýš 5 odeslání
+// z jedné IP za 10 minut. Paměť jedné instance funkce (Vercel je mezi požadavky znovu používá), bez databáze.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map<string, number[]>();
+
+function tooMany(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length > MAX_PER_WINDOW;
+}
+
+const originHost = (origin: string | null) => {
+  try {
+    return origin ? new URL(origin).host : null;
+  } catch {
+    return null;
+  }
+};
+
 const escape = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 export async function POST(request: Request) {
+  // Formulář se odesílá jen z vlastního webu. Prohlížeč posílá Origin u každého POST, skript bez něj neprojde.
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  if (!host || originHost(request.headers.get("origin")) !== host) {
+    return Response.json({ ok: false, error: "Neplatný požadavek." }, { status: 403 });
+  }
+
+  const ip = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?";
+  if (tooMany(ip)) {
+    return Response.json({ ok: false, error: "Příliš mnoho pokusů, zkuste to prosím za pár minut, nebo zavolejte." }, { status: 429 });
+  }
+
   let body: Record<string, unknown>;
   try {
-    body = await request.json();
+    const parsed: unknown = await request.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error();
+    body = parsed as Record<string, unknown>;
   } catch {
     return Response.json({ ok: false, error: "Neplatný požadavek." }, { status: 400 });
   }
@@ -77,9 +113,9 @@ export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.POPTAVKA_TO;
 
-  // Bez nastaveného klíče a příjemce běží formulář v ukázkovém režimu a nic neodesílá.
+  // Bez nastaveného klíče a příjemce běží formulář v ukázkovém režimu a nic neodesílá. Osobní údaje do logu nepíšeme.
   if (!apiKey || !to) {
-    console.info("[poptavka] ukázkový režim, e-mail se neodesílá:", Object.fromEntries(rows));
+    console.info("[poptavka] ukázkový režim, e-mail se neodesílá:", callback ? "zavolat zpět" : typLabel, lang);
     return Response.json({ ok: true, demo: true });
   }
 
