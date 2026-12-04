@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { localize, pick } from "@/lib/i18n";
+import { days, localize, pick } from "@/lib/i18n";
 import { czPath, mapBox, project, skPath } from "@/lib/map-shapes";
 import { Sheet, StampCell } from "./Sheet";
 import type { HeroProps } from "./types";
@@ -119,7 +119,7 @@ export function MapaRealizaci({ lang, realizations }: HeroProps) {
             <span className="block text-white/65">
               {a.areaM2.toLocaleString("cs-CZ")} m²
               {a.assemblyDays
-                ? ` · ${t("montáž", "montáž")} ${a.assemblyDays} ${a.assemblyDays === 1 ? t("den", "deň") : a.assemblyDays < 5 ? t("dny", "dni") : t("dnů", "dní")}`
+                ? ` · ${t("montáž", "montáž")} ${days(lang, a.assemblyDays)}`
                 : ""}
             </span>
             <span className="mt-1 block text-azure underline decoration-azure/40 underline-offset-4 group-hover:decoration-azure">

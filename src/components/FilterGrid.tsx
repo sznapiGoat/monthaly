@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { RealizationCard } from "@/components/Cards";
 import type { Realization, RealizationCategory } from "@/lib/data";
-import { pick, type Lang } from "@/lib/i18n";
+import { pick, plural, type Lang } from "@/lib/i18n";
 
 function Filters<T extends string>({
   options,
@@ -44,8 +44,6 @@ function Filters<T extends string>({
     </div>
   );
 }
-
-const plural = (n: number, one: string, few: string, many: string) => (n === 1 ? one : n >= 2 && n <= 4 ? few : many);
 
 // Seznam a kategorie přicházejí ze serveru už v jazyce stránky.
 export function RealizationsGrid({

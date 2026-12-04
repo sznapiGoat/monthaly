@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { localize, pick, type Lang } from "@/lib/i18n";
+import { days, localize, pick, type Lang } from "@/lib/i18n";
 import { Sheet, StampCell } from "./Sheet";
 import type { HeroRealization } from "./types";
 
@@ -99,7 +99,7 @@ export function VykresSheet({ lang, item: r }: { lang: Lang; item: HeroRealizati
               {r.dimensions}
             </StampCell>
             <StampCell label={t("Montáž", "Montáž")} className="sm:border-r sm:border-white/20">
-              {r.assemblyDays} {t("dny", "dni")} · {r.year}
+              {r.assemblyDays ? `${days(lang, r.assemblyDays)} · ` : ""}{r.year}
             </StampCell>
             <div className="flex items-center gap-4 px-3 py-2 max-sm:col-span-2 max-sm:border-t max-sm:border-white/20">
               <Link

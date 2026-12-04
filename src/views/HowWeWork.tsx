@@ -7,7 +7,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { toSummary, VYKRES_SLUG } from "@/components/sekce/types";
 import { VykresSheet } from "@/components/sekce/Vykres";
 import { getContent } from "@/lib/content";
-import { alternates, localize, pick, type Lang } from "@/lib/i18n";
+import { alternates, days, localize, pick, type Lang } from "@/lib/i18n";
 import { btn, container, link } from "@/lib/ui";
 
 export const howWeWorkMeta = (lang: Lang): Metadata => {
@@ -115,8 +115,8 @@ export function HowWeWork({ lang }: { lang: Lang }) {
             <h2 className="font-display text-[40px] leading-[0.95] sm:text-[51px]">{t("Od výkresu po hotovou halu.", "Od výkresu po hotovú halu.")}</h2>
             <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-white/75">
               {t(
-                `Každou halu nejdřív nakreslí naši projektanti, pak ji postaví vlastní montážníci. Tady skladová hala v Lhotce nad Bečvou: ${vykres.dimensions}, montáž za ${vykres.assemblyDays} dny.`,
-                `Každú halu najprv nakreslia naši projektanti, potom ju postavia vlastní montážnici. Tu skladová hala v Lhotke nad Bečvou: ${vykres.dimensions}, montáž za ${vykres.assemblyDays} dni.`,
+                `Každou halu nejdřív nakreslí naši projektanti, pak ji postaví vlastní montážníci. Tady skladová hala v Lhotce nad Bečvou: ${vykres.dimensions}, montáž za ${days(lang, vykres.assemblyDays ?? 1)}.`,
+                `Každú halu najprv nakreslia naši projektanti, potom ju postavia vlastní montážnici. Tu skladová hala v Lhotke nad Bečvou: ${vykres.dimensions}, montáž za ${days(lang, vykres.assemblyDays ?? 1)}.`,
               )}
             </p>
           </div>

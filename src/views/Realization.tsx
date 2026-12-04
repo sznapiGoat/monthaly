@@ -7,13 +7,10 @@ import { RealizationCard } from "@/components/Cards";
 import { Gallery } from "@/components/Gallery";
 import { getContent } from "@/lib/content";
 import { realizations } from "@/lib/data";
-import { alternates, localize, pick, type Lang } from "@/lib/i18n";
+import { alternates, days, localize, pick, type Lang } from "@/lib/i18n";
 import { btn, container, link } from "@/lib/ui";
 
 /** Délka montáže: „1 den“, „3 dny“, „5 dnů“ / „1 deň“, „3 dni“, „5 dní“. */
-const days = (lang: Lang, n: number) =>
-  `${n}\u00a0${pick(lang)(n === 1 ? "den" : n < 5 ? "dny" : "dnů", n === 1 ? "deň" : n < 5 ? "dni" : "dní")}`;
-
 export const realizationParams = () => realizations.map((r) => ({ slug: r.slug }));
 
 export const realizationMeta = (lang: Lang, slug: string): Metadata => {
