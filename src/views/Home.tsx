@@ -20,9 +20,11 @@ const lead = "mt-5 max-w-[60ch] text-[17px] leading-relaxed text-dim";
 export function Home({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const l = (href: string) => localize(lang, href);
-  const { clients, faq, getRealization, hallGroups, halls, realizations, rental, steps } = getContent(lang);
-
-  const mosaic = hallGroups.flatMap((g) => halls.filter((h) => h.group === g.id));
+  const { clients, faq, getRealization, halls: mosaic, realizations, rental, steps } = getContent(lang);
+  // Na tabletu (2 sloupce) by lichá řada malých dlaždic nechala díru, poslední malá se roztáhne.
+  const small = mosaic.filter((_, j) => !isLarge(j, mosaic.length));
+  const lastSmall = small.at(-1);
+  const oddSmall = small.length % 2 === 1;
 
   // Tři poutáky z klientova zadání (11/2026). Banner 1: „od 4 týdnů“ místo „za 4 týdny“, domluveno s klientem.
   const banners = [
@@ -98,9 +100,7 @@ export function Home({ lang }: { lang: Lang }) {
           <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
             {mosaic.map((h, i) => {
               const large = isLarge(i, mosaic.length);
-              // Na tabletu (2 sloupce) by lichá řada malých dlaždic nechala díru, poslední malá se roztáhne.
-              const small = mosaic.filter((_, j) => !isLarge(j, mosaic.length));
-              const lastOddSmall = !large && small.length % 2 === 1 && small.at(-1) === h;
+              const lastOddSmall = !large && oddSmall && lastSmall === h;
               return (
                 <li key={h.slug} className={large ? "sm:col-span-2 lg:col-span-3" : `lg:col-span-2 ${lastOddSmall ? "sm:col-span-2" : ""}`}>
                   <HallCard

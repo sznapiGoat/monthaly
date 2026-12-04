@@ -11,7 +11,7 @@ const heading = "text-[16px] font-semibold text-white";
 export function Footer({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const l = (href: string) => localize(lang, href);
-  const { company, hallGroups, halls } = getContent(lang);
+  const { company, halls } = getContent(lang);
 
   return (
     <footer className="bg-night text-white/75">
@@ -35,7 +35,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <div className="md:col-span-3">
           <h2 className={heading}>{t("Naše haly", "Naše haly")}</h2>
           <ul className="mt-5 space-y-2.5 text-[15px]">
-            {hallGroups.flatMap((g) => halls.filter((h) => h.group === g.id)).map((h) => (
+            {halls.map((h) => (
               <li key={h.slug}>
                 <Link href={l(`/haly/${h.slug}`)} className="hover:text-white">
                   {h.name}

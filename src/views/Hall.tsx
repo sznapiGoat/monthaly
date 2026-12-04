@@ -1,3 +1,4 @@
+import { DarkCta, NextLink } from "@/components/PageEnd";
 import type { Metadata } from "next";
 import { Img } from "@/components/Img";
 import Link from "next/link";
@@ -202,19 +203,12 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
       </section>
       )}
 
-      <section className="bg-night text-white">
-        <div className={`${container} grid gap-8 py-16 md:grid-cols-12 md:items-center md:py-20`}>
-          <div className="md:col-span-8">
-            <h2 className="font-display text-[33px] leading-[1.12] sm:text-[40px]">{hall.prompt.title}</h2>
-            <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-white/70">{hall.prompt.text}</p>
-          </div>
-          <div className="md:col-span-4 md:text-right">
-            <Link href={l(`/poptavka?typ=${hall.slug}`)} className={btn.primary}>
-              {isTent ? t("Poptat stany", "Dopytovať stany") : t("Poptat tuto halu", "Dopytovať túto halu")}
-            </Link>
-          </div>
-        </div>
-      </section>
+      <DarkCta
+        title={hall.prompt.title}
+        text={hall.prompt.text}
+        href={l(`/poptavka?typ=${hall.slug}`)}
+        label={isTent ? t("Poptat stany", "Dopytovať stany") : t("Poptat tuto halu", "Dopytovať túto halu")}
+      />
 
       {isTent && <Testimonials lang={lang} items={testimonials.filter((x) => x.topic === "stany")} title={t("Co říkají zákazníci o stanech", "Čo hovoria zákazníci o stanoch")} />}
 
@@ -239,13 +233,7 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
       )}
 
       <nav aria-label={t("Další typ haly", "Ďalší typ haly")} className="border-t border-line">
-        <Link href={l(`/haly/${next.slug}`)} className={`${container} group flex items-center justify-between gap-6 py-10`}>
-          <span>
-            <span className="block text-[14px] text-dim">{t("Další typ haly", "Ďalší typ haly")}</span>
-            <span className="mt-1 block font-display text-[33px] leading-[1.12] text-ink transition-colors group-hover:text-brand">{next.name}</span>
-          </span>
-          <span aria-hidden className="h-[2px] w-20 origin-left scale-x-[0.6] bg-azure transition-transform duration-200 ease-out group-hover:scale-x-100" />
-        </Link>
+        <NextLink href={l(`/haly/${next.slug}`)} label={t("Další typ haly", "Ďalší typ haly")} title={next.name} className={`${container} justify-between py-10`} />
       </nav>
     </>
   );

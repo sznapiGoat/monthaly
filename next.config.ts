@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { skSegments } from "./src/lib/i18n";
 
 // Adresy současného webu (WordPress) a kam vedou na novém. 301 zachová pozice ve vyhledávání.
 const legacy: [string, string][] = [
@@ -36,15 +37,11 @@ const skUrl = process.env.NEXT_PUBLIC_SK_URL?.replace(/\/$/, "");
 const skHost = skUrl ? `(www\\.)?${new URL(skUrl).hostname.replace(/^www\./, "").replace(/\./g, "\\.")}` : null;
 
 // mont-haly.sk byl dosud alias českého WordPressu, takže vyhledávače znají i české adresy na .sk.
-// Na .sk je převedeme na slovenské (stejná slova jako skSegments v src/lib/i18n.ts); /kontakt a /haly platí v obou jazycích.
-const skLegacy: [string, string][] = [
-  ["/realizace", "/realizacie"],
-  ["/realizace/:slug", "/realizacie/:slug"],
-  ["/jak-pracujeme", "/ako-pracujeme"],
-  ["/poptavka", "/dopyt"],
-  ["/ochrana-osobnich-udaju", "/ochrana-osobnych-udajov"],
-  ["/mimosoudni-reseni-spotrebitelskych-sporu", "/alternativne-riesenie-sporov"],
-];
+// Na .sk je převedeme na slovenské podle skSegments v src/lib/i18n.ts; /kontakt a /haly platí v obou jazycích.
+const skLegacy: [string, string][] = Object.entries(skSegments).flatMap(([cs, sk]): [string, string][] => [
+  [`/${cs}`, `/${sk}`],
+  [`/${cs}/:path*`, `/${sk}/:path*`],
+]);
 
 const nextConfig: NextConfig = {
   turbopack: { root: process.cwd() },

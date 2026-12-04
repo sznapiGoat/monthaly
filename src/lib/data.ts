@@ -76,7 +76,7 @@ export const hallSpecs: { k: string; v: string }[] = [
   { k: "Vybavení", v: "Vrata posuvná, křídlová i sekční, dveře včetně protipožárních, okna, větrání, antikondenzační membrány, elektroinstalace a topení." },
 ];
 
-export const halls: Hall[] = [
+const hallList: Hall[] = [
   {
     slug: "skladove-haly",
     name: "Skladové haly",
@@ -293,6 +293,9 @@ export const halls: Hall[] = [
     ],
   },
 ];
+
+/** Haly v pořadí skupin (hallGroups): tak je řadí úvodka, rozcestník, patička, odkaz „další hala“ i výběr v poptávce. */
+export const halls: Hall[] = hallGroups.flatMap((g) => hallList.filter((h) => h.group === g.id));
 
 export type RealizationCategory = "skladove" | "sportovni" | "zemedelske" | "hangary" | "eventove" | "viceucelove";
 

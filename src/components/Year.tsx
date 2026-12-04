@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 const BUILT = new Date().getFullYear();
+const subscribe = () => () => {};
 
-/** Aktuální rok v patičce. Stránky jsou předvykreslené při buildu, takže rok z buildu se po načtení opraví. */
+/** Aktuální rok v patičce. Stránky jsou předvykreslené při buildu: server (a hydratace) vrací rok z buildu,
+ *  prohlížeč pak aktuální. */
 export function Year() {
-  const [year, setYear] = useState(BUILT);
-  useEffect(() => setYear(new Date().getFullYear()), []);
-  return <>{year}</>;
+  return <>{useSyncExternalStore(subscribe, () => new Date().getFullYear(), () => BUILT)}</>;
 }

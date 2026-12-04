@@ -13,10 +13,10 @@ export const plural = (n: number, one: string, few: string, many: string) => (n 
 
 /** „3 dny“ / „3 dni“, s nedělitelnou mezerou. */
 export const days = (lang: Lang, n: number) =>
-  `${n} ${lang === "sk" ? plural(n, "deň", "dni", "dní") : plural(n, "den", "dny", "dnů")}`;
+  `${n}\u00a0${lang === "sk" ? plural(n, "deň", "dni", "dní") : plural(n, "den", "dny", "dnů")}`;
 
 // Slovenská verze běží pod /sk se slovenskými adresami. Kde je slovo v obou jazycích stejné, zůstává (haly, kontakt).
-const skSegments: Record<string, string> = {
+export const skSegments: Record<string, string> = {
   realizace: "realizacie",
   "jak-pracujeme": "ako-pracujeme",
   poptavka: "dopyt",

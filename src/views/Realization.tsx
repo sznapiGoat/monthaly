@@ -1,16 +1,16 @@
+import { DarkCta, NextLink } from "@/components/PageEnd";
 import type { Metadata } from "next";
 import { Img } from "@/components/Img";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageIntro } from "@/components/PageIntro";
 import { RealizationCard } from "@/components/Cards";
 import { Gallery } from "@/components/Gallery";
 import { getContent } from "@/lib/content";
 import { realizations } from "@/lib/data";
 import { alternates, days, localize, pick, type Lang } from "@/lib/i18n";
-import { btn, container, link } from "@/lib/ui";
+import { container, link } from "@/lib/ui";
 
-/** Délka montáže: „1 den“, „3 dny“, „5 dnů“ / „1 deň“, „3 dni“, „5 dní“. */
 export const realizationParams = () => realizations.map((r) => ({ slug: r.slug }));
 
 export const realizationMeta = (lang: Lang, slug: string): Metadata => {
@@ -49,22 +49,16 @@ export function Realization({ lang, slug }: { lang: Lang; slug: string }) {
 
   return (
     <>
-      <section className="bg-mist">
-        <div className={`${container} pt-8`}>
-          <Breadcrumbs lang={lang} items={[{ href: "/realizace", label: t("Realizace", "Realizácie") }, { label: item.place }]} />
-        </div>
-        <div className={`${container} pb-12 pt-10 md:pt-14`}>
-          <h1 className="max-w-4xl font-display text-[45px] leading-[0.93] text-ink sm:text-[60px] lg:text-[71px]">{item.title}</h1>
-          <dl className="mt-10 grid grid-cols-2 border-t border-ink md:grid-cols-4">
-            {specs.map((s) => (
-              <div key={s.k} className={`border-b border-line py-4 pr-4 ${"wide" in s ? "max-[479px]:col-span-2" : ""}`}>
-                <dt className="text-[13px] text-dim">{s.k}</dt>
-                <dd className="mt-1 text-[18px] font-semibold tabular-nums text-ink">{s.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <PageIntro lang={lang} crumbs={[{ href: "/realizace", label: t("Realizace", "Realizácie") }, { label: item.place }]} title={item.title}>
+        <dl className="mt-10 grid grid-cols-2 border-t border-ink md:grid-cols-4">
+          {specs.map((s) => (
+            <div key={s.k} className={`border-b border-line py-4 pr-4 ${"wide" in s ? "max-[479px]:col-span-2" : ""}`}>
+              <dt className="text-[13px] text-dim">{s.k}</dt>
+              <dd className="mt-1 text-[18px] font-semibold tabular-nums text-ink">{s.v}</dd>
+            </div>
+          ))}
+        </dl>
+      </PageIntro>
 
       <section className="pb-20 md:pb-28">
         <div className="relative aspect-[16/9] max-h-[78vh] w-full overflow-clip bg-night md:aspect-[21/9]">
@@ -107,24 +101,15 @@ export function Realization({ lang, slug }: { lang: Lang; slug: string }) {
         </div>
       </section>
 
-      <section className="bg-night text-white">
-        <div className={`${container} grid gap-8 py-16 md:grid-cols-12 md:items-center md:py-20`}>
-          <div className="md:col-span-8">
-            <h2 className="font-display text-[33px] leading-[1.12] sm:text-[40px]">{t("Podobnou halu postavíme i vám.", "Podobnú halu postavíme aj vám.")}</h2>
-            <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-white/70">
-              {t(
-                "Napište nám, co vás na této realizaci zaujalo. Navrhneme řešení pro vaše podmínky.",
-                "Napíšte nám, čo vás na tejto realizácii zaujalo. Navrhneme riešenie pre vaše podmienky.",
-              )}
-            </p>
-          </div>
-          <div className="md:col-span-4 md:text-right">
-            <Link href={l(`/poptavka?${query}`)} className={btn.primary}>
-              {t("Chci podobnou halu", "Chcem podobnú halu")}
-            </Link>
-          </div>
-        </div>
-      </section>
+      <DarkCta
+        title={t("Podobnou halu postavíme i vám.", "Podobnú halu postavíme aj vám.")}
+        text={t(
+          "Napište nám, co vás na této realizaci zaujalo. Navrhneme řešení pro vaše podmínky.",
+          "Napíšte nám, čo vás na tejto realizácii zaujalo. Navrhneme riešenie pre vaše podmienky.",
+        )}
+        href={l(`/poptavka?${query}`)}
+        label={t("Chci podobnou halu", "Chcem podobnú halu")}
+      />
 
       <section className="py-20 md:py-24">
         <div className={container}>
@@ -144,13 +129,7 @@ export function Realization({ lang, slug }: { lang: Lang; slug: string }) {
           <Link href={l("/realizace")} className={link}>
             {t("Zpět na všechny realizace", "Späť na všetky realizácie")}
           </Link>
-          <Link href={l(`/realizace/${next.slug}`)} className="group flex items-center gap-6 sm:text-right">
-            <span>
-              <span className="block text-[14px] text-dim">{t("Další realizace", "Ďalšia realizácia")}</span>
-              <span className="mt-1 block font-display text-[29px] leading-[1.12] text-ink transition-colors group-hover:text-brand">{next.place}</span>
-            </span>
-            <span aria-hidden className="h-[2px] w-20 origin-left scale-x-[0.6] bg-azure transition-transform duration-200 ease-out group-hover:scale-x-100" />
-          </Link>
+          <NextLink href={l(`/realizace/${next.slug}`)} label={t("Další realizace", "Ďalšia realizácia")} title={next.place} className="sm:text-right" />
         </div>
       </nav>
     </>
