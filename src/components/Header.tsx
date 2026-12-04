@@ -24,7 +24,7 @@ function LangSwitch({ lang, pathname, light }: { lang: Lang; pathname: string; l
             href={switchHref(l, csHref)}
             hrefLang={l}
             lang={l}
-            aria-label={l === "cs" ? "Česky" : "Slovensky"}
+            aria-label={l === "cs" ? "CZ, česky" : "SK, slovensky"}
             className={`rounded px-1.5 py-1 underline-offset-4 hover:underline ${light ? "text-white/95 hover:text-white" : "text-dim hover:text-brand"}`}
           >
             {l === "cs" ? "CZ" : "SK"}
@@ -85,6 +85,7 @@ export function Header({ lang }: { lang: Lang }) {
   return (
     <>
       <header
+        data-dark={clear || undefined}
         className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-40 border-b transition-[background-color,border-color] duration-300 ${
           clear ? "border-white/15 bg-transparent" : "border-line bg-white"
         }`}

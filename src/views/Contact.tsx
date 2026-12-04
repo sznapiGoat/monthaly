@@ -48,7 +48,7 @@ export function Contact({ lang }: { lang: Lang }) {
             <p className="text-[14px] leading-relaxed text-dim md:col-span-5 md:border-l md:border-line md:pl-8">
               {t("Halu potřebujete jen na čas? Pronájem:", "Halu potrebujete len na čas? Prenájom:")}{" "}
               <span className="whitespace-nowrap text-ink">{rental.name}</span>,{" "}
-              <a href={`tel:${rental.phone}`} className="whitespace-nowrap tabular-nums text-ink hover:text-brand">
+              <a href={`tel:${rental.phone}`} className="whitespace-nowrap tabular-nums text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand">
                 {rental.phoneLabel}
               </a>
             </p>

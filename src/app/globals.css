@@ -46,9 +46,16 @@ body {
 
 /* V base vrstvě, aby šel u nadpisů s tabIndex={-1} přepsat utilitou outline-none. */
 @layer base {
+  /* Fokus musí mít proti pozadí kontrast aspoň 3 : 1. Na světlém tmavě modrý (link), na tmavém azurový, na azurovém tmavý. */
   :focus-visible {
-    outline: 2px solid var(--color-azure);
+    outline: 2px solid var(--color-link);
     outline-offset: 3px;
+  }
+  :where(.bg-night, .bg-deep, .bg-brand, #hero, dialog, [data-dark]) :focus-visible {
+    outline-color: var(--color-azure);
+  }
+  :where(.bg-azure) :focus-visible {
+    outline-color: var(--color-night);
   }
   /* Bez osamocených slov na konci odstavce a nadpisů. */
   p,
