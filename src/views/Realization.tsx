@@ -105,7 +105,7 @@ export function Realization({ lang, slug }: { lang: Lang; slug: string }) {
         <div className={`${container} mt-20`}>
           <h2 className="font-display text-[38px] leading-[0.94] text-ink sm:text-[45px]">{t("Podívejte se blíž", "Pozrite sa bližšie")}</h2>
           <div className="mt-10">
-            <Gallery lang={lang} photos={item.photos.slice(1)} layout="two" />
+            <Gallery lang={lang} photos={item.photos.slice(1)} />
           </div>
         </div>
       </section>

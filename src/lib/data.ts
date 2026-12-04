@@ -1,11 +1,6 @@
-export type Photo = { src: string; alt: string; w: number; h: number };
+export type Photo = { src: string; alt: string };
 
-const p = (file: string, alt: string, w = 1600, h = 900): Photo => ({
-  src: `/foto/${file}`,
-  alt,
-  w,
-  h,
-});
+const p = (file: string, alt: string): Photo => ({ src: `/foto/${file}`, alt });
 
 // Kontakty jsou zvlášť, aby klientské komponenty nestahovaly celý obsah webu.
 export { company } from "./company";
@@ -150,7 +145,7 @@ export const halls: Hall[] = [
     photos: [
       p("jezdecke-haly-1.webp", "Parkurový skok v kryté jízdárně"),
       p("jezdecke-haly.webp", "Jezdecká hala s obloukovými okny v čelní stěně"),
-      p("jezdecka-hala-pavlovice.webp", "Jezdecká hala v Pavlovicích u Přerova v zimě", 1600, 1200),
+      p("jezdecka-hala-pavlovice.webp", "Jezdecká hala v Pavlovicích u Přerova v zimě"),
     ],
     related: ["jezdecka-hala-lojovice", "jezdecka-hala-pavlovice"],
   },
@@ -221,7 +216,7 @@ export const halls: Hall[] = [
     },
     photos: [
       p("zemedelske-haly-2.webp", "Zemědělská hala se žlutým opláštěním a otevřenou stájí"),
-      p("zemedelske-haly-1.webp", "Krmení skotu v otevřené zemědělské hale", 1600, 901),
+      p("zemedelske-haly-1.webp", "Krmení skotu v otevřené zemědělské hale"),
       p("zemedelske-haly.webp", "Dlouhá zemědělská hala s otevřenými bočními stěnami"),
     ],
     related: ["zemedelska-hala-stary-jicin"],
@@ -245,8 +240,8 @@ export const halls: Hall[] = [
     },
     photos: [
       p("party-stany.webp", "Prosklený párty stan nasvícený při večerní akci"),
-      p("party-stan-horni-dvur.webp", "Párty stan s prosklenými bočnicemi u hotelu", 1600, 1200),
-      p("party-stany-2.webp", "Párty stan u jezírka s fontánou", 1400, 788),
+      p("party-stan-horni-dvur.webp", "Párty stan s prosklenými bočnicemi u hotelu"),
+      p("party-stany-2.webp", "Párty stan u jezírka s fontánou"),
     ],
     related: ["party-stan-horni-dvur"],
   },
@@ -333,7 +328,6 @@ export type Realization = {
   photos: Photo[];
 };
 
-const r = (file: string, alt: string) => p(file, alt, 1600, 1200);
 
 export const realizations: Realization[] = [
   // Nejnovější reference od klienta (e-maily 2. 12. 2026), fotky z jeho příloh.
@@ -352,12 +346,12 @@ export const realizations: Realization[] = [
     notes: ["Opláštění z PIR sendvičových panelů", "Ocelová pozinkovaná konstrukce", "Montáž za 12 pracovních dnů"],
     assemblyDays: 12,
     photos: [
-      p("zateplena-hala-kresice.webp", "Zateplená hala v Křešicích se čtyřmi otvory pro vrata", 640, 480),
-      p("zateplena-hala-kresice-1.webp", "Hala v Křešicích s červeným oplechováním", 640, 480),
-      p("zateplena-hala-kresice-2.webp", "Boční stěna haly v Křešicích s okny", 640, 480),
-      p("zateplena-hala-kresice-3.webp", "Interiér zateplené haly v Křešicích", 640, 480),
-      p("zateplena-hala-kresice-4.webp", "Zadní stěna haly v Křešicích s řadou oken", 640, 480),
-      p("zateplena-hala-kresice-5.webp", "Ocelová konstrukce haly v Křešicích během montáže", 640, 480),
+      p("zateplena-hala-kresice.webp", "Zateplená hala v Křešicích se čtyřmi otvory pro vrata"),
+      p("zateplena-hala-kresice-1.webp", "Hala v Křešicích s červeným oplechováním"),
+      p("zateplena-hala-kresice-2.webp", "Boční stěna haly v Křešicích s okny"),
+      p("zateplena-hala-kresice-3.webp", "Interiér zateplené haly v Křešicích"),
+      p("zateplena-hala-kresice-4.webp", "Zadní stěna haly v Křešicích s řadou oken"),
+      p("zateplena-hala-kresice-5.webp", "Ocelová konstrukce haly v Křešicích během montáže"),
     ],
   },
   {
@@ -376,11 +370,11 @@ export const realizations: Realization[] = [
     assemblyDays: 2,
     use: "Servis lokomotiv a vagonů",
     photos: [
-      p("hala-v-hale-ostrava.webp", "Hala v hale s posuvnými vraty v ostravském depu", 1600, 900),
-      p("hala-v-hale-ostrava-1.webp", "Lokomotiva uvnitř haly v hale v Ostravě", 900, 1600),
-      p("hala-v-hale-ostrava-2.webp", "Čelo haly v hale v Ostravě s vraty", 1600, 900),
-      p("hala-v-hale-ostrava-3.webp", "Lokomotiva u boční stěny haly v Ostravě", 900, 1600),
-      p("hala-v-hale-ostrava-4.webp", "Hala v hale v Ostravě z ochozu", 900, 1600),
+      p("hala-v-hale-ostrava.webp", "Hala v hale s posuvnými vraty v ostravském depu"),
+      p("hala-v-hale-ostrava-1.webp", "Lokomotiva uvnitř haly v hale v Ostravě"),
+      p("hala-v-hale-ostrava-2.webp", "Čelo haly v hale v Ostravě s vraty"),
+      p("hala-v-hale-ostrava-3.webp", "Lokomotiva u boční stěny haly v Ostravě"),
+      p("hala-v-hale-ostrava-4.webp", "Hala v hale v Ostravě z ochozu"),
     ],
   },
   {
@@ -401,10 +395,10 @@ export const realizations: Realization[] = [
     assemblyDays: 3,
     use: "Kryté překladiště",
     photos: [
-      p("prestresek-kalinkovo.webp", "Ocelový přístřešek v Kalinkovu za soumraku", 1600, 1200),
-      p("prestresek-kalinkovo-1.webp", "Přístřešek v Kalinkovu v logistickém areálu", 1600, 1200),
-      p("prestresek-kalinkovo-2.webp", "Boční stěna přístřešku v Kalinkovu z trapézového plechu", 1200, 1600),
-      p("prestresek-kalinkovo-3.webp", "Konstrukce přístřešku v Kalinkovu shora během montáže", 1200, 1600),
+      p("prestresek-kalinkovo.webp", "Ocelový přístřešek v Kalinkovu za soumraku"),
+      p("prestresek-kalinkovo-1.webp", "Přístřešek v Kalinkovu v logistickém areálu"),
+      p("prestresek-kalinkovo-2.webp", "Boční stěna přístřešku v Kalinkovu z trapézového plechu"),
+      p("prestresek-kalinkovo-3.webp", "Konstrukce přístřešku v Kalinkovu shora během montáže"),
     ],
   },
   {
@@ -422,11 +416,11 @@ export const realizations: Realization[] = [
     notes: ["Stojky upravené podle terénu", "PVC plachta a posuvná vrata", "Montáž za 2 dny"],
     assemblyDays: 2,
     photos: [
-      p("skladove-haly-turnov.webp", "Plachtová skladová hala v Turnově s posuvnými vraty", 1600, 900),
-      p("skladove-haly-turnov-1.webp", "Obě skladové haly v Turnově v areálu firmy", 1600, 900),
-      p("skladove-haly-turnov-2.webp", "Hala v Turnově u stávající budovy", 1600, 900),
-      p("skladove-haly-turnov-3.webp", "Haly v Turnově na nerovném terénu", 1600, 900),
-      p("skladove-haly-turnov-4.webp", "Hala v Turnově za oplocením", 1600, 900),
+      p("skladove-haly-turnov.webp", "Plachtová skladová hala v Turnově s posuvnými vraty"),
+      p("skladove-haly-turnov-1.webp", "Obě skladové haly v Turnově v areálu firmy"),
+      p("skladove-haly-turnov-2.webp", "Hala v Turnově u stávající budovy"),
+      p("skladove-haly-turnov-3.webp", "Haly v Turnově na nerovném terénu"),
+      p("skladove-haly-turnov-4.webp", "Hala v Turnově za oplocením"),
     ],
   },
   {
@@ -445,13 +439,13 @@ export const realizations: Realization[] = [
     year: 2026,
     use: "Jízdárna pro koně",
     photos: [
-      p("jezdecka-hala-lojovice.webp", "Hotová jezdecká hala v Lojovicích s transparentním štítem", 1600, 1200),
-      p("jezdecka-hala-lojovice-1.webp", "Krytá jízdárna v Lojovicích zevnitř", 1209, 680),
-      p("jezdecka-hala-lojovice-2.webp", "Boční stěna jízdárny v Lojovicích s provzdušňovacím pásem", 1600, 1200),
-      p("jezdecka-hala-lojovice-3.webp", "Střešní konstrukce jízdárny v Lojovicích", 1209, 680),
-      p("jezdecka-hala-lojovice-4.webp", "Divácká tribuna v jízdárně v Lojovicích", 1209, 680),
-      p("jezdecka-hala-lojovice-5.webp", "Konstrukce jízdárny v Lojovicích z dronu", 1209, 680),
-      p("jezdecka-hala-lojovice-6.webp", "Montáž konstrukce jízdárny v Lojovicích s jeřábem", 1600, 1200),
+      p("jezdecka-hala-lojovice.webp", "Hotová jezdecká hala v Lojovicích s transparentním štítem"),
+      p("jezdecka-hala-lojovice-1.webp", "Krytá jízdárna v Lojovicích zevnitř"),
+      p("jezdecka-hala-lojovice-2.webp", "Boční stěna jízdárny v Lojovicích s provzdušňovacím pásem"),
+      p("jezdecka-hala-lojovice-3.webp", "Střešní konstrukce jízdárny v Lojovicích"),
+      p("jezdecka-hala-lojovice-4.webp", "Divácká tribuna v jízdárně v Lojovicích"),
+      p("jezdecka-hala-lojovice-5.webp", "Konstrukce jízdárny v Lojovicích z dronu"),
+      p("jezdecka-hala-lojovice-6.webp", "Montáž konstrukce jízdárny v Lojovicích s jeřábem"),
     ],
   },
   {
@@ -470,9 +464,9 @@ export const realizations: Realization[] = [
     country: "SK",
     assemblyDays: 2,
     photos: [
-      p("kompaktni-hala-vrable.webp", "Kompaktní hala ve Vráblích s otevřenými vraty", 1600, 1200),
-      p("kompaktni-hala-vrable-1.webp", "Hala ve Vráblích s únikovými dveřmi", 1600, 1200),
-      p("kompaktni-hala-vrable-2.webp", "Interiér haly ve Vráblích s antikondenzační membránou", 1600, 1200),
+      p("kompaktni-hala-vrable.webp", "Kompaktní hala ve Vráblích s otevřenými vraty"),
+      p("kompaktni-hala-vrable-1.webp", "Hala ve Vráblích s únikovými dveřmi"),
+      p("kompaktni-hala-vrable-2.webp", "Interiér haly ve Vráblích s antikondenzační membránou"),
     ],
   },
   {
@@ -490,9 +484,9 @@ export const realizations: Realization[] = [
     notes: ["PIR panely a střecha Thermo PVC", "Světlíky ve střeše", "Montáž za 2 dny"],
     assemblyDays: 2,
     photos: [
-      p("zateplena-hala-nahy-ujezdec.webp", "Zateplená hala v Nahém Újezdci s okny a posuvnými vraty", 1280, 960),
-      p("zateplena-hala-nahy-ujezdec-1.webp", "Hala v Nahém Újezdci za plotem", 960, 1280),
-      p("zateplena-hala-nahy-ujezdec-2.webp", "Montáž sendvičových panelů v Nahém Újezdci", 1600, 1200),
+      p("zateplena-hala-nahy-ujezdec.webp", "Zateplená hala v Nahém Újezdci s okny a posuvnými vraty"),
+      p("zateplena-hala-nahy-ujezdec-1.webp", "Hala v Nahém Újezdci za plotem"),
+      p("zateplena-hala-nahy-ujezdec-2.webp", "Montáž sendvičových panelů v Nahém Újezdci"),
     ],
   },
   {
@@ -511,9 +505,9 @@ export const realizations: Realization[] = [
     assemblyDays: 2,
     use: "Logistika a manipulace se zbožím",
     photos: [
-      p("skladova-hala-doudleby-nad-orlici.webp", "Skladová hala v Doudlebech nad Orlicí s potiskem štítu", 1600, 1200),
-      p("skladova-hala-doudleby-nad-orlici-1.webp", "Řada posuvných vrat haly v Doudlebech nad Orlicí", 1600, 1200),
-      p("skladova-hala-doudleby-nad-orlici-2.webp", "Hala v Doudlebech nad Orlicí s přesahem střechy", 1600, 1200),
+      p("skladova-hala-doudleby-nad-orlici.webp", "Skladová hala v Doudlebech nad Orlicí s potiskem štítu"),
+      p("skladova-hala-doudleby-nad-orlici-1.webp", "Řada posuvných vrat haly v Doudlebech nad Orlicí"),
+      p("skladova-hala-doudleby-nad-orlici-2.webp", "Hala v Doudlebech nad Orlicí s přesahem střechy"),
     ],
   },
   {
@@ -531,9 +525,9 @@ export const realizations: Realization[] = [
     notes: ["PIR panely a thermo plachta", "2 posuvná vrata a únikové dveře", "Montáž za 2 dny"],
     assemblyDays: 2,
     photos: [
-      p("zateplena-hala-rokytnice-v-orlickych-horach.webp", "Zateplená hala v Rokytnici v Orlických horách s posuvnými vraty", 1600, 1200),
-      p("zateplena-hala-rokytnice-v-orlickych-horach-1.webp", "Čelo haly v Rokytnici v Orlických horách", 1600, 1200),
-      p("zateplena-hala-rokytnice-v-orlickych-horach-2.webp", "Hala v Rokytnici v Orlických horách z dálky", 1600, 1200),
+      p("zateplena-hala-rokytnice-v-orlickych-horach.webp", "Zateplená hala v Rokytnici v Orlických horách s posuvnými vraty"),
+      p("zateplena-hala-rokytnice-v-orlickych-horach-1.webp", "Čelo haly v Rokytnici v Orlických horách"),
+      p("zateplena-hala-rokytnice-v-orlickych-horach-2.webp", "Hala v Rokytnici v Orlických horách z dálky"),
     ],
   },
   {
@@ -550,9 +544,9 @@ export const realizations: Realization[] = [
     summary: "Velkorysá skladovací plocha o rozloze 1 125 m². Montovaná hala s půdorysem 25 × 45 m pro skladové využití.",
     notes: ["Plocha 1 125 m²", "Šířka 25 m", "Délka 45 m"],
     photos: [
-      r("steti.webp", "Skladová hala ve Štětí podél železniční vlečky"),
-      r("steti-1.webp", "Montáž ocelové konstrukce haly ve Štětí s jeřábem"),
-      r("steti-2.webp", "Prázdný interiér skladové haly ve Štětí"),
+      p("steti.webp", "Skladová hala ve Štětí podél železniční vlečky"),
+      p("steti-1.webp", "Montáž ocelové konstrukce haly ve Štětí s jeřábem"),
+      p("steti-2.webp", "Prázdný interiér skladové haly ve Štětí"),
     ],
   },
   {
@@ -570,8 +564,8 @@ export const realizations: Realization[] = [
     notes: ["Dvě samostatné haly", "Celková půdorysná plocha 1 920 m²", "Rozměry jedné haly 16 × 60 × 7 m"],
     photos: [
       // mosnov.webp vyřazena: na plotě visí cedule „Stavbu provádí NADIR“.
-      r("mosnov-1.webp", "Dvě bílé skladové haly v Mošnově za oplocením areálu"),
-      r("mosnov-2.webp", "Montáž konstrukce haly v Mošnově z plošiny"),
+      p("mosnov-1.webp", "Dvě bílé skladové haly v Mošnově za oplocením areálu"),
+      p("mosnov-2.webp", "Montáž konstrukce haly v Mošnově z plošiny"),
     ],
   },
   {
@@ -590,9 +584,9 @@ export const realizations: Realization[] = [
     year: 2024,
     assemblyDays: 3,
     photos: [
-      r("litvinov.webp", "Bílá skladová hala v Litvínově na mokrém asfaltu"),
-      r("litvinov-1.webp", "Konstrukce střechy haly v Litvínově během montáže"),
-      r("litvinov-2.webp", "Boční pohled na dlouhou halu v Litvínově"),
+      p("litvinov.webp", "Bílá skladová hala v Litvínově na mokrém asfaltu"),
+      p("litvinov-1.webp", "Konstrukce střechy haly v Litvínově během montáže"),
+      p("litvinov-2.webp", "Boční pohled na dlouhou halu v Litvínově"),
     ],
   },
   {
@@ -609,9 +603,9 @@ export const realizations: Realization[] = [
     summary: "Skladové zázemí o ploše 800 m² v Opatovicích nad Labem. Ukázka montované haly o rozměrech 20 × 40 × 5 m.",
     notes: ["Plocha 800 m²", "Skladovací využití", "Rozměry 20 × 40 × 5 m"],
     photos: [
-      r("opatovice.webp", "Skladová hala v Opatovicích nad Labem"),
-      r("opatovice-1.webp", "Stavba konstrukce haly v Opatovicích s manipulátorem"),
-      r("opatovice-2.webp", "Opláštění haly v Opatovicích z pracovní plošiny"),
+      p("opatovice.webp", "Skladová hala v Opatovicích nad Labem"),
+      p("opatovice-1.webp", "Stavba konstrukce haly v Opatovicích s manipulátorem"),
+      p("opatovice-2.webp", "Opláštění haly v Opatovicích z pracovní plošiny"),
     ],
   },
   {
@@ -628,9 +622,9 @@ export const realizations: Realization[] = [
     summary: "Skladová hala o rozměrech 15 × 25 × 4 m. Fotografie zachycují podobu stavby a její začlenění do stávajícího areálu.",
     notes: ["Skladovací využití", "Plocha 375 m²", "Rozměry 15 × 25 × 4 m"],
     photos: [
-      r("vamberk.webp", "Skladová hala ve Vamberku na travnaté ploše"),
-      r("vamberk-1.webp", "Ocelová konstrukce haly ve Vamberku během montáže"),
-      r("vamberk-2.webp", "Hala ve Vamberku vedle stávající budovy"),
+      p("vamberk.webp", "Skladová hala ve Vamberku na travnaté ploše"),
+      p("vamberk-1.webp", "Ocelová konstrukce haly ve Vamberku během montáže"),
+      p("vamberk-2.webp", "Hala ve Vamberku vedle stávající budovy"),
     ],
   },
   {
@@ -648,9 +642,9 @@ export const realizations: Realization[] = [
     summary: "Kompaktní skladová hala o ploše 216 m². Příklad zastřešení menší skladovací plochy s přehlednou dispozicí.",
     notes: ["Skladovací využití", "Plocha 216 m²", "Výška 4 m"],
     photos: [
-      r("veselicko.webp", "Šedá skladová hala ve Veselíčku se dvěma vraty"),
-      r("veselicko-1.webp", "Montážníci při stavbě konstrukce ve Veselíčku"),
-      r("veselicko-2.webp", "Opláštění haly ve Veselíčku z pracovní plošiny"),
+      p("veselicko.webp", "Šedá skladová hala ve Veselíčku se dvěma vraty"),
+      p("veselicko-1.webp", "Montážníci při stavbě konstrukce ve Veselíčku"),
+      p("veselicko-2.webp", "Opláštění haly ve Veselíčku z pracovní plošiny"),
     ],
   },
   {
@@ -670,9 +664,9 @@ export const realizations: Realization[] = [
     year: 2024,
     assemblyDays: 2,
     photos: [
-      r("zakamenne.webp", "Víceúčelová hala v Zákamenném s prosklenou čelní stěnou"),
-      r("zakamenne-1.webp", "Hala v Zákamenném v areálu firmy"),
-      r("zakamenne-2.webp", "Stavba konstrukce haly v Zákamenném"),
+      p("zakamenne.webp", "Víceúčelová hala v Zákamenném s prosklenou čelní stěnou"),
+      p("zakamenne-1.webp", "Hala v Zákamenném v areálu firmy"),
+      p("zakamenne-2.webp", "Stavba konstrukce haly v Zákamenném"),
     ],
   },
   {
@@ -692,9 +686,9 @@ export const realizations: Realization[] = [
     year: 2023,
     assemblyDays: 2,
     photos: [
-      r("lhotka.webp", "Skladová hala s tmavým plechovým opláštěním v Lhotce nad Bečvou při západu slunce"),
-      r("lhotka-1.webp", "Opláštění haly v Lhotce nad Bečvou během montáže"),
-      r("lhotka-2.webp", "Ocelová konstrukce haly v Lhotce nad Bečvou"),
+      p("lhotka.webp", "Skladová hala s tmavým plechovým opláštěním v Lhotce nad Bečvou při západu slunce"),
+      p("lhotka-1.webp", "Opláštění haly v Lhotce nad Bečvou během montáže"),
+      p("lhotka-2.webp", "Ocelová konstrukce haly v Lhotce nad Bečvou"),
     ],
   },
   {
@@ -714,9 +708,9 @@ export const realizations: Realization[] = [
     year: 2024,
     assemblyDays: 3,
     photos: [
-      r("libeznice.webp", "Bílá skladová hala s potiskem loga v Líbeznicích a paletami před vjezdem"),
-      r("libeznice-1.webp", "Boční pohled na skladovou halu v Líbeznicích"),
-      r("libeznice-2.webp", "Montáž konstrukce haly v Líbeznicích s jeřábem a plošinami"),
+      p("libeznice.webp", "Bílá skladová hala s potiskem loga v Líbeznicích a paletami před vjezdem"),
+      p("libeznice-1.webp", "Boční pohled na skladovou halu v Líbeznicích"),
+      p("libeznice-2.webp", "Montáž konstrukce haly v Líbeznicích s jeřábem a plošinami"),
     ],
   },
   {
@@ -759,10 +753,10 @@ export const realizations: Realization[] = [
     assemblyDays: 4,
     use: "Manipulační sklad",
     photos: [
-      r("atypicka-hala-praha.webp", "Hala s pultovou střechou v Praze"),
-      r("atypicka-hala-praha-1.webp", "Hala s pultovou střechou v Praze, další pohled"),
-      r("atypicka-hala-praha-2.webp", "Hala s pultovou střechou v Praze, další pohled"),
-      r("atypicka-hala-praha-3.webp", "Hala s pultovou střechou v Praze, další pohled"),
+      p("atypicka-hala-praha.webp", "Hala s pultovou střechou v Praze"),
+      p("atypicka-hala-praha-1.webp", "Hala s pultovou střechou v Praze, další pohled"),
+      p("atypicka-hala-praha-2.webp", "Hala s pultovou střechou v Praze, další pohled"),
+      p("atypicka-hala-praha-3.webp", "Hala s pultovou střechou v Praze, další pohled"),
     ],
   },
   {
@@ -782,10 +776,10 @@ export const realizations: Realization[] = [
     assemblyDays: 2,
     use: "Skladování",
     photos: [
-      r("skladova-hala-pavlov.webp", "Skladová hala v Pavlově"),
-      r("skladova-hala-pavlov-1.webp", "Skladová hala v Pavlově, další pohled"),
-      r("skladova-hala-pavlov-2.webp", "Skladová hala v Pavlově, další pohled"),
-      r("skladova-hala-pavlov-3.webp", "Skladová hala v Pavlově, další pohled"),
+      p("skladova-hala-pavlov.webp", "Skladová hala v Pavlově"),
+      p("skladova-hala-pavlov-1.webp", "Skladová hala v Pavlově, další pohled"),
+      p("skladova-hala-pavlov-2.webp", "Skladová hala v Pavlově, další pohled"),
+      p("skladova-hala-pavlov-3.webp", "Skladová hala v Pavlově, další pohled"),
     ],
   },
   {
@@ -805,9 +799,9 @@ export const realizations: Realization[] = [
     assemblyDays: 2,
     use: "Skladování",
     photos: [
-      r("skladova-hala-mnichovo-hradiste.webp", "Skladová hala v Mnichově Hradišti"),
-      r("skladova-hala-mnichovo-hradiste-1.webp", "Skladová hala v Mnichově Hradišti, další pohled"),
-      r("skladova-hala-mnichovo-hradiste-2.webp", "Skladová hala v Mnichově Hradišti, další pohled"),
+      p("skladova-hala-mnichovo-hradiste.webp", "Skladová hala v Mnichově Hradišti"),
+      p("skladova-hala-mnichovo-hradiste-1.webp", "Skladová hala v Mnichově Hradišti, další pohled"),
+      p("skladova-hala-mnichovo-hradiste-2.webp", "Skladová hala v Mnichově Hradišti, další pohled"),
     ],
   },
   {
@@ -828,10 +822,10 @@ export const realizations: Realization[] = [
     use: "Skladování",
     country: "SK",
     photos: [
-      r("skladova-hala-hurbanovo.webp", "Skladová hala v Hurbanovu"),
-      r("skladova-hala-hurbanovo-1.webp", "Skladová hala v Hurbanovu, další pohled"),
-      r("skladova-hala-hurbanovo-2.webp", "Skladová hala v Hurbanovu, další pohled"),
-      r("skladova-hala-hurbanovo-3.webp", "Skladová hala v Hurbanovu, další pohled"),
+      p("skladova-hala-hurbanovo.webp", "Skladová hala v Hurbanovu"),
+      p("skladova-hala-hurbanovo-1.webp", "Skladová hala v Hurbanovu, další pohled"),
+      p("skladova-hala-hurbanovo-2.webp", "Skladová hala v Hurbanovu, další pohled"),
+      p("skladova-hala-hurbanovo-3.webp", "Skladová hala v Hurbanovu, další pohled"),
     ],
   },
   {
@@ -852,9 +846,9 @@ export const realizations: Realization[] = [
     use: "Skladování materiálu",
     country: "SK",
     photos: [
-      r("skladova-hala-vrable.webp", "Skladová hala ve Vráblích"),
-      r("skladova-hala-vrable-1.webp", "Skladová hala ve Vráblích, další pohled"),
-      r("skladova-hala-vrable-2.webp", "Skladová hala ve Vráblích, další pohled"),
+      p("skladova-hala-vrable.webp", "Skladová hala ve Vráblích"),
+      p("skladova-hala-vrable-1.webp", "Skladová hala ve Vráblích, další pohled"),
+      p("skladova-hala-vrable-2.webp", "Skladová hala ve Vráblích, další pohled"),
     ],
   },
   {
@@ -875,9 +869,9 @@ export const realizations: Realization[] = [
     use: "Skladování výrobků",
     country: "SK",
     photos: [
-      r("skladova-hala-dolny-kubin.webp", "Skladová hala v Dolném Kubíně"),
-      r("skladova-hala-dolny-kubin-1.webp", "Skladová hala v Dolném Kubíně, další pohled"),
-      r("skladova-hala-dolny-kubin-2.webp", "Skladová hala v Dolném Kubíně, další pohled"),
+      p("skladova-hala-dolny-kubin.webp", "Skladová hala v Dolném Kubíně"),
+      p("skladova-hala-dolny-kubin-1.webp", "Skladová hala v Dolném Kubíně, další pohled"),
+      p("skladova-hala-dolny-kubin-2.webp", "Skladová hala v Dolném Kubíně, další pohled"),
     ],
   },
   {
@@ -898,9 +892,9 @@ export const realizations: Realization[] = [
     use: "Skladování",
     country: "SK",
     photos: [
-      r("skladova-hala-kysucke-nove-mesto.webp", "Skladová hala v Kysuckém Novém Mestě"),
-      r("skladova-hala-kysucke-nove-mesto-1.webp", "Skladová hala v Kysuckém Novém Mestě, další pohled"),
-      r("skladova-hala-kysucke-nove-mesto-2.webp", "Skladová hala v Kysuckém Novém Mestě, další pohled"),
+      p("skladova-hala-kysucke-nove-mesto.webp", "Skladová hala v Kysuckém Novém Mestě"),
+      p("skladova-hala-kysucke-nove-mesto-1.webp", "Skladová hala v Kysuckém Novém Mestě, další pohled"),
+      p("skladova-hala-kysucke-nove-mesto-2.webp", "Skladová hala v Kysuckém Novém Mestě, další pohled"),
     ],
   },
   {
@@ -921,8 +915,8 @@ export const realizations: Realization[] = [
     use: "Skladování",
     country: "SK",
     photos: [
-      r("skladova-hala-presov.webp", "Skladová hala v Prešově"),
-      r("skladova-hala-presov-1.webp", "Skladová hala v Prešově, další pohled"),
+      p("skladova-hala-presov.webp", "Skladová hala v Prešově"),
+      p("skladova-hala-presov-1.webp", "Skladová hala v Prešově, další pohled"),
     ],
   },
   {
@@ -942,9 +936,9 @@ export const realizations: Realization[] = [
     assemblyDays: 2,
     use: "Skladování plastových obalů",
     photos: [
-      r("skladova-hala-cerna-hora.webp", "Skladová hala v Černé Hoře"),
-      r("skladova-hala-cerna-hora-1.webp", "Skladová hala v Černé Hoře, další pohled"),
-      r("skladova-hala-cerna-hora-3.webp", "Skladová hala v Černé Hoře, další pohled"),
+      p("skladova-hala-cerna-hora.webp", "Skladová hala v Černé Hoře"),
+      p("skladova-hala-cerna-hora-1.webp", "Skladová hala v Černé Hoře, další pohled"),
+      p("skladova-hala-cerna-hora-3.webp", "Skladová hala v Černé Hoře, další pohled"),
     ],
   },
   {
@@ -964,9 +958,9 @@ export const realizations: Realization[] = [
     assemblyDays: 2,
     use: "Skladování",
     photos: [
-      r("skladova-hala-ostrava.webp", "Skladová hala v Ostravě"),
-      r("skladova-hala-ostrava-1.webp", "Skladová hala v Ostravě, další pohled"),
-      r("skladova-hala-ostrava-2.webp", "Skladová hala v Ostravě, další pohled"),
+      p("skladova-hala-ostrava.webp", "Skladová hala v Ostravě"),
+      p("skladova-hala-ostrava-1.webp", "Skladová hala v Ostravě, další pohled"),
+      p("skladova-hala-ostrava-2.webp", "Skladová hala v Ostravě, další pohled"),
     ],
   },
   {
@@ -986,10 +980,10 @@ export const realizations: Realization[] = [
     assemblyDays: 3,
     use: "Skladování",
     photos: [
-      r("skladova-hala-kelcany.webp", "Skladová hala v Kelčanech"),
-      r("skladova-hala-kelcany-1.webp", "Skladová hala v Kelčanech, další pohled"),
-      r("skladova-hala-kelcany-2.webp", "Skladová hala v Kelčanech, další pohled"),
-      r("skladova-hala-kelcany-3.webp", "Skladová hala v Kelčanech, další pohled"),
+      p("skladova-hala-kelcany.webp", "Skladová hala v Kelčanech"),
+      p("skladova-hala-kelcany-1.webp", "Skladová hala v Kelčanech, další pohled"),
+      p("skladova-hala-kelcany-2.webp", "Skladová hala v Kelčanech, další pohled"),
+      p("skladova-hala-kelcany-3.webp", "Skladová hala v Kelčanech, další pohled"),
     ],
   },
   {
@@ -1009,8 +1003,8 @@ export const realizations: Realization[] = [
     assemblyDays: 4,
     use: "Skladování",
     photos: [
-      r("skladova-hala-maly-rohozec.webp", "Skladová hala v Malém Rohozci"),
-      r("skladova-hala-maly-rohozec-1.webp", "Skladová hala v Malém Rohozci, další pohled"),
+      p("skladova-hala-maly-rohozec.webp", "Skladová hala v Malém Rohozci"),
+      p("skladova-hala-maly-rohozec-1.webp", "Skladová hala v Malém Rohozci, další pohled"),
     ],
   },
   {
@@ -1030,10 +1024,10 @@ export const realizations: Realization[] = [
     assemblyDays: 15,
     use: "Skladování plastových součástek",
     photos: [
-      r("skladove-haly-liban.webp", "Dvě skladové haly v Libáni"),
-      r("skladove-haly-liban-1.webp", "Dvě skladové haly v Libáni, další pohled"),
-      r("skladove-haly-liban-2.webp", "Dvě skladové haly v Libáni, další pohled"),
-      r("skladove-haly-liban-3.webp", "Dvě skladové haly v Libáni, další pohled"),
+      p("skladove-haly-liban.webp", "Dvě skladové haly v Libáni"),
+      p("skladove-haly-liban-1.webp", "Dvě skladové haly v Libáni, další pohled"),
+      p("skladove-haly-liban-2.webp", "Dvě skladové haly v Libáni, další pohled"),
+      p("skladove-haly-liban-3.webp", "Dvě skladové haly v Libáni, další pohled"),
     ],
   },
   {
@@ -1053,9 +1047,9 @@ export const realizations: Realization[] = [
     assemblyDays: 3,
     use: "Skladování",
     photos: [
-      r("skladova-hala-kladno.webp", "Skladová hala v Kladně"),
-      r("skladova-hala-kladno-1.webp", "Skladová hala v Kladně, další pohled"),
-      r("skladova-hala-kladno-2.webp", "Skladová hala v Kladně, další pohled"),
+      p("skladova-hala-kladno.webp", "Skladová hala v Kladně"),
+      p("skladova-hala-kladno-1.webp", "Skladová hala v Kladně, další pohled"),
+      p("skladova-hala-kladno-2.webp", "Skladová hala v Kladně, další pohled"),
     ],
   },
   {
@@ -1075,10 +1069,10 @@ export const realizations: Realization[] = [
     assemblyDays: 1,
     use: "Skladování",
     photos: [
-      r("skladova-hala-veseli-nad-moravou.webp", "Skladová hala ve Veselí nad Moravou"),
-      r("skladova-hala-veseli-nad-moravou-1.webp", "Skladová hala ve Veselí nad Moravou, další pohled"),
-      r("skladova-hala-veseli-nad-moravou-2.webp", "Skladová hala ve Veselí nad Moravou, další pohled"),
-      r("skladova-hala-veseli-nad-moravou-3.webp", "Skladová hala ve Veselí nad Moravou, další pohled"),
+      p("skladova-hala-veseli-nad-moravou.webp", "Skladová hala ve Veselí nad Moravou"),
+      p("skladova-hala-veseli-nad-moravou-1.webp", "Skladová hala ve Veselí nad Moravou, další pohled"),
+      p("skladova-hala-veseli-nad-moravou-2.webp", "Skladová hala ve Veselí nad Moravou, další pohled"),
+      p("skladova-hala-veseli-nad-moravou-3.webp", "Skladová hala ve Veselí nad Moravou, další pohled"),
     ],
   },
   {
@@ -1098,10 +1092,10 @@ export const realizations: Realization[] = [
     assemblyDays: 3,
     use: "Ustájení a chov telat",
     photos: [
-      r("zemedelska-hala-stary-jicin.webp", "Zemědělská hala ve Starém Jičíně"),
-      r("zemedelska-hala-stary-jicin-1.webp", "Zemědělská hala ve Starém Jičíně, další pohled"),
-      r("zemedelska-hala-stary-jicin-2.webp", "Zemědělská hala ve Starém Jičíně, další pohled"),
-      r("zemedelska-hala-stary-jicin-3.webp", "Zemědělská hala ve Starém Jičíně, další pohled"),
+      p("zemedelska-hala-stary-jicin.webp", "Zemědělská hala ve Starém Jičíně"),
+      p("zemedelska-hala-stary-jicin-1.webp", "Zemědělská hala ve Starém Jičíně, další pohled"),
+      p("zemedelska-hala-stary-jicin-2.webp", "Zemědělská hala ve Starém Jičíně, další pohled"),
+      p("zemedelska-hala-stary-jicin-3.webp", "Zemědělská hala ve Starém Jičíně, další pohled"),
     ],
   },
   {
@@ -1121,10 +1115,10 @@ export const realizations: Realization[] = [
     assemblyDays: 3,
     use: "Sklad letadel",
     photos: [
-      r("letecky-hangar-nachod.webp", "Letecký hangár v Náchodě"),
-      r("letecky-hangar-nachod-1.webp", "Letecký hangár v Náchodě, další pohled"),
-      r("letecky-hangar-nachod-2.webp", "Letecký hangár v Náchodě, další pohled"),
-      r("letecky-hangar-nachod-3.webp", "Letecký hangár v Náchodě, další pohled"),
+      p("letecky-hangar-nachod.webp", "Letecký hangár v Náchodě"),
+      p("letecky-hangar-nachod-1.webp", "Letecký hangár v Náchodě, další pohled"),
+      p("letecky-hangar-nachod-2.webp", "Letecký hangár v Náchodě, další pohled"),
+      p("letecky-hangar-nachod-3.webp", "Letecký hangár v Náchodě, další pohled"),
     ],
   },
   {
@@ -1144,8 +1138,8 @@ export const realizations: Realization[] = [
     assemblyDays: 3,
     use: "Garáž pro 2 letadla",
     photos: [
-      r("letecky-hangar-vyskov.webp", "Letecký hangár ve Vyškově"),
-      r("letecky-hangar-vyskov-1.webp", "Letecký hangár ve Vyškově, další pohled"),
+      p("letecky-hangar-vyskov.webp", "Letecký hangár ve Vyškově"),
+      p("letecky-hangar-vyskov-1.webp", "Letecký hangár ve Vyškově, další pohled"),
     ],
   },
   {
@@ -1165,10 +1159,10 @@ export const realizations: Realization[] = [
     assemblyDays: 3,
     use: "Kluziště",
     photos: [
-      r("sportovni-hala-nymburk.webp", "Zastřešené kluziště v Nymburku"),
-      r("sportovni-hala-nymburk-1.webp", "Zastřešené kluziště v Nymburku, další pohled"),
-      r("sportovni-hala-nymburk-2.webp", "Zastřešené kluziště v Nymburku, další pohled"),
-      r("sportovni-hala-nymburk-3.webp", "Zastřešené kluziště v Nymburku, další pohled"),
+      p("sportovni-hala-nymburk.webp", "Zastřešené kluziště v Nymburku"),
+      p("sportovni-hala-nymburk-1.webp", "Zastřešené kluziště v Nymburku, další pohled"),
+      p("sportovni-hala-nymburk-2.webp", "Zastřešené kluziště v Nymburku, další pohled"),
+      p("sportovni-hala-nymburk-3.webp", "Zastřešené kluziště v Nymburku, další pohled"),
     ],
   },
   {
@@ -1188,9 +1182,9 @@ export const realizations: Realization[] = [
     assemblyDays: 5,
     use: "Jízdárna pro koně",
     photos: [
-      r("jezdecka-hala-pavlovice.webp", "Jezdecká hala v Pavlovicích u Přerova"),
-      r("jezdecka-hala-pavlovice-1.webp", "Jezdecká hala v Pavlovicích u Přerova, další pohled"),
-      r("jezdecka-hala-pavlovice-2.webp", "Jezdecká hala v Pavlovicích u Přerova, další pohled"),
+      p("jezdecka-hala-pavlovice.webp", "Jezdecká hala v Pavlovicích u Přerova"),
+      p("jezdecka-hala-pavlovice-1.webp", "Jezdecká hala v Pavlovicích u Přerova, další pohled"),
+      p("jezdecka-hala-pavlovice-2.webp", "Jezdecká hala v Pavlovicích u Přerova, další pohled"),
     ],
   },
   {
@@ -1210,9 +1204,9 @@ export const realizations: Realization[] = [
     assemblyDays: 1,
     use: "Eventové akce",
     photos: [
-      r("party-stan-horni-dvur.webp", "Párty stan v Horním Dvoře"),
-      r("party-stan-horni-dvur-1.webp", "Párty stan v Horním Dvoře, další pohled"),
-      r("party-stan-horni-dvur-2.webp", "Párty stan v Horním Dvoře, další pohled"),
+      p("party-stan-horni-dvur.webp", "Párty stan v Horním Dvoře"),
+      p("party-stan-horni-dvur-1.webp", "Párty stan v Horním Dvoře, další pohled"),
+      p("party-stan-horni-dvur-2.webp", "Párty stan v Horním Dvoře, další pohled"),
     ],
   },
 ];

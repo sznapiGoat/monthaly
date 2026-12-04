@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { MobileCta } from "@/components/MobileCta";
 import { seasonScript } from "@/lib/season";
 import { Header } from "@/components/Header";
-import { company } from "@/lib/data";
+import { company } from "@/lib/company";
 import { absolute, alternates, pick, type Lang } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
 import "@/app/globals.css";

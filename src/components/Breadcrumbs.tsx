@@ -4,7 +4,7 @@ import { absolute, localize, pick, type Lang } from "@/lib/i18n";
 // Adresy se zadávají česky, převod do jazyka stránky dělá komponenta.
 type Crumb = { href?: string; label: string };
 
-export function Breadcrumbs({ lang, items, tone = "light" }: { lang: Lang; items: Crumb[]; tone?: "light" | "dark" }) {
+export function Breadcrumbs({ lang, items }: { lang: Lang; items: Crumb[] }) {
   const t = pick(lang);
   const all: Crumb[] = [{ href: "/", label: t("Úvod", "Úvod") }, ...items];
   const jsonLd = {
@@ -17,21 +17,19 @@ export function Breadcrumbs({ lang, items, tone = "light" }: { lang: Lang; items
       ...(c.href ? { item: absolute(lang, c.href) } : {}),
     })),
   };
-  const muted = tone === "dark" ? "text-white/55" : "text-dim";
-  const strong = tone === "dark" ? "text-white" : "text-ink";
 
   return (
     <nav aria-label={t("Drobečková navigace", "Omrvinková navigácia")} className="text-[13px]">
-      <ol className={`flex flex-wrap items-center gap-x-2 gap-y-1 ${muted}`}>
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-dim">
         {all.map((c, i) => (
           <li key={i} className="flex items-center gap-2">
             {i > 0 && <span aria-hidden>/</span>}
             {c.href && i < all.length - 1 ? (
-              <Link href={localize(lang, c.href)} className={`transition-colors ${tone === "dark" ? "hover:text-white" : "hover:text-ink"}`}>
+              <Link href={localize(lang, c.href)} className="transition-colors hover:text-ink">
                 {c.label}
               </Link>
             ) : (
-              <span aria-current="page" className={strong}>
+              <span aria-current="page" className="text-ink">
                 {c.label}
               </span>
             )}

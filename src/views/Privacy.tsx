@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/PageIntro";
-import { company } from "@/lib/data";
+import { company } from "@/lib/company";
 import { alternates, pick, type Lang } from "@/lib/i18n";
 import { container } from "@/lib/ui";
 

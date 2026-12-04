@@ -168,7 +168,7 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
             <p className="text-[14px] text-dim">{t("Kliknutím fotografii zvětšíte.", "Kliknutím fotografiu zväčšíte.")}</p>
           </div>
           <div className="mt-10">
-            <Gallery lang={lang} photos={more} layout="two" />
+            <Gallery lang={lang} photos={more} />
           </div>
           <p className="mt-4 text-[13px] text-dim">
             {t(

@@ -20,7 +20,7 @@ function outsidePhoto(e: React.MouseEvent): boolean {
   return e.clientX < x || e.clientX > x + w || e.clientY < y || e.clientY > y + h;
 }
 
-export function Gallery({ lang, photos, layout = "three" }: { lang: Lang; photos: Photo[]; layout?: "three" | "two" | "feature" }) {
+export function Gallery({ lang, photos }: { lang: Lang; photos: Photo[] }) {
   const t = pick(lang);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -53,11 +53,10 @@ export function Gallery({ lang, photos, layout = "three" }: { lang: Lang; photos
 
   return (
     <>
-      <ul className={layout === "feature" ? "grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2" : layout === "two" ? "grid gap-3 sm:grid-cols-2" : "grid gap-3 sm:grid-cols-3"}>
+      <ul className="grid gap-3 sm:grid-cols-2">
         {photos.map((ph, i) => {
-          const big = layout === "feature" && i === 0;
           return (
-            <li key={ph.src} className={big ? "sm:col-span-2 lg:row-span-2" : ""}>
+            <li key={ph.src}>
               <button
                 type="button"
                 onClick={(e) => open(i, e.currentTarget)}
@@ -68,7 +67,7 @@ export function Gallery({ lang, photos, layout = "three" }: { lang: Lang; photos
                   src={ph.src}
                   alt={ph.alt}
                   fill
-                  sizes={big ? "(min-width: 1024px) 820px, 100vw" : layout === "two" ? "(min-width: 1240px) 600px, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 400px, (min-width: 640px) 33vw, 100vw"}
+                  sizes="(min-width: 1240px) 600px, (min-width: 640px) 50vw, 100vw"
                   className="object-cover"
                 />
                 <span className="pointer-events-none absolute inset-0 rounded-md ring-0 ring-inset ring-azure transition-[box-shadow] group-hover:ring-4" />
