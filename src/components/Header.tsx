@@ -183,7 +183,7 @@ export function Header({ lang }: { lang: Lang }) {
       </header>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[73px] z-30 overflow-y-auto bg-white lg:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[73px] z-30 overflow-y-auto overscroll-contain bg-white lg:hidden">
           <nav aria-label={t("Mobilní navigace", "Mobilná navigácia")} className={`${container} flex min-h-full flex-col py-6`}>
             <ul className="divide-y divide-line border-y border-line">
               {[{ href: home, label: t("Úvod", "Úvod") }, ...nav].map((item) => {

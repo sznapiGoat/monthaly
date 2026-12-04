@@ -8,7 +8,7 @@ export function HeroText({ lang }: { lang: Lang }) {
   const l = (href: string) => localize(lang, href);
 
   return (
-    <div className="mx-auto flex min-h-[calc(100dvh-72px-64px)] w-full max-w-[1240px] flex-col justify-center px-5 py-16 sm:px-8 md:min-h-[620px] lg:min-h-[680px]">
+    <div className="mx-auto flex min-h-[calc(100svh-72px-64px)] w-full max-w-[1240px] flex-col justify-center px-5 py-16 sm:px-8 md:min-h-[620px] lg:min-h-[680px]">
       <div className="max-w-[980px] [text-shadow:0_1px_2px_rgb(22_26_45/0.35),0_2px_28px_rgb(22_26_45/0.6)]">
         <h1 className="hero-in font-display">
           <span className="block text-[49px] leading-[0.93] sm:text-[67px] lg:text-[78px]">

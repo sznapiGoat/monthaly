@@ -43,7 +43,8 @@ export function Realization({ lang, slug }: { lang: Lang; slug: string }) {
     // „Adresa“ místo „Obec“ a bez jména zákazníka (klient 2. 12. 2026).
     { k: t("Adresa", "Adresa"), v: item.country === "SK" ? `${item.place}, ${t("Slovensko", "Slovensko")}` : item.place },
     { k: t("Využití", "Využitie"), v: item.use ?? item.kind },
-    ...(item.dimensions ? [{ k: t("Rozměry", "Rozmery"), v: item.dimensions }] : []),
+    // Rozměry jsou nejdelší údaj: na úzkém mobilu přes oba sloupce, ať se „24 × 17 × 5,3 m“ nerozdělí.
+    ...(item.dimensions ? [{ k: t("Rozměry", "Rozmery"), v: item.dimensions, wide: true }] : []),
     ...(item.area ? [{ k: t("Půdorysná plocha", "Pôdorysná plocha"), v: item.area }] : []),
     ...(item.year ? [{ k: t("Rok realizace", "Rok realizácie"), v: String(item.year) }] : []),
     ...(item.assemblyDays ? [{ k: t("Montáž", "Montáž"), v: days(lang, item.assemblyDays) }] : []),
@@ -59,7 +60,7 @@ export function Realization({ lang, slug }: { lang: Lang; slug: string }) {
           <h1 className="max-w-4xl font-display text-[45px] leading-[0.93] text-ink sm:text-[60px] lg:text-[71px]">{item.title}</h1>
           <dl className="mt-10 grid grid-cols-2 border-t border-ink md:grid-cols-4">
             {specs.map((s) => (
-              <div key={s.k} className="border-b border-line py-4 pr-4">
+              <div key={s.k} className={`border-b border-line py-4 pr-4 ${"wide" in s ? "max-[479px]:col-span-2" : ""}`}>
                 <dt className="text-[13px] text-dim">{s.k}</dt>
                 <dd className="mt-1 text-[18px] font-semibold tabular-nums text-ink">{s.v}</dd>
               </div>

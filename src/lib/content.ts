@@ -2,6 +2,7 @@
 import * as cs from "./data";
 import { skContactRoles, skFaq, skHallGroups, skHallSpecs, skHalls, skRealizationCategories, skRealizations, skSteps } from "./data-sk";
 import type { Lang } from "./i18n";
+import { typoDeep } from "./typo";
 
 const withAlts = (photos: cs.Photo[], alts: string[]) => photos.map((ph, i) => ({ ...ph, alt: alts[i] ?? ph.alt }));
 
@@ -20,7 +21,7 @@ const skRealizationList: cs.Realization[] = cs.realizations
 
 const skContacts = cs.contacts.map((c) => ({ ...c, role: skContactRoles[c.role] ?? c.role }));
 
-const content = {
+const content = typoDeep({
   cs: {
     halls: cs.halls,
     hallGroups: cs.hallGroups,
@@ -41,7 +42,7 @@ const content = {
     contacts: skContacts,
     hallSpecs: skHallSpecs,
   },
-};
+});
 
 export function getContent(lang: Lang) {
   const c = content[lang];
