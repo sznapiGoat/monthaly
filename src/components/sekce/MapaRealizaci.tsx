@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { localize, pick } from "@/lib/i18n";
 import { czPath, mapBox, project, skPath } from "@/lib/map-shapes";
 import { Sheet, StampCell } from "./Sheet";
@@ -21,12 +21,32 @@ export function MapaRealizaci({ lang, realizations }: HeroProps) {
   const sk = realizations.filter((r) => r.country === "SK").length;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  // Další realizace (a její fotka) se načítá jen, když mapa je vidět a záložka je otevřená.
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let inView = false;
+    const update = () => setOnScreen(inView && !document.hidden);
+    const io = new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      update();
+    });
+    io.observe(el);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused || !onScreen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => setActive((i) => (i + 1) % points.length), STEP_MS);
     return () => clearInterval(id);
-  }, [paused, points.length]);
+  }, [paused, onScreen, points.length]);
 
   const a = points[active];
   const left = a.x > mapBox.width * 0.62;
@@ -45,7 +65,7 @@ export function MapaRealizaci({ lang, realizations }: HeroProps) {
         </div>
       }
     >
-      <div className="relative px-3 pb-3 pt-5 sm:px-6" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div ref={box} className="relative px-3 pb-3 pt-5 sm:px-6" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
         <svg viewBox={`-20 -20 ${mapBox.width + 40} ${mapBox.height + 40}`} className="h-auto w-full overflow-visible" aria-hidden>
           <path d={czPath} className="fill-deep stroke-line-dark" strokeWidth={2} strokeLinejoin="round" />
           <path d={skPath} className="fill-deep stroke-line-dark" strokeWidth={2} strokeLinejoin="round" />

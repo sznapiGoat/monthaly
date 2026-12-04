@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/CtaBand";
 import { PageIntro } from "@/components/PageIntro";
 import { RealizaceVypis } from "@/components/sekce/RealizaceVypis";
-import { toSummary } from "@/components/sekce/types";
 import { getContent } from "@/lib/content";
 import { alternates, locales, pick, type Lang } from "@/lib/i18n";
 import { container } from "@/lib/ui";
@@ -54,7 +53,7 @@ export function Realizations({ lang }: { lang: Lang }) {
       />
       <section className="py-14 md:py-20">
         <div className={container}>
-          <RealizaceVypis lang={lang} realizations={realizations} categories={realizationCategories} summary={realizations.map(toSummary)} />
+          <RealizaceVypis lang={lang} realizations={realizations} categories={realizationCategories} />
         </div>
       </section>
       <CtaBand

@@ -222,14 +222,26 @@ export function Model3D({ lang }: { lang: Lang }) {
     };
     redraw.current = draw;
 
+    // Smyčka běží, jen když je model na obrazovce; mimo ni se zastaví úplně a po návratu naváže.
     const loop = (now: number) => {
+      if (!visible) {
+        raf = 0;
+        return;
+      }
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
-      if (visible && !drag && !reduced && now > idleUntil) {
+      if (!drag && !reduced && now > idleUntil) {
         yaw += dt * 0.18;
         draw();
       }
       raf = requestAnimationFrame(loop);
+    };
+    const start = () => {
+      if (raf) return;
+      raf = requestAnimationFrame((n) => {
+        last = n;
+        loop(n);
+      });
     };
 
     const down = (e: PointerEvent) => {
@@ -245,7 +257,10 @@ export function Model3D({ lang }: { lang: Lang }) {
       drag = null;
       idleUntil = performance.now() + 2500;
     };
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) start();
+    });
     io.observe(cv);
     const onResize = () => {
       size();
@@ -258,10 +273,7 @@ export function Model3D({ lang }: { lang: Lang }) {
     cv.addEventListener("pointercancel", up);
     size();
     draw();
-    raf = requestAnimationFrame((n) => {
-      last = n;
-      loop(n);
-    });
+    start();
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();

@@ -21,7 +21,7 @@ export function RealizationCard({
 }) {
   return (
     <Link href={localize(lang, `/realizace/${item.slug}`)} className={`group ${stretch ? "flex h-full flex-col" : "block"}`}>
-      <div className={`sd-reveal relative overflow-clip rounded-md bg-mist ${ratio} ${stretch ? "lg:aspect-auto lg:min-h-0 lg:flex-1" : ""}`}>
+      <div className={`${eager ? "" : "sd-reveal "}relative overflow-clip rounded-md bg-mist ${ratio} ${stretch ? "lg:aspect-auto lg:min-h-0 lg:flex-1" : ""}`}>
         <Img
           src={item.photos[0].src}
           alt={item.photos[0].alt}
@@ -47,7 +47,8 @@ export function RealizationCard({
 }
 
 // wide: jediná hala ve skupině rozcestníku, přes celou šířku.
-export function HallCard({ lang, hall, sizes, large, wide }: { lang: Lang; hall: Hall; sizes?: string; large?: boolean; wide?: boolean }) {
+/** `eager`: karta je hned v prvním výřezu (LCP), fotka se načte přednostně a neschovává se pod odkrývací animací. */
+export function HallCard({ lang, hall, sizes, large, wide, eager }: { lang: Lang; hall: Hall; sizes?: string; large?: boolean; wide?: boolean; eager?: boolean }) {
   return (
     <Link href={localize(lang, `/haly/${hall.slug}`)} className="group block">
       <div className={`sd-reveal relative overflow-clip rounded-md bg-mist ${wide ? "aspect-[3/2] sm:aspect-[21/9]" : large ? "aspect-[3/2] lg:aspect-[16/9]" : "aspect-[3/2]"}`}>
@@ -56,6 +57,8 @@ export function HallCard({ lang, hall, sizes, large, wide }: { lang: Lang; hall:
           alt={hall.photos[0].alt}
           fill
           sizes={sizes ?? "(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"}
+          loading={eager ? "eager" : undefined}
+          fetchPriority={eager ? "high" : undefined}
           className="object-cover"
         />
         <span className="pointer-events-none absolute inset-0 rounded-md ring-0 ring-inset ring-azure transition-[box-shadow] group-hover:ring-4" />

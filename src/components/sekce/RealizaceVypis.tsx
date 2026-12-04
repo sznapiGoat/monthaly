@@ -1,25 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { RealizationsGrid } from "@/components/FilterGrid";
 import type { Realization, RealizationCategory } from "@/lib/data";
 import { pick, type Lang } from "@/lib/i18n";
 import { MapaRealizaci } from "./MapaRealizaci";
-import type { HeroRealization } from "./types";
+import { toSummary } from "./types";
 
 // Přehled realizací: seznam s filtry, nebo živá mapa. Mapa je druhý pohled na tatáž data, ne další sekce.
 export function RealizaceVypis({
   lang,
   realizations,
   categories,
-  summary,
 }: {
   lang: Lang;
   realizations: Realization[];
   categories: { id: RealizationCategory; label: string }[];
-  summary: HeroRealization[];
 }) {
   const t = pick(lang);
+  // Výtah pro mapu vzniká až tady z dat seznamu, ať se realizace neposílají do prohlížeče dvakrát.
+  const summary = useMemo(() => realizations.map(toSummary), [realizations]);
   const [view, setView] = useState<"seznam" | "mapa">("seznam");
   const views = [
     { id: "seznam" as const, label: t("Seznam", "Zoznam") },

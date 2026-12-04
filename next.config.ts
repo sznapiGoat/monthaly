@@ -52,7 +52,8 @@ const nextConfig: NextConfig = {
   experimental: { globalNotFound: true },
   poweredByHeader: false,
   // AVIF je o pětinu až třetinu menší než WebP; prohlížeče bez podpory dostanou WebP.
-  images: { formats: ["image/avif", "image/webp"], qualities: [75, 85] },
+  // Šířky do 2048 px: větší fotky nemáme a 3840 px by se jen zbytečně generovalo a stahovalo na 4K displejích.
+  images: { formats: ["image/avif", "image/webp"], qualities: [75, 85], deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
