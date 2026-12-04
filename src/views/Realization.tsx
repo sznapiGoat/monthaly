@@ -152,7 +152,7 @@ export function Realization({ lang, slug }: { lang: Lang; slug: string }) {
               <span className="block text-[14px] text-dim">{t("Další realizace", "Ďalšia realizácia")}</span>
               <span className="mt-1 block font-display text-[29px] leading-[1.12] text-ink transition-colors group-hover:text-brand">{next.place}</span>
             </span>
-            <span aria-hidden className="h-[2px] w-12 bg-azure transition-all group-hover:w-20" />
+            <span aria-hidden className="h-[2px] w-20 origin-left scale-x-[0.6] bg-azure transition-transform duration-200 ease-out group-hover:scale-x-100" />
           </Link>
         </div>
       </nav>

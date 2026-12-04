@@ -5,6 +5,21 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Photo } from "@/lib/data";
 import { pick, type Lang } from "@/lib/i18n";
 
+/** Klik mimo fotku zavře galerii. Dialog vyplňuje celou obrazovku a fotka má object-contain, takže „mimo“ je
+ *  i prázdný pruh vedle ní uvnitř <img>; tlačítka a popisek se nepočítají. */
+function outsidePhoto(e: React.MouseEvent): boolean {
+  const el = e.target as HTMLElement;
+  if (el.closest("button, p")) return false;
+  if (!(el instanceof HTMLImageElement) || !el.naturalWidth) return true;
+  const r = el.getBoundingClientRect();
+  const scale = Math.min(r.width / el.naturalWidth, r.height / el.naturalHeight);
+  const w = el.naturalWidth * scale;
+  const h = el.naturalHeight * scale;
+  const x = r.left + (r.width - w) / 2;
+  const y = r.top + (r.height - h) / 2;
+  return e.clientX < x || e.clientX > x + w || e.clientY < y || e.clientY > y + h;
+}
+
 export function Gallery({ lang, photos, layout = "three" }: { lang: Lang; photos: Photo[]; layout?: "three" | "two" | "feature" }) {
   const t = pick(lang);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -67,7 +82,7 @@ export function Gallery({ lang, photos, layout = "three" }: { lang: Lang; photos
         ref={dialog}
         aria-label={t("Fotogalerie", "Fotogaléria")}
         onClick={(e) => {
-          if (e.target === dialog.current) dialog.current?.close();
+          if (outsidePhoto(e)) dialog.current?.close();
         }}
         className="m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-white"
       >

@@ -1,6 +1,7 @@
 import { Img } from "@/components/Img";
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/CookieConsent";
+import { Year } from "@/components/Year";
 import { getContent } from "@/lib/content";
 import { localize, pick, type Lang } from "@/lib/i18n";
 import { container } from "@/lib/ui";
@@ -80,7 +81,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <div className={`${container} flex flex-col gap-3 py-6 text-[14px] text-white/60 sm:flex-row sm:items-center sm:justify-between`}>
           {/* Právní doložka od klienta (2. 12. 2026). */}
           <p className="max-w-[72ch] leading-relaxed">
-            © {new Date().getFullYear()} {company.name}{" "}
+            © <Year /> {company.name}{" "}
             {t(
               "Společnost MontHaly s.r.o. je oprávněným uživatelem značky NELPET, domén nelpet.cz a nelpet.sk a právním nástupcem portfolia realizací společnosti NELPET s.r.o.",
               "Spoločnosť MontHaly s.r.o. je oprávneným používateľom značky NELPET, domén nelpet.cz a nelpet.sk a právnym nástupcom portfólia realizácií spoločnosti NELPET s.r.o.",

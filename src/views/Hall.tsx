@@ -244,7 +244,7 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
             <span className="block text-[14px] text-dim">{t("Další typ haly", "Ďalší typ haly")}</span>
             <span className="mt-1 block font-display text-[33px] leading-[1.12] text-ink transition-colors group-hover:text-brand">{next.name}</span>
           </span>
-          <span aria-hidden className="h-[2px] w-12 bg-azure transition-all group-hover:w-20" />
+          <span aria-hidden className="h-[2px] w-20 origin-left scale-x-[0.6] bg-azure transition-transform duration-200 ease-out group-hover:scale-x-100" />
         </Link>
       </nav>
     </>
