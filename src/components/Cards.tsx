@@ -1,7 +1,7 @@
 import { Img } from "@/components/Img";
 import Link from "next/link";
 import type { Hall, Realization } from "@/lib/data";
-import { localize, type Lang } from "@/lib/i18n";
+import { areaText, localize, type Lang } from "@/lib/i18n";
 
 // stretch: na lg fotka vyplní výšku buňky mřížky (velká karta vedle sloupce menších).
 export function RealizationCard({
@@ -36,7 +36,7 @@ export function RealizationCard({
         <h3 className="font-display text-[27px] leading-[1.12] text-ink transition-colors group-hover:text-brand">{item.place}
           {item.country === "SK" && <span className="ml-2 text-[14px] font-medium text-dim">SK</span>}
         </h3>
-        {item.area && <span className="shrink-0 text-[14px] font-semibold tabular-nums text-ink">{item.area}</span>}
+        <span className="shrink-0 text-[14px] font-semibold tabular-nums text-ink">{areaText(item)}</span>
       </div>
       <p className="mt-1 text-[15px] text-dim">
         {item.kind}

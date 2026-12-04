@@ -7,7 +7,7 @@ import { Hero3D } from "@/components/sekce/Hero3D";
 import { HeroText } from "@/components/sekce/HeroText";
 import { Model3D } from "@/components/sekce/Model3D";
 import { getContent } from "@/lib/content";
-import { localize, pick, type Lang } from "@/lib/i18n";
+import { areaText, localize, pick, type Lang } from "@/lib/i18n";
 import { btn, container, link } from "@/lib/ui";
 
 // Mozaika v pořadí skupin z rozcestníku: dvě velké dlaždice nahoře, pod nimi řady po třech.
@@ -213,7 +213,7 @@ export function Home({ lang }: { lang: Lang }) {
                       {r.country === "SK" && <span className="ml-2 text-[14px] font-medium text-dim">SK</span>}
                     </span>
                     <span className="mt-1 block text-[15px] tabular-nums text-dim">
-                      {r.kind}, {r.area}
+                      {r.kind}, {areaText(r)}
                     </span>
                   </span>
                 </Link>

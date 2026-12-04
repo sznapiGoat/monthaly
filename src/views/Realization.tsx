@@ -8,7 +8,7 @@ import { RealizationCard } from "@/components/Cards";
 import { Gallery } from "@/components/Gallery";
 import { getContent } from "@/lib/content";
 import { realizations } from "@/lib/data";
-import { alternates, days, localize, pick, type Lang } from "@/lib/i18n";
+import { alternates, areaText, days, localize, pick, type Lang } from "@/lib/i18n";
 import { container, link } from "@/lib/ui";
 
 export const realizationParams = () => realizations.map((r) => ({ slug: r.slug }));
@@ -42,7 +42,7 @@ export function Realization({ lang, slug }: { lang: Lang; slug: string }) {
     { k: t("Využití", "Využitie"), v: item.use ?? item.kind },
     // Rozměry jsou nejdelší údaj: na úzkém mobilu přes oba sloupce, ať se „24 × 17 × 5,3 m“ nerozdělí.
     ...(item.dimensions ? [{ k: t("Rozměry", "Rozmery"), v: item.dimensions, wide: true }] : []),
-    ...(item.area ? [{ k: t("Půdorysná plocha", "Pôdorysná plocha"), v: item.area }] : []),
+    { k: t("Půdorysná plocha", "Pôdorysná plocha"), v: areaText(item) },
     ...(item.year ? [{ k: t("Rok realizace", "Rok realizácie"), v: String(item.year) }] : []),
     ...(item.assemblyDays ? [{ k: t("Montáž", "Montáž"), v: days(lang, item.assemblyDays) }] : []),
   ];

@@ -1,3 +1,4 @@
+import type { Realization } from "./data";
 import { siteUrl } from "./site";
 
 export type Lang = "cs" | "sk";
@@ -14,6 +15,9 @@ export const plural = (n: number, one: string, few: string, many: string) => (n 
 /** „3 dny“ / „3 dni“, s nedělitelnou mezerou. */
 export const days = (lang: Lang, n: number) =>
   `${n}\u00a0${lang === "sk" ? plural(n, "deň", "dni", "dní") : plural(n, "den", "dny", "dnů")}`;
+
+/** Plocha pro štítky a parametry (tady, ne v data.ts, ať karty v prohlížeči nestahují celá data): „1 378 m²“, nebo vlastní popisek (Mošnov). */
+export const areaText = (r: Pick<Realization, "areaM2" | "areaLabel">) => r.areaLabel ?? `${r.areaM2.toLocaleString("cs-CZ")}\u00a0m²`;
 
 // Slovenská verze běží pod /sk se slovenskými adresami. Kde je slovo v obou jazycích stejné, zůstává (haly, kontakt).
 export const skSegments: Record<string, string> = {

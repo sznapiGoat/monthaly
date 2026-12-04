@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { RealizationsGrid } from "@/components/FilterGrid";
+import { RealizationsGrid } from "@/components/RealizationsGrid";
 import type { Realization, RealizationCategory } from "@/lib/data";
 import { pick, type Lang } from "@/lib/i18n";
 import { MapaRealizaci } from "./MapaRealizaci";

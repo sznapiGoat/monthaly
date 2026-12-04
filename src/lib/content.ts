@@ -19,6 +19,13 @@ const skRealizationList: cs.Realization[] = cs.realizations
   })
   .sort((a, b) => Number(b.country === "SK") - Number(a.country === "SK"));
 
+// Chybějící slovenský překlad by na slovenské verzi tiše zůstal česky. Při buildu na to upozorníme v logu.
+const missingSk = [
+  ...cs.halls.filter((h) => !skHalls[h.slug]).map((h) => `hala ${h.slug}`),
+  ...cs.realizations.filter((r) => !skRealizations[r.slug]).map((r) => `realizace ${r.slug}`),
+];
+if (missingSk.length) console.warn(`[sk] chybí slovenský překlad: ${missingSk.join(", ")}`);
+
 const skContacts = cs.contacts.map((c) => ({ ...c, role: skContactRoles[c.role] ?? c.role }));
 
 const content = typoDeep({
