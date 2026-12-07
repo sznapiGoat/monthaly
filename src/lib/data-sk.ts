@@ -152,7 +152,7 @@ export const skHalls: Record<string, HallText> = {
     uses: ["Hotely a gastronomické prevádzky", "Obecné a firemné akcie", "Spoločenské a kultúrne podujatia"],
     prompt: {
       title: "Na aké akcie a ako často budete stan používať?",
-      text: "Napíšte predpokladaný počet hostí, spôsob usporiadania a či riešite kúpu alebo prenájom. Konkrétne možnosti overí obchodné oddelenie.",
+      text: "Napíšte predpokladaný počet hostí a spôsob usporiadania. Konkrétne možnosti overí obchodné oddelenie.",
     },
     alts: [
       "Presklený párty stan nasvietený pri večernej akcii",

@@ -28,7 +28,7 @@ const label = "block text-[15px] font-semibold text-ink";
 export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; name: string }[] }) {
   const t = pick(lang);
   const l = (href: string) => localize(lang, href);
-  const { purposes, claddingGroups, claddingAdvice, equipment, times } = quoteOptions(lang);
+  const { claddingGroups, claddingAdvice, equipment, times } = quoteOptions(lang);
   const stepNames = t(["Využití haly", "Vaše představa", "Kontakt"], ["Využitie haly", "Vaša predstava", "Kontakt"]);
   const getHall = (slug: string) => halls.find((h) => h.slug === slug);
   const params = useSearchParams();
@@ -43,7 +43,6 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
     return {
       ...empty,
       typ: typ && getHall(typ) ? typ : empty.typ,
-      zamer: params.get("zamer") === "pronajem" ? purposes[1] : empty.zamer,
       realizace: params.get("realizace")?.slice(0, 160) ?? "",
       sirka: dim(params.get("sirka")),
       delka: dim(params.get("delka")),
@@ -185,17 +184,6 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
                   </label>
                 ))}
               </div>
-              <fieldset className="mt-10">
-                <legend className={label}>{t("O co máte zájem?", "O čo máte záujem?")}</legend>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {purposes.map((o) => (
-                    <label key={o} className={pill(q.zamer === o)}>
-                      <input type="radio" name="zamer" value={o} checked={q.zamer === o} onChange={() => set("zamer", o)} className="sr-only" />
-                      {o}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
             </fieldset>
           )}
 
@@ -430,7 +418,6 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
               <dt className="text-[13px] text-dim">{t("Využití", "Využitie")}</dt>
               <dd className="mt-0.5 font-semibold text-ink">
                 {hallName}
-                <span className="font-normal text-dim"> · {q.zamer === purposes[1] ? t("pronájem", "prenájom") : t("pořízení", "kúpa")}</span>
               </dd>
             </div>
             <div className="border-b border-line py-3.5">

@@ -2,7 +2,6 @@ import { pick, type Lang } from "./i18n";
 
 export type QuoteInput = {
   typ: string;
-  zamer: string;
   sirka: string;
   delka: string;
   vyska: string;
@@ -23,7 +22,6 @@ export type QuoteInput = {
 export const quoteOptions = (lang: Lang) => {
   const t = pick(lang);
   return {
-    purposes: t(["Pořízení haly", "Pronájem"], ["Kúpa haly", "Prenájom"]),
     // Technické provedení podle zadání (11/2026): nezateplené a zateplené haly. Stejné dělení je na /haly.
     claddingGroups: t(
       [
@@ -78,7 +76,6 @@ export const emptyQuote = (lang: Lang): QuoteInput => {
   const o = quoteOptions(lang);
   return {
     typ: "nevim",
-    zamer: o.purposes[0],
     sirka: "",
     delka: "",
     vyska: "",

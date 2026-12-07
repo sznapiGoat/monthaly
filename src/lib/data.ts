@@ -5,7 +5,7 @@ const p = (file: string, alt: string): Photo => ({ src: `/foto/${file}`, alt });
 // Kontakty jsou zvlášť, aby klientské komponenty nestahovaly celý obsah webu.
 export { company } from "./company";
 
-// Hlavní slovo má prodej, pronájem jen malým písmem (zadání 11/2026).
+// Hlavní slovo má prodej, pronájem je jen řádek v kontaktech (dohoda s klientem 12/2026).
 export const contacts = [
   { name: "Roman Chalupka", role: "Prodej hal", phone: "+420727882623", phoneLabel: "+420 727 882 623", kind: "sales" },
   { name: "Ing. Romana Chalupková", role: "Pronájem", phone: "+420724323672", phoneLabel: "+420 724 323 672", kind: "rental" },
@@ -236,7 +236,7 @@ const hallList: Hall[] = [
     uses: ["Hotely a gastronomické provozy", "Obecní a firemní akce", "Společenské a kulturní události"],
     prompt: {
       title: "Pro jaké akce a jak často budete stan používat?",
-      text: "Napište předpokládaný počet hostů, způsob uspořádání a zda řešíte pořízení nebo pronájem. Konkrétní možnosti ověří obchodní oddělení.",
+      text: "Napište předpokládaný počet hostů a způsob uspořádání. Konkrétní možnosti ověří obchodní oddělení.",
     },
     photos: [
       p("party-stany.webp", "Prosklený párty stan nasvícený při večerní akci"),

@@ -54,7 +54,6 @@ export async function POST(request: Request) {
   const q: QuoteInput = {
     ...emptyQuote(lang),
     typ: clip(body.typ, 60),
-    zamer: clip(body.zamer, 60),
     sirka: clip(body.sirka, 10),
     delka: clip(body.delka, 10),
     vyska: clip(body.vyska, 10),
@@ -94,7 +93,6 @@ export async function POST(request: Request) {
       ]
     : [
     ["Typ haly", typLabel],
-    ["Zájem o", q.zamer],
     ["Rozměry", [q.sirka && `šířka ${q.sirka} m`, q.delka && `délka ${q.delka} m`, q.vyska && `boční výška ${q.vyska} m`].filter(Boolean).join(", ") || "neuvedeno"],
     ["Plocha", plocha ? `${plocha} m²` : "neuvedeno"],
     ["Místo stavby", q.misto || "neuvedeno"],

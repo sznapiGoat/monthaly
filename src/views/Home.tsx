@@ -20,7 +20,7 @@ const lead = "mt-5 max-w-[60ch] text-[17px] leading-relaxed text-dim";
 export function Home({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const l = (href: string) => localize(lang, href);
-  const { clients, faq, getRealization, halls: mosaic, realizations, rental, steps } = getContent(lang);
+  const { clients, faq, getRealization, halls: mosaic, realizations, steps } = getContent(lang);
   // Na tabletu (2 sloupce) by lichá řada malých dlaždic nechala díru, poslední malá se roztáhne.
   const small = mosaic.filter((_, j) => !isLarge(j, mosaic.length));
   const lastSmall = small.at(-1);
@@ -289,13 +289,6 @@ export function Home({ lang }: { lang: Lang }) {
                 {t("Zeptejte se nás", "Opýtajte sa nás")}
               </Link>
             </div>
-            {/* Pronájem jen malým řádkem: primární je prodej (zadání 11/2026). */}
-            <p className="mt-10 text-[14px] leading-relaxed text-dim">
-              {t("Halu potřebujete jen na čas? Zeptejte se na pronájem:", "Halu potrebujete len na čas? Opýtajte sa na prenájom:")}{" "}
-              <a href={`tel:${rental.phone}`} className="whitespace-nowrap font-semibold text-ink hover:text-brand">
-                {rental.name}, <span className="tabular-nums">{rental.phoneLabel}</span>
-              </a>
-            </p>
           </div>
         </div>
       </section>
