@@ -49,8 +49,8 @@ export function RealizaceVypis({
         <div className="grid items-center gap-10 rounded-md bg-night p-6 text-white sm:p-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           <p className="max-w-[40ch] text-[17px] leading-relaxed text-white/75">
             {t(
-              "Po celém Česku a na Slovensku, ze sídla v Brně. Najeďte na bod a uvidíte, co jsme tam postavili.",
-              "Po celom Česku a na Slovensku, zo sídla v Brne. Prejdite na bod a uvidíte, čo sme tam postavili.",
+              "Po celém Česku a na Slovensku, ze sídla v Brně. Výrazné body mají fotky a detail realizace, menší ukazují další místa, kde jsme stavěli.",
+              "Po celom Česku a na Slovensku, zo sídla v Brne. Výrazné body majú fotky a detail realizácie, menšie ukazujú ďalšie miesta, kde sme stavali.",
             )}
           </p>
           <MapaRealizaci lang={lang} realizations={summary} />
