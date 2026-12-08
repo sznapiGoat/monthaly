@@ -11,7 +11,6 @@ import type { HeroProps } from "./types";
 
 // Živá mapa: skutečné realizace z dat se po jedné rozsvěcují, u každé fotka a plocha.
 const STEP_MS = 3600;
-const seat = project([49.195, 16.608]);
 // Obec bez diakritiky a velikosti písmen, ať „Černá hora“ ze seznamu sedí na „Černá Hora“ v realizacích.
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
@@ -89,7 +88,6 @@ export function MapaRealizaci({ lang, realizations }: HeroProps) {
         <svg viewBox={`-20 -20 ${mapBox.width + 40} ${mapBox.height + 40}`} className="h-auto w-full overflow-visible" aria-hidden>
           <path d={czPath} className="fill-deep stroke-line-dark" strokeWidth={2} strokeLinejoin="round" />
           <path d={skPath} className="fill-deep stroke-line-dark" strokeWidth={2} strokeLinejoin="round" />
-          <circle cx={seat.x} cy={seat.y} r={16} fill="none" stroke="#ffffff" strokeOpacity={0.6} strokeWidth={2.5} />
           {others.map((p, i) => (
             <g key={p.place} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
               <circle cx={p.x} cy={p.y} r={14} fill="transparent" />

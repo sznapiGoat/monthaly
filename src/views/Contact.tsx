@@ -127,10 +127,10 @@ export function Contact({ lang }: { lang: Lang }) {
               </Link>
             </div>
           </div>
-          {/* Mapa všech realizací místo odkazu do map (klient 2. 12. 2026). Bílý kroužek je sídlo v Brně. */}
+          {/* Mapa všech realizací místo odkazu do map (klient 2. 12. 2026). */}
           <div className="rounded-md bg-night p-4 text-white sm:p-6 lg:col-span-7">
             <h2 className="text-[15px] font-semibold text-white/75">
-              {t("Kde už naše haly stojí. Kroužek označuje sídlo v Brně.", "Kde už naše haly stoja. Krúžok označuje sídlo v Brne.")}
+              {t("Kde už naše haly stojí.", "Kde už naše haly stoja.")}
             </h2>
             <div className="mt-4">
               <MapaRealizaci lang={lang} realizations={realizations.map(toSummary)} />
