@@ -17,7 +17,7 @@ export function Privacy({ lang }: { lang: Lang }) {
       {
         h: "Kdo údaje zpracovává",
         p: [
-          `Správcem osobních údajů je ${company.name}, IČ ${company.ico}, ${company.street}, ${company.city}, zapsaná u Krajského soudu v Brně, oddíl C, vložka 148626.`,
+          `Správcem osobních údajů je ${company.name}, IČ ${company.ico}, se sídlem v Brně, zapsaná u Krajského soudu v Brně, oddíl C, vložka 148626.`,
           `S dotazy k osobním údajům nám pište na ${company.email} nebo volejte ${company.phoneIntl}.`,
         ],
       },
@@ -69,7 +69,7 @@ export function Privacy({ lang }: { lang: Lang }) {
       {
         h: "Kto údaje spracúva",
         p: [
-          `Prevádzkovateľom osobných údajov je ${company.name}, IČO ${company.ico}, ${company.street}, ${company.city}, Česká republika, zapísaná na Krajskom súde v Brne, oddiel C, vložka 148626.`,
+          `Prevádzkovateľom osobných údajov je ${company.name}, IČO ${company.ico}, so sídlom v Brne, Česká republika, zapísaná na Krajskom súde v Brne, oddiel C, vložka 148626.`,
           `S otázkami k osobným údajom nám píšte na ${company.email} alebo volajte ${company.phoneIntl}.`,
         ],
       },

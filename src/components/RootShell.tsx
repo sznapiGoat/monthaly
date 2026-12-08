@@ -67,8 +67,6 @@ const jsonLd = (lang: Lang) => ({
   image: `${siteUrl}/foto/hero/steti.webp`,
   address: {
     "@type": "PostalAddress",
-    streetAddress: company.street,
-    postalCode: "623 00",
     addressLocality: "Brno",
     addressCountry: "CZ",
   },

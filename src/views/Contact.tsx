@@ -11,8 +11,8 @@ import { btn, container } from "@/lib/ui";
 export const contactMeta = (lang: Lang): Metadata => ({
   title: "Kontakt",
   description: pick(lang)(
-    "Prodej montovaných hal na míru: Roman Chalupka, +420 727 882 623, info@mont-haly.cz. MontHaly s.r.o., Pavlovská 21, Brno.",
-    "Predaj montovaných hál na mieru: Roman Chalupka, +420 727 882 623, info@mont-haly.cz. MontHaly s.r.o., Pavlovská 21, Brno.",
+    "Prodej montovaných hal na míru: Roman Chalupka, +420 727 882 623, info@mont-haly.cz. MontHaly s.r.o., Brno.",
+    "Predaj montovaných hál na mieru: Roman Chalupka, +420 727 882 623, info@mont-haly.cz. MontHaly s.r.o., Brno.",
   ),
   alternates: alternates(lang, "/kontakt"),
 });
@@ -91,14 +91,6 @@ export function Contact({ lang }: { lang: Lang }) {
           <div className="lg:col-span-5">
             <h2 className="font-display text-[38px] leading-[1.12] text-ink sm:text-[45px]">{company.name}</h2>
             <dl className="mt-8 grid gap-x-8 gap-y-6 text-[16px] sm:grid-cols-2">
-              <div>
-                <dt className="text-[13px] text-dim">{t("Sídlo", "Sídlo")}</dt>
-                <dd className="mt-1 text-ink">
-                  {company.street}
-                  <br />
-                  {company.city}, {t(company.country, "Česká republika")}
-                </dd>
-              </div>
               <div>
                 <dt className="text-[13px] text-dim">{t("IČ / DIČ", "IČO / DIČ")}</dt>
                 <dd className="mt-1 tabular-nums text-ink">

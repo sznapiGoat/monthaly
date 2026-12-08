@@ -1,7 +1,5 @@
 export const company = {
   name: "MontHaly s.r.o.",
-  street: "Pavlovská 21",
-  city: "623 00 Brno",
   country: "Česká republika",
   ico: "24015903",
   dic: "CZ24015903",
