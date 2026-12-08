@@ -122,8 +122,8 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
         </h2>
         <p className="mt-6 max-w-xl text-[18px] leading-relaxed text-dim">
           {t(
-            "Projdeme vaše zadání a ozveme se, abychom doplnili, co ještě chybí. Přesnou kalkulaci pošleme do několika dnů podle složitosti haly.",
-            "Prejdeme vaše zadanie a ozveme sa, aby sme doplnili, čo ešte chýba. Presnú kalkuláciu pošleme do niekoľkých dní podľa zložitosti haly.",
+            "Projdeme vaše zadání a ozveme se, abychom doplnili, co ještě chybí. Nabídku pošleme do několika dnů podle složitosti haly.",
+            "Prejdeme vaše zadanie a ozveme sa, aby sme doplnili, čo ešte chýba. Ponuku pošleme do niekoľkých dní podľa zložitosti haly.",
           )}
         </p>
         {demo && (

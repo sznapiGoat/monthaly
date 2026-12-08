@@ -29,8 +29,8 @@ export function Quote({ lang }: { lang: Lang }) {
         crumbs={[{ label: t("Nezávazná poptávka", "Nezáväzný dopyt") }]}
         title={t("Jakou halu máte v plánu?", "Akú halu máte v pláne?")}
         lead={t(
-          "Nemusíte znát přesné rozměry. Napište, co má být uvnitř. Tři krátké kroky a přesnou kalkulaci vám pošleme do několika dnů.",
-          "Nemusíte poznať presné rozmery. Napíšte, čo má byť vnútri. Tri krátke kroky a presnú kalkuláciu vám pošleme do niekoľkých dní.",
+          "Pro první návrh stačí napsat, k čemu halu potřebujete, jak má být přibližně velká a kde bude stát. Pokud už víte, jaké chcete opláštění, vrata, dveře nebo okapy a kdy má být hotová, připište to. S ostatním vám poradíme.",
+          "Na prvý návrh stačí napísať, na čo halu potrebujete, aká má byť približne veľká a kde bude stáť. Ak už viete, aké chcete opláštenie, brány, dvere alebo odkvapy a kedy má byť hotová, pripíšte to. S ostatným vám poradíme.",
         )}
       />
       <section className="py-14 md:py-20">

@@ -32,12 +32,12 @@ export const rootMetadata = (lang: Lang): Metadata => {
   return {
     metadataBase: new URL(siteUrl),
     title: {
-      default: t("Montované haly na míru | MontHaly", "Montované haly na mieru | MontHaly"),
+      default: t("Montované haly pro sklady, sport a jízdárny | MontHaly", "Montované haly pre sklady, šport a jazdiarne | MontHaly"),
       template: "%s | MontHaly",
     },
     description: t(
-      "Montované haly na míru pro sklady, výrobu, sport i zemědělství. Jakýkoli rozměr, návrh, dokumentace a montáž. Prohlédněte si skutečné realizace.",
-      "Montované haly na mieru pre sklady, výrobu, šport aj poľnohospodárstvo. Akýkoľvek rozmer, návrh, dokumentácia a montáž. Pozrite si skutočné realizácie.",
+      "Montované haly na míru pro sklady, sportoviště a jízdárny, ale i výrobu a zemědělství. Navrhneme halu pro vaše místo, spočítáme statiku a pošleme nezávaznou nabídku. Prohlédněte si skutečné realizace.",
+      "Montované haly na mieru pre sklady, športoviská a jazdiarne, ale aj výrobu a poľnohospodárstvo. Navrhneme halu pre vaše miesto, vypočítame statiku a pošleme nezáväznú ponuku. Pozrite si skutočné realizácie.",
     ),
     alternates: alternates(lang, "/"),
     applicationName: "MontHaly",

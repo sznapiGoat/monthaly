@@ -10,21 +10,45 @@ import { getContent } from "@/lib/content";
 import { areaText, localize, pick, type Lang } from "@/lib/i18n";
 import { btn, container, link } from "@/lib/ui";
 
-// Mozaika v pořadí skupin z rozcestníku: dvě velké dlaždice nahoře, pod nimi řady po třech.
-// Když na poslední řadu zbydou dvě, jsou velké (7 typů: 2 + 3 + 2, s nůžkovými stany 2 + 3 + 3).
-const isLarge = (i: number, n: number) => i < 2 || ((n - 2) % 3 === 2 && i >= n - 2);
-
 const h2 = "font-display text-[40px] leading-[0.95] text-ink sm:text-[51px]";
 const lead = "mt-5 max-w-[60ch] text-[17px] leading-relaxed text-dim";
 
 export function Home({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const l = (href: string) => localize(lang, href);
-  const { clients, faq, getRealization, halls: mosaic, realizations, steps } = getContent(lang);
-  // Na tabletu (2 sloupce) by lichá řada malých dlaždic nechala díru, poslední malá se roztáhne.
-  const small = mosaic.filter((_, j) => !isLarge(j, mosaic.length));
-  const lastSmall = small.at(-1);
-  const oddSmall = small.length % 2 === 1;
+  const { clients, faq, getRealization, halls, realizations, steps } = getContent(lang);
+  const hall = (slug: string) => halls.find((h) => h.slug === slug)!;
+  // Tři hlavní účely s texty z kontroly klienta (8. 12. 2026) a realizací, která slib dokládá.
+  const main = [
+    {
+      hall: hall("skladove-haly"),
+      text: t(
+        "Navrhneme sklad podle toho, co ukládáte a jakou technikou navážíte zboží. Už při návrhu můžeme počítat s pozdějším prodloužením.",
+        "Navrhneme sklad podľa toho, čo uskladňujete a akou technikou navážate tovar. Už pri návrhu môžeme počítať s neskorším predĺžením.",
+      ),
+      proof: getRealization("skladova-hala-lhotka-nad-becvou")!,
+      extra: t("montáž za 2 dny", "montáž za 2 dni"),
+    },
+    {
+      hall: hall("sportovni-haly"),
+      text: t(
+        "V létě otevřete boční plachty a hřiště větrá po celé délce. Na zimu boky opět uzavřete.",
+        "V lete otvoríte bočné plachty a ihrisko vetrá po celej dĺžke. Na zimu boky opäť uzavriete.",
+      ),
+      proof: getRealization("sportovni-hala-brno")!,
+      extra: t("snímatelné bočnice s potiskem", "snímateľné bočnice s potlačou"),
+    },
+    {
+      hall: hall("jezdecke-haly"),
+      text: t(
+        "Jezděte pod střechou po celý rok. Navrhneme volnou jízdní plochu, větrání i vjezdy pro techniku, která udržuje povrch.",
+        "Jazdite pod strechou celý rok. Navrhneme voľnú jazdnú plochu, vetranie aj vjazdy pre techniku, ktorá udržiava povrch.",
+      ),
+      proof: getRealization("jezdecka-hala-lojovice")!,
+      extra: t("průjezd široký 10 m", "prejazd široký 10 m"),
+    },
+  ];
+  const others = halls.filter((h) => !main.some((m) => m.hall === h));
 
   // Tři poutáky z klientova zadání (11/2026). Banner 1: „od 4 týdnů“ místo „za 4 týdny“, domluveno s klientem.
   const banners = [
@@ -57,7 +81,7 @@ export function Home({ lang }: { lang: Lang }) {
     },
   ];
 
-  const featured = ["skladova-hala-lhotka-nad-becvou", "sportovni-hala-brno", "skladove-haly-mosnov"].map((s) => getRealization(s)!);
+  const featured = ["skladova-hala-lhotka-nad-becvou", "sportovni-hala-brno", "jezdecka-hala-lojovice"].map((s) => getRealization(s)!);
   // Pod třemi hlavními jen výběr, celý seznam je na stránce Realizace.
   const rest = realizations.filter((r) => !featured.some((f) => f.slug === r.slug)).slice(0, 8);
 
@@ -85,33 +109,35 @@ export function Home({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* Typy hal */}
+      {/* Typy hal: tři hlavní vstupy podle účelu, každý s realizací jako důkazem, ostatní pod „Další využití“ (kontrola klienta 8. 12. 2026). */}
       <section className="py-20 md:py-28">
         <div className={container}>
           <div>
             <h2 className={h2}>{t("Jakou halu potřebujete?", "Akú halu potrebujete?")}</h2>
             <p className={lead}>
               {t(
-                "Vyberte typ haly a prohlédněte si možnosti. Konstrukci, opláštění a vybavení přizpůsobíme vašemu záměru a místu stavby.",
-                "Vyberte typ haly a pozrite si možnosti. Konštrukciu, opláštenie a vybavenie prispôsobíme vášmu zámeru a miestu stavby.",
+                "Vyberte podle toho, k čemu bude hala sloužit. Konstrukci, opláštění a vybavení přizpůsobíme vašemu provozu a místu stavby.",
+                "Vyberte podľa toho, na čo bude hala slúžiť. Konštrukciu, opláštenie a vybavenie prispôsobíme vašej prevádzke a miestu stavby.",
               )}
             </p>
           </div>
-          <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
-            {mosaic.map((h, i) => {
-              const large = isLarge(i, mosaic.length);
-              const lastOddSmall = !large && oddSmall && lastSmall === h;
-              return (
-                <li key={h.slug} className={large ? "sm:col-span-2 lg:col-span-3" : `lg:col-span-2 ${lastOddSmall ? "sm:col-span-2" : ""}`}>
-                  <HallCard
-                    lang={lang}
-                    hall={h}
-                    large={large}
-                    sizes={large ? "(min-width: 1024px) 600px, 100vw" : lastOddSmall ? "(min-width: 1024px) 390px, 100vw" : "(min-width: 1024px) 390px, 50vw"}
-                  />
-                </li>
-              );
-            })}
+          <ul className="mt-12 grid gap-x-6 gap-y-12 lg:grid-cols-3">
+            {main.map(({ hall, text, proof, extra }) => (
+              <li key={hall.slug}>
+                <HallCard lang={lang} hall={hall} text={text} large sizes="(min-width: 1024px) 400px, 100vw" />
+                <Link href={l(`/realizace/${proof.slug}`)} className="mt-3 inline-block text-[14px] text-dim hover:text-brand">
+                  {t("Z praxe", "Z praxe")}: <span className="font-semibold text-ink">{proof.place}</span>, {areaText(proof)}, {extra}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-16 text-[15px] font-semibold text-dim">{t("Další využití", "Ďalšie využitie")}</h3>
+          <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+            {others.map((h) => (
+              <li key={h.slug}>
+                <HallCard lang={lang} hall={h} sizes="(min-width: 1024px) 230px, (min-width: 640px) 33vw, 50vw" />
+              </li>
+            ))}
           </ul>
         </div>
       </section>
@@ -256,11 +282,11 @@ export function Home({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* Spočítejte si halu: 3D model, rozměry jdou do poptávky. Po postupu, těsně před otázkami a výzvou k poptávce. */}
+      {/* Vyzkoušejte rozměry haly: 3D model, rozměry jdou do poptávky. Po postupu, těsně před otázkami a výzvou k poptávce. */}
       <section className="bg-night py-20 text-white md:py-28">
         <div className={`${container} grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
           <div>
-            <h2 className="font-display text-[40px] leading-[0.95] sm:text-[51px]">{t("Spočítejte si svou halu.", "Spočítajte si svoju halu.")}</h2>
+            <h2 className="font-display text-[40px] leading-[0.95] sm:text-[51px]">{t("Vyzkoušejte rozměry haly.", "Vyskúšajte rozmery haly.")}</h2>
             <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-white/75">
               {t(
                 "Nastavte šířku, délku a výšku. Rozměry se přenesou do poptávky a kalkulaci pošleme do několika dnů.",

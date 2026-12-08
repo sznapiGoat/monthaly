@@ -38,19 +38,21 @@ export const clients = [
   { name: "Navos", logo: "/loga/navos.png" },
 ];
 
-// Rozcestník podle účelu, jak ho chce klient v zadání (11/2026).
-export type HallGroup = "skladovani-vyroba" | "sport-jezdectvi" | "zemedelstvi" | "hangary-dalsi";
+// Rozcestník podle účelu. Pořadí sklad → sport → jezdectví → výroba podle obchodních priorit (zadání 11/2026, kontrola klienta 8. 12. 2026).
+export type HallGroup = "skladovani" | "sport-jezdectvi" | "vyroba-zemedelstvi" | "hangary-dalsi";
 
 export const hallGroups: { id: HallGroup; label: string; text: string }[] = [
-  { id: "skladovani-vyroba", label: "Skladování a výroba", text: "Sklady, logistika a výrobní provozy." },
+  { id: "skladovani", label: "Skladování", text: "Sklady, logistika a expedice." },
   { id: "sport-jezdectvi", label: "Sport a jezdectví", text: "Sportoviště a kryté jízdárny." },
-  { id: "zemedelstvi", label: "Zemědělství", text: "Technika, sklizeň a chov." },
+  { id: "vyroba-zemedelstvi", label: "Výroba a zemědělství", text: "Výrobní provozy, technika, sklizeň a chov." },
   { id: "hangary-dalsi", label: "Hangáry a další", text: "Letecké hangáry a stany." },
 ];
 
 export type Hall = {
   slug: string;
   name: string;
+  /** Nadpis stránky a titulek, když se má lišit od názvu v kartách (kontrola klienta 8. 12. 2026). */
+  heading?: string;
   short: string;
   group: HallGroup;
   tagline: string;
@@ -71,7 +73,7 @@ export const hallSpecs: { k: string; v: string }[] = [
   { k: "Rozměry", v: "Šířka až 60 m podle potřeby, délka bez omezení v modulech po 5 m." },
   { k: "Konstrukce", v: "Hliníkové slitiny 6005 AT6, 6061 T6 a 6082 T6, nebo žárově zinkovaná ocel S235JR a S355JR." },
   { k: "Opláštění", v: "Technická plachta PES s PVC 670 až 900 g/m² (Thermo 1 300 g/m²), trapézový plech, nebo sendvičové panely PUR/PIR." },
-  { k: "Plachta", v: "Nepromokavá, propouští denní světlo, odolná UV, teplotní stálost −30 až +70 °C, nehořlavost DIN 4102 B1." },
+  { k: "Plachta", v: "Nepromokavá, propouští denní světlo, odolná vůči UV záření, teplotní stálost −30 až +70 °C, obtížně zápalná podle DIN 4102 B1." },
   { k: "Výpočet", v: "Konstrukce podle EN 13782, zatížení sněhem podle EN 1991-1-3 a větrem podle EN 1991-1-4 pro místo stavby." },
   { k: "Vybavení", v: "Vrata posuvná, křídlová i sekční, dveře včetně protipožárních, okna, větrání, antikondenzační membrány, elektroinstalace a topení." },
 ];
@@ -80,10 +82,11 @@ const hallList: Hall[] = [
   {
     slug: "skladove-haly",
     name: "Skladové haly",
+    heading: "Skladové haly na míru",
     short: "Zboží, materiál a logistika.",
-    group: "skladovani-vyroba",
+    group: "skladovani",
     tagline: "Sklad navržený podle zboží, techniky a manipulace.",
-    lead: "Sklad má usnadňovat každý pracovní den. Společně navrhneme rozměry, vjezdy a opláštění podle toho, co ukládáte a jak s materiálem manipulujete.",
+    lead: "Skladovací hala má usnadňovat každý pracovní den. Společně navrhneme rozměry, vjezdy a opláštění podle toho, co ukládáte a jak s materiálem manipulujete.",
     features: [
       { title: "Vrata podle manipulační techniky", text: "Poloha a rozměry vrat se odvíjejí od vaší manipulační techniky a provozu." },
       { title: "Opláštění podle zboží", text: "Plachta, plech nebo zateplené opláštění podle požadavků skladovaného zboží." },
@@ -104,9 +107,10 @@ const hallList: Hall[] = [
   {
     slug: "sportovni-haly",
     name: "Sportovní haly",
+    heading: "Montované sportovní haly",
     short: "Trénink, zápasy a volný čas.",
     group: "sport-jezdectvi",
-    tagline: "Hala postavená kolem konkrétního hřiště a jeho výšky.",
+    tagline: "V létě otevřené boky a hřiště větrá, v zimě uzavřená hala.",
     lead: "Pro trénink, zápasy i volný čas. Sportovní halu připravíme kolem konkrétního sportu, potřebné světlé výšky a podmínek celoročního nebo sezónního provozu.",
     features: [
       { title: "Volná hrací plocha", text: "Dispozice bez vnitřních podpěr podle zvoleného konstrukčního systému." },
@@ -128,6 +132,7 @@ const hallList: Hall[] = [
   {
     slug: "jezdecke-haly",
     name: "Jezdecké haly",
+    heading: "Jezdecké haly a kryté jízdárny",
     short: "Kryté jízdárny a tréninkové areály.",
     group: "sport-jezdectvi",
     tagline: "Krytá jízdárna pro trénink za každého počasí.",
@@ -177,7 +182,7 @@ const hallList: Hall[] = [
     slug: "vyrobni-haly",
     name: "Výrobní haly",
     short: "Dílny, montáž a výroba.",
-    group: "skladovani-vyroba",
+    group: "vyroba-zemedelstvi",
     tagline: "Hala navržená podle výrobního toku a technologií.",
     lead: "Výrobní hala má navazovat na váš provoz. Při návrhu vycházíme z rozmístění technologií, pohybu materiálu a požadavků na pracovní prostředí.",
     features: [
@@ -201,7 +206,7 @@ const hallList: Hall[] = [
     slug: "zemedelske-haly",
     name: "Zemědělské haly",
     short: "Technika, sklizeň a zásoby.",
-    group: "zemedelstvi",
+    group: "vyroba-zemedelstvi",
     tagline: "Zázemí pro techniku, sklizeň a uskladnění plodin.",
     lead: "Pro techniku, sklizeň i každodenní práci. Zemědělské haly připravujeme s důrazem na praktické vjezdy, větrání a návaznost na hospodářský areál.",
     features: [
@@ -1138,7 +1143,7 @@ export const realizations: Realization[] = [
     place: "Pavlovice u Přerova",
     coords: [49.470, 17.551],
     title: "Jezdecká hala v Pavlovicích u Přerova",
-    kind: "Sportovní hala",
+    kind: "Jezdecká hala",
     category: "sportovni",
     hallType: "jezdecke-haly",
     dimensions: "30 × 40 × 4 m",

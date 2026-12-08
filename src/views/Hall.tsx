@@ -10,7 +10,7 @@ import { Gallery } from "@/components/Gallery";
 import { Testimonials } from "@/components/Testimonials";
 import { getContent } from "@/lib/content";
 import { halls, testimonials } from "@/lib/data";
-import { alternates, locales, localize, pick, type Lang } from "@/lib/i18n";
+import { alternates, locales, localize, pick, plural, type Lang } from "@/lib/i18n";
 import { btn, container, link } from "@/lib/ui";
 
 export const hallParams = () => halls.map((h) => ({ slug: h.slug }));
@@ -19,7 +19,7 @@ export const hallMeta = (lang: Lang, slug: string): Metadata => {
   const hall = getContent(lang).getHall(slug);
   if (!hall) return {};
   return {
-    title: `${hall.name} ${pick(lang)("na míru", "na mieru")}`,
+    title: hall.heading ?? `${hall.name} ${pick(lang)("na míru", "na mieru")}`,
     description: hall.lead,
     alternates: alternates(lang, `/haly/${hall.slug}`),
     openGraph: { images: [{ url: hall.photos[0].src }] },
@@ -51,7 +51,7 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
         </div>
         <div className={`${container} grid gap-10 pb-14 pt-10 md:pb-20 lg:grid-cols-12 lg:items-center lg:gap-14 lg:pt-14`}>
           <div className="lg:col-span-5">
-            <h1 className="font-display text-[45px] leading-[0.93] text-ink sm:text-[56px] lg:text-[60px]">{hall.name}</h1>
+            <h1 className="font-display text-[45px] leading-[0.93] text-ink sm:text-[56px] lg:text-[60px]">{hall.heading ?? hall.name}</h1>
             <p className="mt-3 font-display text-[25px] leading-[1.23] text-ink sm:text-[29px]">{hall.tagline}</p>
             <p className="mt-6 text-[18px] leading-relaxed text-dim">{hall.lead}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -139,8 +139,9 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
                 {built.length > 1 && (
                   <p className="mt-4 text-[17px] text-dim">
                     {t(
-                      `Postavili jsme ${built.length} takových hal, od ${fmt(built[0].areaM2)} do ${fmt(built[built.length - 1].areaM2)} m².`,
-                      `Postavili sme ${built.length} takých hál, od ${fmt(built[0].areaM2)} do ${fmt(built[built.length - 1].areaM2)} m².`,
+                      // „V portfoliu“ místo „postavili jsme“: pokryje i převzaté realizace značky NELPET (kontrola klienta 8. 12. 2026).
+                      `V našem portfoliu najdete ${built.length} ${plural(built.length, "takovou halu", "takové haly", "takových hal")}, od ${fmt(built[0].areaM2)} do ${fmt(built[built.length - 1].areaM2)} m².`,
+                      `V našom portfóliu nájdete ${built.length} ${plural(built.length, "takú halu", "také haly", "takých hál")}, od ${fmt(built[0].areaM2)} do ${fmt(built[built.length - 1].areaM2)} m².`,
                     )}
                   </p>
                 )}

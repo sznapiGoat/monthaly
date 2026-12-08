@@ -30,6 +30,7 @@ export const quoteOptions = (lang: Lang) => {
           items: [
             { name: "Plachtové", text: "Opláštění z technické plachty. Lehká a rychle postavená varianta." },
             { name: "Plechové", text: "Opláštění z trapézového plechu. Pevné a odolné." },
+            { name: "Kombinované (PVC střecha, plechové stěny)", text: "Střecha z technické plachty a stěny z trapézového plechu." },
           ],
         },
         {
@@ -47,6 +48,7 @@ export const quoteOptions = (lang: Lang) => {
           items: [
             { name: "Plachtové", text: "Opláštenie z technickej plachty. Ľahký a rýchlo postavený variant." },
             { name: "Plechové", text: "Opláštenie z trapézového plechu. Pevné a odolné." },
+            { name: "Kombinované (PVC strecha, plechové steny)", text: "Strecha z technickej plachty a steny z trapézového plechu." },
           ],
         },
         {

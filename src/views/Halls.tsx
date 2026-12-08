@@ -13,10 +13,10 @@ import { container, link } from "@/lib/ui";
 export const hallsMeta = (lang: Lang): Metadata => {
   const t = pick(lang);
   return {
-    title: t("Montované haly: sklady, výroba, sport, zemědělství", "Montované haly: sklady, výroba, šport, poľnohospodárstvo"),
+    title: t("Montované haly podle využití: sklady, sport, jízdárny, výroba", "Montované haly podľa využitia: sklady, šport, jazdiarne, výroba"),
     description: t(
-      "Montované haly podle účelu: skladování a výroba, sport a jezdectví, zemědělství, hangáry a stany. Jakýkoli rozměr na míru podle využití a místa stavby.",
-      "Montované haly podľa účelu: skladovanie a výroba, šport a jazdectvo, poľnohospodárstvo, hangáre a stany. Akýkoľvek rozmer na mieru podľa využitia a miesta stavby.",
+      "Montované haly podle účelu: sklady, sportovní haly a kryté jízdárny, výroba a zemědělství, hangáry a stany. Jakýkoli rozměr na míru podle využití a místa stavby.",
+      "Montované haly podľa účelu: sklady, športové haly a kryté jazdiarne, výroba a poľnohospodárstvo, hangáre a stany. Akýkoľvek rozmer na mieru podľa využitia a miesta stavby.",
     ),
     alternates: alternates(lang, "/haly"),
   };
@@ -37,7 +37,7 @@ export function Halls({ lang }: { lang: Lang }) {
       <PageIntro
         lang={lang}
         crumbs={[{ label: t("Naše haly", "Naše haly") }]}
-        title={t("Jaký prostor potřebujete?", "Aký priestor potrebujete?")}
+        title={t("Montované haly podle využití", "Montované haly podľa využitia")}
         lead={t(
           "Vyberte podle využití. Konkrétní konstrukci, opláštění a vybavení přizpůsobíme vašemu záměru a místu stavby.",
           "Vyberte podľa využitia. Konkrétnu konštrukciu, opláštenie a vybavenie prispôsobíme vášmu zámeru a miestu stavby.",
@@ -86,8 +86,8 @@ export function Halls({ lang }: { lang: Lang }) {
           </h2>
           <p className="mt-5 max-w-[60ch] text-[17px] leading-relaxed text-dim">
             {t(
-              "Každý typ haly dodáme v provedení, které odpovídá provozu. Který se hodí právě vám, doporučíme při návrhu.",
-              "Každý typ haly dodáme v prevedení, ktoré zodpovedá prevádzke. Ktoré sa hodí práve vám, odporučíme pri návrhu.",
+              "Každý typ haly dodáme v provedení, které odpovídá provozu. Poradíme vám, jaké provedení se pro váš provoz hodí.",
+              "Každý typ haly dodáme v prevedení, ktoré zodpovedá prevádzke. Poradíme vám, aké prevedenie sa pre vašu prevádzku hodí.",
             )}
           </p>
           <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-8">

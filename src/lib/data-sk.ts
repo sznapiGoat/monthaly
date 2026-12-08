@@ -2,22 +2,23 @@
 // Klíčem je slug, ať se nic nerozjede, když se v data.ts změní pořadí.
 import type { Hall, HallGroup, RealizationCategory } from "./data";
 
-type HallText = Pick<Hall, "name" | "short" | "tagline" | "lead" | "features" | "uses" | "prompt" | "specs" | "offer"> & { alts: string[] };
+type HallText = Pick<Hall, "name" | "heading" | "short" | "tagline" | "lead" | "features" | "uses" | "prompt" | "specs" | "offer"> & { alts: string[] };
 type RealizationText = { title: string; kind: string; summary: string; notes: string[]; use?: string; alts: string[] };
 
 export const skHallGroups: Record<HallGroup, { label: string; text: string }> = {
-  "skladovani-vyroba": { label: "Skladovanie a výroba", text: "Sklady, logistika a výrobné prevádzky." },
+  skladovani: { label: "Skladovanie", text: "Sklady, logistika a expedícia." },
   "sport-jezdectvi": { label: "Šport a jazdectvo", text: "Športoviská a kryté jazdiarne." },
-  zemedelstvi: { label: "Poľnohospodárstvo", text: "Technika, zber úrody a chov." },
+  "vyroba-zemedelstvi": { label: "Výroba a poľnohospodárstvo", text: "Výrobné prevádzky, technika, zber úrody a chov." },
   "hangary-dalsi": { label: "Hangáre a ďalšie", text: "Letecké hangáre a stany." },
 };
 
 export const skHalls: Record<string, HallText> = {
   "skladove-haly": {
     name: "Skladové haly",
+    heading: "Skladové haly na mieru",
     short: "Tovar, materiál a logistika.",
     tagline: "Sklad navrhnutý podľa tovaru, techniky a manipulácie.",
-    lead: "Sklad má uľahčovať každý pracovný deň. Spoločne navrhneme rozmery, vjazdy a opláštenie podľa toho, čo skladujete a ako s materiálom manipulujete.",
+    lead: "Skladovacia hala má uľahčovať každý pracovný deň. Spoločne navrhneme rozmery, vjazdy a opláštenie podľa toho, čo skladujete a ako s materiálom manipulujete.",
     features: [
       { title: "Brány podľa manipulačnej techniky", text: "Poloha a rozmery brán vychádzajú z vašej manipulačnej techniky a prevádzky." },
       { title: "Opláštenie podľa tovaru", text: "Plachta, plech alebo zateplené opláštenie podľa požiadaviek skladovaného tovaru." },
@@ -36,8 +37,9 @@ export const skHalls: Record<string, HallText> = {
   },
   "sportovni-haly": {
     name: "Športové haly",
+    heading: "Montované športové haly",
     short: "Tréning, zápasy a voľný čas.",
-    tagline: "Hala postavená okolo konkrétneho ihriska a jeho výšky.",
+    tagline: "V lete otvorené boky a ihrisko vetrá, v zime uzavretá hala.",
     lead: "Na tréning, zápasy aj voľný čas. Športovú halu pripravíme okolo konkrétneho športu, potrebnej svetlej výšky a podmienok celoročnej alebo sezónnej prevádzky.",
     features: [
       { title: "Voľná hracia plocha", text: "Dispozícia bez vnútorných podpier podľa zvoleného konštrukčného systému." },
@@ -57,6 +59,7 @@ export const skHalls: Record<string, HallText> = {
   },
   "jezdecke-haly": {
     name: "Jazdecké haly",
+    heading: "Jazdecké haly a kryté jazdiarne",
     short: "Kryté jazdiarne a tréningové areály.",
     tagline: "Krytá jazdiareň na tréning za každého počasia.",
     lead: "Krytá jazdiareň vytvára priestor na pravidelný tréning. Návrh prispôsobíme rozmerom jazdeckej plochy, prístupu do areálu a požiadavkám na svetlo a vetranie.",
@@ -209,7 +212,7 @@ export const skHallSpecs: { k: string; v: string }[] = [
   { k: "Rozmery", v: "Šírka až 60 m podľa potreby, dĺžka bez obmedzenia v moduloch po 5 m." },
   { k: "Konštrukcia", v: "Hliníkové zliatiny 6005 AT6, 6061 T6 a 6082 T6, alebo žiarovo zinkovaná oceľ S235JR a S355JR." },
   { k: "Opláštenie", v: "Technická plachta PES s PVC 670 až 900 g/m² (Thermo 1 300 g/m²), trapézový plech, alebo sendvičové panely PUR/PIR." },
-  { k: "Plachta", v: "Nepremokavá, prepúšťa denné svetlo, odolná voči UV, teplotná stálosť −30 až +70 °C, horľavosť DIN 4102 B1." },
+  { k: "Plachta", v: "Nepremokavá, prepúšťa denné svetlo, odolná voči UV žiareniu, teplotná stálosť −30 až +70 °C, ťažko zápalná podľa DIN 4102 B1." },
   { k: "Výpočet", v: "Konštrukcia podľa EN 13782, zaťaženie snehom podľa EN 1991-1-3 a vetrom podľa EN 1991-1-4 pre miesto stavby." },
   { k: "Vybavenie", v: "Brány posuvné, krídlové aj sekcionálne, dvere vrátane protipožiarnych, okná, vetranie, antikondenzačné membrány, elektroinštalácia a vykurovanie." },
 ];
@@ -526,7 +529,7 @@ export const skRealizations: Record<string, RealizationText> = {
   },
   "jezdecka-hala-pavlovice": {
     title: "Jazdecká hala v Pavloviciach u Přerova",
-    kind: "Športová hala",
+    kind: "Jazdecká hala",
     summary: "Krytá jazdiareň 30 × 40 m pre kone. Plocha 1 200 m² bez vnútorných podpier, montáž za päť dní.",
     notes: ["Krytá jazdiareň", "Šírka 30 m", "Montáž za 5 dní"],
     use: "Jazdiareň pre kone",

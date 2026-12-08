@@ -48,6 +48,8 @@ const nextConfig: NextConfig = {
   // Dva kořenové layouty (čeština a slovenština), neznámé adresy proto chytá app/global-not-found.tsx.
   experimental: { globalNotFound: true },
   poweredByHeader: false,
+  // Lomítko na konci řešíme sami v redirects(): staré adresy WordPressu (s lomítkem) pak vedou na cíl jedním přesměrováním, ne dvěma.
+  skipTrailingSlashRedirect: true,
   // AVIF je o pětinu až třetinu menší než WebP; prohlížeče bez podpory dostanou WebP.
   // Šířky do 2048 px: větší fotky nemáme a 3840 px by se jen zbytečně generovalo a stahovalo na 4K displejích.
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 85], deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048] },
@@ -56,20 +58,27 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      ...legacy.map(([source, destination]) => ({ source, destination, permanent: true })),
+      ...legacy.flatMap(([source, destination]) => [
+        { source, destination, permanent: true },
+        { source: `${source}/`, destination, permanent: true },
+      ]),
       // Slovenské stránky mají jedinou adresu: mont-haly.cz/sk/realizacie → mont-haly.sk/realizacie.
       ...(skUrl && skHost
         ? [
             { source: "/sk", destination: skUrl, permanent: true },
             { source: "/sk/:path*", destination: `${skUrl}/:path*`, permanent: true },
-            ...skLegacy.map(([source, destination]) => ({
-              source,
-              has: [{ type: "host" as const, value: skHost }],
-              destination,
-              permanent: true,
-            })),
+            ...skLegacy.flatMap(([source, destination]) =>
+              [source, `${source}/`].map((s) => ({
+                source: s,
+                has: [{ type: "host" as const, value: skHost }],
+                destination,
+                permanent: true,
+              })),
+            ),
           ]
         : []),
+      // Náhrada vestavěného odebírání lomítka: ostatní adresy s lomítkem na konci vedou na adresu bez něj.
+      { source: "/:path+/", destination: "/:path+", permanent: true },
     ];
   },
   async rewrites() {

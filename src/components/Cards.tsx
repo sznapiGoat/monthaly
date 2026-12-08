@@ -48,7 +48,7 @@ export function RealizationCard({
 
 // wide: jediná hala ve skupině rozcestníku, přes celou šířku.
 /** `eager`: karta je hned v prvním výřezu (LCP), fotka se načte přednostně a neschovává se pod odkrývací animací. */
-export function HallCard({ lang, hall, sizes, large, wide, eager }: { lang: Lang; hall: Hall; sizes?: string; large?: boolean; wide?: boolean; eager?: boolean }) {
+export function HallCard({ lang, hall, text, sizes, large, wide, eager }: { lang: Lang; hall: Hall; text?: string; sizes?: string; large?: boolean; wide?: boolean; eager?: boolean }) {
   return (
     <Link href={localize(lang, `/haly/${hall.slug}`)} className="group block">
       <div className={`sd-reveal relative overflow-clip rounded-md bg-mist ${wide ? "aspect-[3/2] sm:aspect-[21/9]" : large ? "aspect-[3/2] lg:aspect-[16/9]" : "aspect-[3/2]"}`}>
@@ -64,7 +64,7 @@ export function HallCard({ lang, hall, sizes, large, wide, eager }: { lang: Lang
         <span className="pointer-events-none absolute inset-0 rounded-md ring-0 ring-inset ring-azure transition-[box-shadow] group-hover:ring-4" />
       </div>
       <h3 className={`mt-4 font-bold text-ink transition-colors group-hover:text-brand ${large || wide ? "text-[21px]" : "text-[18px]"}`}>{hall.name}</h3>
-      <p className="mt-1 text-[15px] leading-snug text-dim">{hall.short}</p>
+      <p className="mt-1 text-[15px] leading-snug text-dim">{text ?? hall.short}</p>
     </Link>
   );
 }
