@@ -18,7 +18,7 @@ export function Footer({ lang }: { lang: Lang }) {
       <div className={`${container} grid gap-12 py-16 md:grid-cols-12 md:py-20`}>
         <div className="md:col-span-4">
           <Link href={l("/")} aria-label={t("MontHaly, úvodní stránka", "MontHaly, úvodná stránka")} className="inline-block">
-            <Img src="/logo-light.svg" alt="MontHaly s.r.o." width={192} height={40} className="h-10 w-auto" />
+            <Img src="/logo-light.svg" alt="MontHaly" width={160} height={40} className="h-10 w-auto" />
           </Link>
           <p className="mt-6 max-w-xs text-[15px] leading-relaxed">
             {t("Montované haly na míru od prvního návrhu po montáž.", "Montované haly na mieru od prvého návrhu po montáž.")}
@@ -33,7 +33,7 @@ export function Footer({ lang }: { lang: Lang }) {
         </div>
 
         <div className="md:col-span-3">
-          <h2 className={heading}>{t("Naše haly", "Naše haly")}</h2>
+          <h2 className={heading}>{t("Montované haly", "Montované haly")}</h2>
           <ul className="mt-5 space-y-2.5 text-[15px]">
             {halls.map((h) => (
               <li key={h.slug}>

@@ -10,4 +10,5 @@ export const btn = {
 export const link =
   "font-semibold text-link underline decoration-link/30 underline-offset-4 transition-colors hover:decoration-link";
 
-export const container = "mx-auto w-full max-w-[1240px] px-5 sm:px-8";
+// Od 1800 px (Full HD a větší monitory) širší obsah, ať web nepůsobí jako úzký sloupec uprostřed (klient 9. 12. 2026).
+export const container = "mx-auto w-full max-w-[1240px] min-[1800px]:max-w-[1440px] px-5 sm:px-8";

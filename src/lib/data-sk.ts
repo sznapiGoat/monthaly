@@ -2,7 +2,7 @@
 // Klíčem je slug, ať se nic nerozjede, když se v data.ts změní pořadí.
 import type { Hall, HallGroup, RealizationCategory } from "./data";
 
-type HallText = Pick<Hall, "name" | "heading" | "short" | "tagline" | "lead" | "features" | "uses" | "prompt" | "specs" | "offer"> & { alts: string[] };
+type HallText = Pick<Hall, "name" | "heading" | "short" | "points" | "pointsNote" | "tagline" | "lead" | "features" | "uses" | "prompt" | "specs" | "offer"> & { alts: string[] };
 type RealizationText = { title: string; kind: string; summary: string; notes: string[]; use?: string; alts: string[] };
 
 export const skHallGroups: Record<HallGroup, { label: string; text: string }> = {
@@ -24,6 +24,13 @@ export const skHalls: Record<string, HallText> = {
       { title: "Opláštenie podľa tovaru", text: "Plachta, plech alebo zateplené opláštenie podľa požiadaviek skladovaného tovaru." },
       { title: "Možnosť rozšírenia", text: "Pri návrhu môžeme počítať s budúcim predĺžením modulovej konštrukcie." },
     ],
+    points: [
+      { title: "Blesková realizácia", text: "Vaša hala stojí v priebehu dní vďaka efektívnemu systému montáže." },
+      { title: "Maximálna variabilita", text: "Priestor jednoducho rozšírite, skrátite alebo premiestnite podľa aktuálnych potrieb." },
+      { title: "Odolnosť a úspora", text: "Certifikované materiály so statikou a vysokou efektivitou minimalizujú prevádzkové náklady." },
+      { title: "Múdra investícia", text: "Nízke obstarávacie náklady a dlhá životnosť bez náročnej údržby." },
+    ],
+    pointsNote: "Využitie: sklady, výroba, logistika aj parkovanie.",
     uses: ["Skladovanie tovaru a materiálu", "Logistika a expedícia", "Kryté parkovanie techniky"],
     prompt: {
       title: "Čo budete skladovať a ako sa bude tovar pohybovať?",
@@ -46,6 +53,13 @@ export const skHalls: Record<string, HallText> = {
       { title: "Presvetlenie a vetranie", text: "Riešenie presvetlenia, vetrania a prípadného otvárania bočných stien." },
       { title: "Zázemie podľa prevádzky", text: "Návrh vstupov, vykurovania a nadväznosti na existujúci športový areál." },
     ],
+    points: [
+      { title: "Celoročná variabilita", text: "V zime ochrana pred mrazom, v lete otvorený a vzdušný priestor pre maximálny komfort." },
+      { title: "Vlastná identita", text: "Využite možnosť potlače plachiet: umiestnite logo klubu alebo reklamy sponzorov priamo na halu." },
+      { title: "Neobmedzený priestor", text: "Čistá plocha na tenis, padel aj volejbal bez akýchkoľvek prekážok." },
+      { title: "Úsporná prevádzka", text: "Svetlopriepustné materiály presvetlia hraciu plochu počas dňa úplne zadarmo." },
+    ],
+    pointsNote: "S nami staviate reprezentatívne zázemie, ktoré zarába a šetrí náklady od prvého dňa.",
     uses: ["Tenis a padel", "Volejbal a plážový volejbal", "Viacúčelové športoviská"],
     prompt: {
       title: "Aký šport sa bude v hale hrať?",
@@ -61,13 +75,20 @@ export const skHalls: Record<string, HallText> = {
     name: "Jazdecké haly",
     heading: "Jazdecké haly a kryté jazdiarne",
     short: "Kryté jazdiarne a tréningové areály.",
-    tagline: "Krytá jazdiareň na tréning za každého počasia.",
+    tagline: "Krytá jazdiareň na tréning bez ohľadu na počasie.",
     lead: "Krytá jazdiareň vytvára priestor na pravidelný tréning. Návrh prispôsobíme rozmerom jazdeckej plochy, prístupu do areálu a požiadavkám na svetlo a vetranie.",
     features: [
       { title: "Prehľadná plocha", text: "Voľný priestor s konštrukciou navrhnutou pre konkrétnu jazdiareň." },
       { title: "Prirodzené svetlo", text: "Svetlopriepustné opláštenie môže obmedziť potrebu denného svietenia." },
       { title: "Otvárateľné bočné steny", text: "Možnosť otvorených alebo čiastočne otvárateľných bočných stien." },
     ],
+    points: [
+      { title: "Absolútna flexibilita", text: "Halu môžete kedykoľvek predĺžiť, skrátiť alebo úplne premiestniť podľa aktuálnych potrieb areálu." },
+      { title: "Akustický komfort", text: "Plachty efektívne tlmia hluk dažďa a vetra, takže kone zostávajú v pokoji aj pri nepriaznivom počasí." },
+      { title: "Svetelná pohoda", text: "Svetlopriepustné materiály presvetlia celú plochu prirodzeným svetlom, čo šetrí náklady na elektrinu." },
+      { title: "Múdra investícia", text: "Rýchla montáž a maximálne celoročné využitie." },
+    ],
+    pointsNote: "S nami nečakáte na sezónu, vy ju tvoríte.",
     uses: ["Kryté jazdiarne", "Tréningové areály", "Zastrešenie jazdeckých plôch"],
     prompt: {
       title: "Ako sa má jazdiareň prepojiť s vaším areálom?",
@@ -89,6 +110,13 @@ export const skHalls: Record<string, HallText> = {
       { title: "Parkovanie a pohyb techniky", text: "Priestor na parkovanie, pohyb techniky aj prístup obsluhy." },
       { title: "Vstupy a vybavenie", text: "Vstupy pre personál, osvetlenie, vetranie a ďalšie prvky podľa prevádzky." },
     ],
+    points: [
+      { title: "Sekcionálne, rolovacie či posuvné brány", text: "Navrhnuté na plynulý vjazd a výjazd techniky s dôrazom na maximálnu svetlú šírku." },
+      { title: "Dvere", text: "Samostatné vchody pre personál na rýchly prístup bez potreby otvárať hlavnú bránu." },
+      { title: "Príprava na fotovoltiku", text: "Využite rozsiahlu plochu strechy na vlastnú solárnu elektráreň a nabíjajte elektrické lietadlá priamo z vlastných zdrojov." },
+      { title: "Odkvapový systém", text: "Komplexné riešenie odvodu dažďovej vody chráni konštrukciu aj okolie haly pred vlhkosťou." },
+    ],
+    pointsNote: "Ideálne využitie: súkromné letiská, aerokluby, servisné centrá aj múzeá.",
     uses: ["Súkromné a ultraľahké lietadlá", "Aerokluby", "Servisné a skladovacie zázemie"],
     prompt: {
       title: "Akú techniku potrebujete umiestniť?",
@@ -110,6 +138,14 @@ export const skHalls: Record<string, HallText> = {
       { title: "Opláštenie podľa potrieb", text: "Možnosti zateplenia, presvetlenia a vetrania podľa charakteru výroby." },
       { title: "Koordinácia s ďalšími profesiami", text: "Koordinácia stavebnej časti s osvetlením, vykurovaním a ďalšími profesiami." },
     ],
+    points: [
+      { title: "Sekcionálne brány", text: "Inštalujeme vysoko odolné priemyselné brány pre plynulú logistiku." },
+      { title: "Dvere", text: "Samostatné vchody pre personál na rýchly prístup bez potreby otvárať hlavnú bránu." },
+      { title: "Svetlíky a okná", text: "Prirodzené presvetlenie interiéru, ktoré šetrí náklady na elektrinu a zlepšuje komfort zamestnancov." },
+      { title: "Odkvapový systém", text: "Komplexné riešenie odvodu dažďovej vody chráni konštrukciu aj okolie haly pred vlhkosťou." },
+      { title: "Príprava na fotovoltiku", text: "Naše konštrukcie môžu byť dimenzované na inštaláciu solárnych panelov, čo vám umožní dosiahnuť energetickú nezávislosť." },
+    ],
+    pointsNote: "Ideálne využitie: strojárstvo, potravinárstvo aj montážne dielne.",
     uses: ["Montáž a kompletizácia", "Výrobné prevádzky", "Dielne a technické zázemie"],
     prompt: {
       title: "Ako bude vyzerať bežný deň vo vašej výrobe?",
@@ -131,6 +167,13 @@ export const skHalls: Record<string, HallText> = {
       { title: "Vetranie podľa využitia", text: "Opláštenie a otvorené časti prispôsobené uskladňovanému materiálu." },
       { title: "Kotvenie a podklad", text: "Návrh konštrukcie, kotvenia a podkladu pre konkrétne miesto." },
     ],
+    points: [
+      { title: "Brány a dvere", text: "Široké prejazdy pre najväčšiu techniku aj vchody pre personál." },
+      { title: "Svetlíky a okná", text: "Prirodzené svetlo uľahčuje servisné práce a údržbu bez plytvania energiou na svietenie." },
+      { title: "Svetlopriepustné opláštenie", text: "Svetlopriepustné PVC opláštenie šetrí náklady na elektrinu a vďaka voliteľnej antikondenzačnej membráne spoľahlivo zabraňuje zrážaniu vlhkosti aj následnému skvapkávaniu do interiéru." },
+      { title: "Príprava na fotovoltiku", text: "Využite rozsiahlu plochu strechy na vlastnú solárnu elektráreň." },
+    ],
+    pointsNote: "Ideálne pre: sklady obilia, garážovanie techniky, seníky aj stajne.",
     uses: ["Garážovanie poľnohospodárskej techniky", "Skladovanie plodín a materiálu", "Zastrešené hospodárske priestory"],
     prompt: {
       title: "Čo má hala chrániť a akú techniku používate?",
@@ -152,6 +195,12 @@ export const skHalls: Record<string, HallText> = {
       { title: "Okná, podlaha a osvetlenie", text: "Možnosti transparentných častí, podlahy a osvetlenia." },
       { title: "Vstupy, vetranie a vykurovanie", text: "Riešenie vstupov, vetrania a prípadného vykurovania." },
     ],
+    points: [
+      { title: "Investícia do budúcnosti", text: "Robustná hliníková konštrukcia a odolné PVC opláštenie zaručujú dlhú životnosť a návratnosť investície." },
+      { title: "Variabilita bez kompromisov", text: "Modulárny systém jednoducho umožňuje prispôsobiť veľkosť stanu aktuálnym potrebám akcie." },
+      { title: "Kompletné technické riešenie", text: "Ponúkame plnú integráciu osvetlenia, vykurovania, podlahových systémov a transparentných materiálov pre profesionálny výsledok." },
+    ],
+    pointsNote: "Ideálne pre: hotely, cateringové firmy, obce aj súkromné areály.",
     uses: ["Hotely a gastronomické prevádzky", "Obecné a firemné akcie", "Spoločenské a kultúrne podujatia"],
     prompt: {
       title: "Na aké akcie a ako často budete stan používať?",
@@ -211,7 +260,7 @@ export const skHalls: Record<string, HallText> = {
 export const skHallSpecs: { k: string; v: string }[] = [
   { k: "Rozmery", v: "Šírka až 60 m podľa potreby, dĺžka bez obmedzenia v moduloch po 5 m." },
   { k: "Konštrukcia", v: "Hliníkové zliatiny 6005 AT6, 6061 T6 a 6082 T6, alebo žiarovo zinkovaná oceľ S235JR a S355JR." },
-  { k: "Opláštenie", v: "Technická plachta PES s PVC 670 až 900 g/m² (Thermo 1 300 g/m²), trapézový plech, alebo sendvičové panely PUR/PIR." },
+  { k: "Opláštenie", v: "Technická plachta PES s PVC 650 alebo 900 g/m², termo plachta, trapézový plech, alebo sendvičové panely PIR." },
   { k: "Plachta", v: "Nepremokavá, prepúšťa denné svetlo, odolná voči UV žiareniu, teplotná stálosť −30 až +70 °C, ťažko zápalná podľa DIN 4102 B1." },
   { k: "Výpočet", v: "Konštrukcia podľa EN 13782, zaťaženie snehom podľa EN 1991-1-3 a vetrom podľa EN 1991-1-4 pre miesto stavby." },
   { k: "Vybavenie", v: "Brány posuvné, krídlové aj sekcionálne, dvere vrátane protipožiarnych, okná, vetranie, antikondenzačné membrány, elektroinštalácia a vykurovanie." },
@@ -547,32 +596,40 @@ export const skRealizations: Record<string, RealizationText> = {
 
 export const skFaq = [
   {
+    q: "Ako dlho trvá dodanie a realizácia montovanej haly?",
+    a: "Realizáciu montovanej haly zabezpečujeme už od 4 týždňov v závislosti od typu haly, termínu realizácie a aktuálnych výrobných kapacít. Samotná montáž na pripravenom pozemku je veľmi rýchla a prebieha bez zbytočných prieťahov.",
+  },
+  {
+    q: "Musím poznať rozmery haly vopred?",
+    a: "Áno, na prípravu presnej cenovej ponuky a návrhu konštrukcie je dobré poznať požadované rozmery haly vopred. Potrebujeme vedieť aspoň základné parametre (šírku, dĺžku a bočnú výšku) a účel využitia. Vďaka modulárnemu systému je však možné halu v budúcnosti jednoducho predĺžiť, skrátiť alebo premiestniť.",
+  },
+  {
+    q: "Čo musí byť pripravené na pozemku pred montážou?",
+    a: "Halu staviame na rovnom a spevnenom povrchu, pričom kotvenie prebieha vždy presne do pripraveného podkladu podľa projektovej dokumentácie haly.",
+  },
+  {
+    q: "Zabezpečíte technickú a projektovú dokumentáciu so statikou?",
+    a: "Áno, ku každej hale automaticky dodávame výkresovú a technickú dokumentáciu vrátane kompletného statického výpočtu. Kompletnú projektovú dokumentáciu pre stavebný úrad vám tiež radi zabezpečíme, nie je však štandardne súčasťou základnej dodávky. Konštrukciu vždy dimenzujeme presne podľa snehovej a veternej mapy danej lokality pre bezpečnú celoročnú prevádzku. Vlastníme tiež živnostenské oprávnenie na uskutočňovanie stavieb potrebné na montáž hál.",
+  },
+  {
+    q: "Môže byť montovaná hala zateplená?",
+    a: "Áno, ponúkame tri varianty zateplenia podľa požadovanej tepelnej izolácie. Využívame nafukovaciu strechu (dvojplášťové riešenie so systémom neustáleho dotlakovania vzduchu, ktoré výborne izoluje a zabraňuje snehovej záťaži), termo plachtu (izolačnú vrstvu proti úniku tepla) alebo obvodové sendvičové PIR panely pre maximálnu izoláciu a pevnosť.",
+  },
+  {
+    q: "Aká je záruka a životnosť montovanej haly?",
+    a: "Na montované haly poskytujeme nadštandardnú záruku až 6 rokov. Nosnú konštrukciu tvorí bezúdržbová kombinácia špeciálnej zliatiny hliníka a žiarovo zinkovanej ocele bez potreby náterov, ktorej životnosť dosahuje 50 až 80 rokov. Vysokofrekvenčne zvárané PVC plachty (650 alebo 900 g/m²) s napínaním pomocou závitníc vydržia 15 až 25 rokov.",
+  },
+  {
+    q: "Potrebujem na montovanú halu stavebné povolenie?",
+    a: "Potreba povolenia závisí od veľkosti haly, jej účelu a doby umiestnenia. Pri menších alebo dočasných stavbách často stačí jednoduchší povoľovací proces, pri väčších objektoch je potrebné štandardné povolenie. Postup podľa stavebného zákona s vami radi skonzultujeme, prípadne odporúčame obrátiť sa priamo na miestny stavebný úrad, kde dostanete presné informácie pre váš pozemok.",
+  },
+  {
+    q: "Aké doplnkové vybavenie je možné do haly objednať?",
+    a: "Halu dodáme vrátane kompletného príslušenstva na mieru vašej prevádzke. Ponúkame posuvné aj elektrické sekcionálne brány, únikové dvere, okná, bočné svetlíky, perforovanú PVC sieťovinu (PVC mesh) na bočnice, LED osvetlenie, antikondenzačnú membránu, odkvapy, prístrešky, prepojovacie tunely aj reklamnú potlač plachty.",
+  },
+  {
     q: "Koľko stojí montovaná hala?",
-    a: "Cena závisí od rozmerov, miesta stavby, zaťaženia, konštrukcie, opláštenia a vybavenia. Na konkrétnu ponuku stačí začať účelom, približnou veľkosťou a obcou, kde má hala stáť.",
-  },
-  {
-    q: "Ako dlho trvá dodanie a montáž?",
-    a: "Halu na kľúč staviame v termínoch už od štyroch týždňov. Presný termín závisí od typu haly, rozsahu dodávky, pripravenosti podkladu a potrebnej dokumentácie. Dĺžka samotnej montáže závisí od rozmerov, typu a konkrétneho vybavenia haly. Napríklad plachtovú (PVC) halu s rozmermi 20 × 50 × 4 m, vybavenú jednou posuvnou bránou a vchodovými dverami, dokážeme postaviť za 3 dni. Čas prípravy, dodania a samotnej montáže vám rozpíšeme v konkrétnej ponuke.",
-  },
-  {
-    q: "Musím poznať presné rozmery?",
-    a: "Nemusíte. Napíšte, čo má byť vnútri a ako chcete priestor používať. S výberom vhodných rozmerov a usporiadania vám pomôžeme.",
-  },
-  {
-    q: "Čo musí byť pripravené na pozemku?",
-    a: "Záleží na podloží, spôsobe kotvenia a zaťažení konkrétnej haly. Pred montážou treba spoločne overiť podklad, prístup techniky a pripravenosť miesta.",
-  },
-  {
-    q: "Zabezpečíte projektovú dokumentáciu?",
-    a: "Projektová dokumentácia patrí medzi ponúkané služby. Potrebný rozsah a nadväznosť na ďalšie podklady si potvrdíme podľa konkrétneho zámeru.",
-  },
-  {
-    q: "Môže byť hala zateplená?",
-    a: "Áno, podľa konštrukcie a využitia sa dá zvoliť zodpovedajúce izolačné riešenie. Prejdeme požadovanú teplotu, vlhkosť, vetranie aj plánovaný spôsob vykurovania.",
-  },
-  {
-    q: "Aká je záruka?",
-    a: "Pri vybraných riešeniach ponúkame záruku až 6 rokov. Konkrétnu dĺžku, rozsah a podmienky pre konštrukciu, opláštenie a ďalšie časti uvádzame v ponuke a zmluve.",
+    a: "Cena závisí od rozmerov, miesta stavby, zaťaženia, konštrukcie, opláštenia a vybavenia. Na konkrétnu ponuku stačí začať účelom, približnou veľkosťou a adresou, kde má hala stáť.",
   },
 ];
 
@@ -582,12 +639,12 @@ export const skSteps = [
     short: "Pochopíme zadanie.",
     text: "Vaše zadanie si prejdeme spoločne. Zaujíma nás využitie, pohyb ľudí a techniky, miesto stavby aj plánovaný rozvoj. Ak presné rozmery zatiaľ nepoznáte, pomôžeme ich určiť.",
     shortText: "Využitie, miesto, rozmery a predstava o prevádzke. Začíname otázkami, ktoré ovplyvnia celý návrh.",
-    note: "Čo pomôže: obec, orientačné rozmery, fotografie alebo nákres miesta.",
+    note: "Čo pomôže: adresa, orientačné rozmery, fotografie alebo nákres miesta.",
   },
   {
     title: "Návrh a ponuka",
     short: "Pripravíme riešenie.",
-    text: "Prejdeme vhodnú konštrukciu, opláštenie, vstupy a potrebné vybavenie. Ponuka vymedzí rozsah dodávky, cenu a predpokladaný termín.",
+    text: "Navrhneme vhodnú konštrukciu, opláštenie, vstupy a potrebné vybavenie. Ponuka vymedzí rozsah dodávky, cenu a predpokladaný termín.",
     shortText: "Zladíme konštrukciu, opláštenie aj vybavenie. V ponuke vymedzíme rozsah dodávky a cenu.",
     note: "Čo budete mať: konkrétny návrh a jasne opísaný rozsah.",
   },

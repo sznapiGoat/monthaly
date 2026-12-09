@@ -38,7 +38,7 @@ function LangSwitch({ lang, pathname, light }: { lang: Lang; pathname: string; l
 export function Header({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const nav = [
-    { href: localize(lang, "/haly"), label: t("Naše haly", "Naše haly") },
+    { href: localize(lang, "/haly"), label: t("Montované haly", "Montované haly") },
     { href: localize(lang, "/realizace"), label: t("Realizace", "Realizácie") },
     { href: localize(lang, "/jak-pracujeme"), label: t("Jak pracujeme", "Ako pracujeme") },
     { href: localize(lang, "/kontakt"), label: t("Kontakt", "Kontakt") },
@@ -105,8 +105,8 @@ export function Header({ lang }: { lang: Lang }) {
             <span className="relative block">
               <Image
                 src="/logo.svg"
-                alt="MontHaly s.r.o."
-                width={192}
+                alt="MontHaly"
+                width={160}
                 height={40}
                 loading="eager"
                 className={`h-8 w-auto transition-opacity duration-300 sm:h-10 ${clear ? "opacity-0" : "opacity-100"}`}
@@ -116,7 +116,7 @@ export function Header({ lang }: { lang: Lang }) {
                   src="/logo-light.svg"
                   alt=""
                   aria-hidden
-                  width={192}
+                  width={160}
                   height={40}
                   loading="eager"
                   className={`absolute inset-0 h-8 w-auto transition-opacity duration-300 sm:h-10 ${clear ? "opacity-100" : "opacity-0"}`}
@@ -125,14 +125,14 @@ export function Header({ lang }: { lang: Lang }) {
             </span>
           </Link>
 
-          <nav aria-label={t("Hlavní navigace", "Hlavná navigácia")} className="hidden lg:block">
+          <nav aria-label={t("Hlavní navigace", "Hlavná navigácia")} className="hidden xl:block">
             <ul className="flex items-center gap-8">
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`relative py-2 text-[15px] font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-[1px] after:h-[2px] after:origin-left after:bg-azure after:transition-transform ${
+                    className={`relative whitespace-nowrap py-2 text-[15px] font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-[1px] after:h-[2px] after:origin-left after:bg-azure after:transition-transform ${
                       clear
                         ? "text-white/85 after:scale-x-0 hover:text-white"
                         : isActive(item.href)
@@ -147,7 +147,7 @@ export function Header({ lang }: { lang: Lang }) {
             </ul>
           </nav>
 
-          <div className="hidden items-center gap-6 lg:flex">
+          <div className="hidden items-center gap-6 xl:flex">
             <LangSwitch lang={lang} pathname={pathname} light={clear} />
             <a
               href={`tel:${company.phone}`}
@@ -160,7 +160,7 @@ export function Header({ lang }: { lang: Lang }) {
             </Link>
           </div>
 
-          <div className="flex items-center gap-1 lg:hidden">
+          <div className="flex items-center gap-1 xl:hidden">
             <a href={`tel:${company.phone}`} className={`whitespace-nowrap rounded-md px-2 py-2 text-[15px] font-semibold tabular-nums transition-colors max-[359px]:hidden ${clear ? "text-white" : "text-brand"}`}>
               {company.phoneLabel}
             </a>
@@ -183,7 +183,7 @@ export function Header({ lang }: { lang: Lang }) {
       </header>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[73px] z-30 overflow-y-auto overscroll-contain bg-white lg:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[73px] z-30 overflow-y-auto overscroll-contain bg-white xl:hidden">
           <nav aria-label={t("Mobilní navigace", "Mobilná navigácia")} className={`${container} flex min-h-full flex-col py-6`}>
             <ul className="divide-y divide-line border-y border-line">
               {[{ href: home, label: t("Úvod", "Úvod") }, ...nav].map((item) => {

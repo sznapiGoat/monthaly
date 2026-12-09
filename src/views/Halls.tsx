@@ -36,7 +36,7 @@ export function Halls({ lang }: { lang: Lang }) {
     <>
       <PageIntro
         lang={lang}
-        crumbs={[{ label: t("Naše haly", "Naše haly") }]}
+        crumbs={[{ label: t("Montované haly", "Montované haly") }]}
         title={t("Montované haly podle využití", "Montované haly podľa využitia")}
         lead={t(
           "Vyberte podle využití. Konkrétní konstrukci, opláštění a vybavení přizpůsobíme vašemu záměru a místu stavby.",
@@ -127,7 +127,7 @@ export function Halls({ lang }: { lang: Lang }) {
             </Link>
           </div>
           <div className="lg:col-span-7">
-            <Faq items={[2, 4, 6].map((i) => faq[i])} />
+            <Faq items={[4, 7, 5].map((i) => faq[i])} />
           </div>
         </div>
       </section>

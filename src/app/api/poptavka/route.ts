@@ -67,6 +67,10 @@ export async function POST(request: Request) {
     telefon: clip(body.telefon, 35),
     zprava: clip(body.zprava, 1500),
     realizace: clip(body.realizace, 160),
+    stanRozmer: clip(body.stanRozmer, 40),
+    stanPocet: clip(body.stanPocet, 6),
+    stanKonstrukce: clip(body.stanKonstrukce, 60),
+    popis: clip(body.popis, 1500),
     web: clip(body.web, 200),
   };
 
@@ -75,7 +79,7 @@ export async function POST(request: Request) {
 
   // „Zavolejte mi zpět“: jen jméno a telefon, bez poptávkového formuláře.
   const callback = body.druh === "zavolat";
-  const errors = validateContact(q, lang);
+  const errors = validateContact(q, lang, !callback);
   if (callback && !q.telefon) errors.kontakt = lang === "sk" ? "Vyplňte telefón, aby sme vám mohli zavolať." : "Vyplňte telefon, ať vám můžeme zavolat.";
   if (Object.keys(errors).length) {
     return Response.json({ ok: false, errors }, { status: 422 });
@@ -93,11 +97,28 @@ export async function POST(request: Request) {
       ]
     : [
     ["Typ haly", typLabel],
-    ["Rozměry", [q.sirka && `šířka ${q.sirka} m`, q.delka && `délka ${q.delka} m`, q.vyska && `boční výška ${q.vyska} m`].filter(Boolean).join(", ") || "neuvedeno"],
-    ["Plocha", plocha ? `${plocha} m²` : "neuvedeno"],
-    ["Místo stavby", q.misto || "neuvedeno"],
-    ["Opláštění", q.oplasteni],
-    ["Vybavení", q.vybaveni.join(", ") || "neuvedeno"],
+    // Druhý krok se liší podle typu: nůžkové stany, „Potřebuji poradit“, nebo hala.
+    ...((q.typ === "nuzkove-stany"
+      ? [
+          ["Rozměr stanu", q.stanRozmer || "neuvedeno"],
+          ["Počet kusů", q.stanPocet || "neuvedeno"],
+          ["Konstrukce", q.stanKonstrukce || "neuvedeno"],
+          ["Příslušenství", q.vybaveni.join(", ") || "neuvedeno"],
+          ["Místo dodání", q.misto || "neuvedeno"],
+        ]
+      : q.typ === "nevim"
+        ? [
+            ["Záměr", q.popis || "neuvedeno"],
+            ["Rozměry", [q.sirka && `šířka ${q.sirka} m`, q.delka && `délka ${q.delka} m`, q.vyska && `boční výška ${q.vyska} m`].filter(Boolean).join(", ") || "neuvedeno"],
+            ["Místo stavby", q.misto || "neuvedeno"],
+          ]
+        : [
+            ["Rozměry", [q.sirka && `šířka ${q.sirka} m`, q.delka && `délka ${q.delka} m`, q.vyska && `boční výška ${q.vyska} m`].filter(Boolean).join(", ") || "neuvedeno"],
+            ["Plocha", plocha ? `${plocha} m²` : "neuvedeno"],
+            ["Místo stavby", q.misto || "neuvedeno"],
+            ["Opláštění", q.oplasteni],
+            ["Vybavení", q.vybaveni.join(", ") || "neuvedeno"],
+          ]) as [string, string][]),
     ["Termín", q.termin],
     ...(q.realizace ? ([["Inspirace realizací", q.realizace]] as [string, string][]) : []),
     ["Jméno", q.jmeno],

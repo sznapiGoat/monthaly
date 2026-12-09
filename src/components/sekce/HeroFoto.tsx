@@ -59,7 +59,7 @@ export function HeroFoto({ lang }: { lang: Lang }) {
 
       {/* Popisek: kde fotka vznikla. U videa pauza (pohyb delší než 5 s). */}
       <div className="absolute inset-x-0 top-[88px] z-20 md:top-auto md:bottom-[84px]">
-        <div className="mx-auto flex w-full max-w-[1240px] items-center justify-end gap-4 px-5 text-[12px] text-white/75 sm:px-8 md:text-[13px]">
+        <div className="mx-auto flex w-full max-w-[1240px] min-[1800px]:max-w-[1440px] items-center justify-end gap-4 px-5 text-[12px] text-white/75 sm:px-8 md:text-[13px]">
           <span className="max-sm:hidden">{t(photo.cs, photo.sk)}</span>
           {playVideo && (
             <button

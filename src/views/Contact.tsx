@@ -87,9 +87,9 @@ export function Contact({ lang }: { lang: Lang }) {
       </section>
 
       <section className="bg-mist">
-        <div className={`${container} grid gap-12 py-20 md:py-24 lg:grid-cols-12`}>
+        <div className={`${container} grid grid-cols-1 gap-12 py-20 md:py-24 lg:grid-cols-12`}>
           <div className="lg:col-span-5">
-            <h2 className="font-display text-[38px] leading-[1.12] text-ink sm:text-[45px]">{company.name}</h2>
+            <h2 className="font-display text-[32px] leading-[1.12] text-ink sm:text-[45px]">{company.name}</h2>
             <dl className="mt-8 grid gap-x-8 gap-y-6 text-[16px] sm:grid-cols-2">
               <div>
                 <dt className="text-[13px] text-dim">{t("IČ / DIČ", "IČO / DIČ")}</dt>

@@ -63,7 +63,7 @@ export function HallCard({ lang, hall, text, sizes, large, wide, eager }: { lang
         />
         <span className="pointer-events-none absolute inset-0 rounded-md ring-0 ring-inset ring-azure transition-[box-shadow] group-hover:ring-4" />
       </div>
-      <h3 className={`mt-4 font-bold text-ink transition-colors group-hover:text-brand ${large || wide ? "text-[21px]" : "text-[18px]"}`}>{hall.name}</h3>
+      <h3 className={`mt-4 break-words font-bold text-ink transition-colors [hyphens:auto] group-hover:text-brand ${large || wide ? "text-[21px]" : "text-[18px]"}`}>{hall.name}</h3>
       <p className="mt-1 text-[15px] leading-snug text-dim">{text ?? hall.short}</p>
     </Link>
   );

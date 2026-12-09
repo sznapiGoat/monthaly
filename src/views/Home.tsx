@@ -55,7 +55,7 @@ export function Home({ lang }: { lang: Lang }) {
     {
       label: t("Čas", "Čas"),
       order: "",
-      title: t("Chybí vám prostor? Vaše hala na míru bude stát už od 4 týdnů.", "Chýba vám priestor? Vaša hala na mieru bude stáť už od 4 týždňov."),
+      title: t("Chybí vám prostor? Vaše hala na míru může stát už od 4 týdnů.", "Chýba vám priestor? Vaša hala na mieru môže stáť už od 4 týždňov."),
       text: t(
         "Rychlé navýšení kapacity bez zbytečného čekání. Reagujeme okamžitě tam, kde ostatní teprve plánují.",
         "Rýchle navýšenie kapacity bez zbytočného čakania. Reagujeme okamžite tam, kde ostatní ešte len plánujú.",
@@ -134,7 +134,7 @@ export function Home({ lang }: { lang: Lang }) {
           <h3 className="mt-16 text-[15px] font-semibold text-dim">{t("Další využití", "Ďalšie využitie")}</h3>
           <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
             {others.map((h) => (
-              <li key={h.slug}>
+              <li key={h.slug} className="min-w-0">
                 <HallCard lang={lang} hall={h} sizes="(min-width: 1024px) 230px, (min-width: 640px) 33vw, 50vw" />
               </li>
             ))}
@@ -305,7 +305,7 @@ export function Home({ lang }: { lang: Lang }) {
             <h2 className={h2}>{t("Ještě než začneme.", "Ešte než začneme.")}</h2>
             <p className={lead}>{t("Nemusíte mít všechno vyřešené. Pro první rozhovor stačí váš záměr.", "Nemusíte mať všetko vyriešené. Na prvý rozhovor stačí váš zámer.")}</p>
             <div className="mt-10">
-              <Faq items={[0, 1, 2, 6].map((i) => faq[i])} />
+              <Faq items={[0, 1, 3, 5].map((i) => faq[i])} />
             </div>
             <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
               <Link href={l("/jak-pracujeme#otazky")} className={link}>

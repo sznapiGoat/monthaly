@@ -28,8 +28,7 @@ const label = "block text-[15px] font-semibold text-ink";
 export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; name: string }[] }) {
   const t = pick(lang);
   const l = (href: string) => localize(lang, href);
-  const { claddingGroups, claddingAdvice, equipment, times } = quoteOptions(lang);
-  const stepNames = t(["Využití haly", "Vaše představa", "Kontakt"], ["Využitie haly", "Vaša predstava", "Kontakt"]);
+  const { claddingGroups, claddingAdvice, equipment, tentSizes, tentFrames, tentEquipment, times } = quoteOptions(lang);
   const getHall = (slug: string) => halls.find((h) => h.slug === slug);
   const params = useSearchParams();
   // Rozměry z 3D modelu na úvodní stránce (?sirka=20&delka=30&vyska=6), jen rozumná čísla.
@@ -71,7 +70,15 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
   const toggleEquip = (v: string) =>
     set("vybaveni", q.vybaveni.includes(v) ? q.vybaveni.filter((x) => x !== v) : [...q.vybaveni, v]);
 
-  const hallName = getHall(q.typ)?.name ?? t("Potřebuji poradit s výběrem", "Potrebujem poradiť s výberom");
+  const hallName = getHall(q.typ)?.name ?? t("Potřebuji poradit s výběrem", "Potrebujem poradiť s výberom");
+  // Nůžkové stany a „Potřebuji poradit“ mají jednodušší druhý krok bez rozměrů haly, opláštění a vrat (klient 9. 12. 2026).
+  const tent = q.typ === "nuzkove-stany";
+  const advice = q.typ === "nevim";
+  const stepNames = tent
+    ? t(["Využití", "Stany", "Kontakt"], ["Využitie", "Stany", "Kontakt"])
+    : advice
+      ? t(["Využití", "Váš záměr", "Kontakt"], ["Využitie", "Váš zámer", "Kontakt"])
+      : t(["Využití haly", "Vaše představa", "Kontakt"], ["Využitie haly", "Vaša predstava", "Kontakt"]);
   const plocha = area(q.sirka, q.delka);
   const dims = [q.sirka && `${q.sirka} m`, q.delka && `${q.delka} m`, q.vyska && `${q.vyska} m`].filter(Boolean).join(" × ");
 
@@ -85,7 +92,7 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
     setErrors(errs);
     if (Object.keys(errs).length) {
       // Na mobilu je první chyba často nad okrajem obrazovky, proto na ni skočit.
-      const field = errs.jmeno ? "jmeno" : "email";
+      const field = errs.jmeno ? "jmeno" : errs.email ? "email" : "telefon";
       const el = e.currentTarget.elements.namedItem(field);
       if (el instanceof HTMLElement) el.focus();
       return;
@@ -187,7 +194,7 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
             </fieldset>
           )}
 
-          {step === 1 && (
+          {step === 1 && !tent && !advice && (
             <div>
               <h2 ref={heading} tabIndex={-1} className="scroll-mt-28 font-display text-[33px] leading-[1.12] text-ink outline-none sm:text-[42px]">
                 {t("Jak má váš prostor vypadat?", "Ako má váš priestor vyzerať?")}
@@ -229,7 +236,7 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
                   autoComplete="address-level2"
                   value={q.misto}
                   onChange={(e) => set("misto", e.target.value)}
-                  placeholder={t("Obec nebo město", "Obec alebo mesto")}
+                  placeholder={t("Adresa stavby", "Adresa stavby")}
                   maxLength={160}
                   className={input}
                 />
@@ -285,12 +292,151 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
             </div>
           )}
 
+          {step === 1 && tent && (
+            <div>
+              <h2 ref={heading} tabIndex={-1} className="scroll-mt-28 font-display text-[33px] leading-[1.12] text-ink outline-none sm:text-[42px]">
+                {t("Jaké stany potřebujete?", "Aké stany potrebujete?")}
+              </h2>
+              <p className="mt-3 text-[16px] text-dim">{t("Vyplňte, co už víte. Všechna pole v tomto kroku jsou volitelná.", "Vyplňte, čo už viete. Všetky polia v tomto kroku sú nepovinné.")}</p>
+
+              <fieldset className="mt-8">
+                <legend className={label}>{t("Rozměr stanu", "Rozmer stanu")}</legend>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {[claddingAdvice, ...tentSizes].map((o) => (
+                    <label key={o} className={`${pill(q.stanRozmer === o)} tabular-nums`}>
+                      <input type="radio" name="stanRozmer" value={o} checked={q.stanRozmer === o} onChange={() => set("stanRozmer", o)} className="sr-only" />
+                      {o}
+                    </label>
+                  ))}
+                </div>
+                <span className="mt-2 block text-[14px] text-dim">{t("Jiný rozměr nebo více velikostí napište do zprávy v posledním kroku.", "Iný rozmer alebo viac veľkostí napíšte do správy v poslednom kroku.")}</span>
+              </fieldset>
+
+              <label className={`${label} mt-8 max-w-[200px]`}>
+                {t("Počet kusů", "Počet kusov")}
+                <input
+                  name="stanPocet"
+                  inputMode="numeric"
+                  value={q.stanPocet}
+                  onChange={(e) => set("stanPocet", e.target.value.replace(/\D/g, "").slice(0, 4))}
+                  placeholder="1"
+                  className={`${input} tabular-nums`}
+                />
+              </label>
+
+              <fieldset className="mt-8">
+                <legend className={label}>{t("Konstrukce", "Konštrukcia")}</legend>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {[claddingAdvice, ...tentFrames].map((o) => (
+                    <label key={o} className={pill(q.stanKonstrukce === o)}>
+                      <input type="radio" name="stanKonstrukce" value={o} checked={q.stanKonstrukce === o} onChange={() => set("stanKonstrukce", o)} className="sr-only" />
+                      {o}
+                    </label>
+                  ))}
+                </div>
+                <span className="mt-2 block text-[14px] text-dim">{t("Masivní konstrukce je pro časté stavění a náročnější počasí.", "Masívna konštrukcia je na časté stavanie a náročnejšie počasie.")}</span>
+              </fieldset>
+
+              <fieldset className="mt-8">
+                <legend className={label}>{t("Příslušenství", "Príslušenstvo")}</legend>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {tentEquipment.map((o) => (
+                    <label key={o} className={pill(q.vybaveni.includes(o))}>
+                      <input type="checkbox" name="vybaveni" value={o} checked={q.vybaveni.includes(o)} onChange={() => toggleEquip(o)} className="sr-only" />
+                      {o}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <label className={`${label} mt-8`}>
+                {t("Kam stany dodat", "Kam stany dodať")}
+                <input name="misto" autoComplete="address-level2" value={q.misto} onChange={(e) => set("misto", e.target.value)} placeholder={t("Adresa", "Adresa")} maxLength={160} className={input} />
+              </label>
+
+              <label className={`${label} mt-8`}>
+                {t("Kdy stany potřebujete", "Kedy stany potrebujete")}
+                <select name="termin" value={q.termin} onChange={(e) => set("termin", e.target.value)} className={input}>
+                  {times.map((o) => (
+                    <option key={o}>{o}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
+
+          {step === 1 && advice && (
+            <div>
+              <h2 ref={heading} tabIndex={-1} className="scroll-mt-28 font-display text-[33px] leading-[1.12] text-ink outline-none sm:text-[42px]">
+                {t("Co potřebujete zastřešit?", "Čo potrebujete zastrešiť?")}
+              </h2>
+              <p className="mt-3 text-[16px] text-dim">{t("Popište záměr vlastními slovy. Vhodné řešení vám navrhneme.", "Opíšte zámer vlastnými slovami. Vhodné riešenie vám navrhneme.")}</p>
+
+              <label className={`${label} mt-8`}>
+                {t("K čemu má prostor sloužit?", "Na čo má priestor slúžiť?")}
+                <textarea
+                  name="popis"
+                  rows={4}
+                  value={q.popis}
+                  onChange={(e) => set("popis", e.target.value)}
+                  maxLength={1500}
+                  placeholder={t("Například sklad palet s vysokozdvižným vozíkem, krytá jízdárna nebo zázemí pro akce.", "Napríklad sklad paliet s vysokozdvižným vozíkom, krytá jazdiareň alebo zázemie pre akcie.")}
+                  className={input}
+                />
+              </label>
+
+              <fieldset className="mt-8">
+                <legend className={label}>
+                  {t("Orientační rozměry", "Orientačné rozmery")} <span className="font-normal text-dim">{t("(pokud je znáte)", "(ak ich poznáte)")}</span>
+                </legend>
+                <div className="mt-1 grid grid-cols-3 gap-3">
+                  {(
+                    [
+                      ["sirka", t("Šířka", "Šírka"), "15"],
+                      ["delka", t("Délka", "Dĺžka"), "30"],
+                      ["vyska", t("Boční výška", "Bočná výška"), "5"],
+                    ] as const
+                  ).map(([k, l, ph]) => (
+                    <label key={k} className="block text-[14px] text-dim">
+                      {l}
+                      <span className="relative block">
+                        <input
+                          name={k}
+                          inputMode="decimal"
+                          value={q[k]}
+                          onChange={(e) => set(k, e.target.value.replace(/[^\d.,]/g, "").slice(0, 7))}
+                          placeholder={ph}
+                          className={`${input} pr-10 tabular-nums`}
+                        />
+                        <span className="pointer-events-none absolute right-4 top-1/2 mt-1 -translate-y-1/2 text-dim">m</span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <label className={`${label} mt-8`}>
+                {t("Místo stavby", "Miesto stavby")}
+                <input name="misto" autoComplete="address-level2" value={q.misto} onChange={(e) => set("misto", e.target.value)} placeholder={t("Adresa stavby", "Adresa stavby")} maxLength={160} className={input} />
+              </label>
+
+              <label className={`${label} mt-8`}>
+                {t("Představa o termínu", "Predstava o termíne")}
+                <select name="termin" value={q.termin} onChange={(e) => set("termin", e.target.value)} className={input}>
+                  {times.map((o) => (
+                    <option key={o}>{o}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
+
           {step === 2 && (
             <div>
               <h2 ref={heading} tabIndex={-1} className="scroll-mt-28 font-display text-[33px] leading-[1.12] text-ink outline-none sm:text-[42px]">
                 {t("Jak se vám můžeme ozvat?", "Ako sa vám môžeme ozvať?")}
               </h2>
-              <p className="mt-3 text-[16px] text-dim">{t("Vyplňte jméno a alespoň jeden kontakt: e-mail nebo telefon.", "Vyplňte meno a aspoň jeden kontakt: e-mail alebo telefón.")}</p>
+              <p className="mt-3 text-[16px] text-dim">{t("Vyplňte jméno, e-mail a telefon.", "Vyplňte meno, e-mail a telefón.")}</p>
 
               <div className="mt-8 grid gap-6 sm:grid-cols-2">
                 <label className={label}>
@@ -316,7 +462,7 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
                   <input name="firma" autoComplete="organization" value={q.firma} onChange={(e) => set("firma", e.target.value)} maxLength={150} className={input} />
                 </label>
                 <label className={label}>
-                  E-mail
+                  E-mail <span className="text-link">*</span>
                   <input
                     type="email"
                     name="email"
@@ -325,8 +471,8 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
                     onChange={(e) => set("email", e.target.value)}
                     placeholder={t("vas@email.cz", "vas@email.sk")}
                     maxLength={180}
-                    aria-invalid={Boolean(errors.email || errors.kontakt)}
-                    aria-describedby={errors.email ? "err-email" : errors.kontakt ? "err-kontakt" : undefined}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "err-email" : undefined}
                     className={input}
                   />
                   {errors.email && (
@@ -336,7 +482,7 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
                   )}
                 </label>
                 <label className={label}>
-                  {t("Telefon", "Telefón")}
+                  {t("Telefon", "Telefón")} <span className="text-link">*</span>
                   <input
                     type="tel"
                     name="telefon"
@@ -345,17 +491,17 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
                     onChange={(e) => set("telefon", e.target.value)}
                     placeholder={t("+420", "+421")}
                     maxLength={35}
-                    aria-invalid={Boolean(errors.kontakt)}
-                    aria-describedby={errors.kontakt ? "err-kontakt" : undefined}
+                    aria-invalid={Boolean(errors.telefon)}
+                    aria-describedby={errors.telefon ? "err-telefon" : undefined}
                     className={input}
                   />
+                  {errors.telefon && (
+                    <span id="err-telefon" className="mt-2 block text-[14px] font-medium text-[#b42318]">
+                      {errors.telefon}
+                    </span>
+                  )}
                 </label>
               </div>
-              {errors.kontakt && (
-                <p id="err-kontakt" className="mt-3 text-[14px] font-medium text-[#b42318]">
-                  {errors.kontakt}
-                </p>
-              )}
 
               <label className={`${label} mt-6`}>
                 {t("Co je ještě dobré vědět?", "Čo je ešte dobré vedieť?")}
@@ -412,28 +558,30 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
 
       <aside className="lg:col-span-4" aria-label={t("Shrnutí poptávky", "Zhrnutie dopytu")}>
         <div className="lg:sticky lg:top-24">
-          <h2 className="font-display text-[29px] leading-[1.12] text-ink">{t("Vaše hala", "Vaša hala")}</h2>
+          <h2 className="font-display text-[29px] leading-[1.12] text-ink">{tent ? t("Vaše stany", "Vaše stany") : t("Vaše hala", "Vaša hala")}</h2>
           <dl className="mt-5 border-t border-ink text-[15px]">
-            <div className="border-b border-line py-3.5">
-              <dt className="text-[13px] text-dim">{t("Využití", "Využitie")}</dt>
-              <dd className="mt-0.5 font-semibold text-ink">
-                {hallName}
-              </dd>
-            </div>
-            <div className="border-b border-line py-3.5">
-              <dt className="text-[13px] text-dim">{t("Rozměry", "Rozmery")}</dt>
-              <dd className="mt-0.5 font-semibold tabular-nums text-ink">{dims || t("Probereme společně", "Prejdeme spoločne")}</dd>
-            </div>
-            <div className="border-b border-line py-3.5">
-              <dt className="text-[13px] text-dim">{t("Místo", "Miesto")}</dt>
-              <dd className="mt-0.5 font-semibold text-ink">{q.misto || t("Zatím neuvedeno", "Zatiaľ neuvedené")}</dd>
-            </div>
-            <div className="border-b border-line py-3.5">
-              <dt className="text-[13px] text-dim">{t("Vybavení", "Vybavenie")}</dt>
-              <dd className="mt-0.5 font-semibold text-ink">{q.vybaveni.join(", ") || t("Upřesníme při konzultaci", "Upresníme pri konzultácii")}</dd>
-            </div>
+            {(tent
+              ? [
+                  [t("Využití", "Využitie"), hallName],
+                  [t("Rozměr a počet", "Rozmer a počet"), [q.stanRozmer, q.stanPocet && `${q.stanPocet} ${t("ks", "ks")}`].filter(Boolean).join(", ")],
+                  [t("Konstrukce", "Konštrukcia"), q.stanKonstrukce],
+                  [t("Místo dodání", "Miesto dodania"), q.misto || t("Zatím neuvedeno", "Zatiaľ neuvedené")],
+                  [t("Příslušenství", "Príslušenstvo"), q.vybaveni.join(", ") || t("Upřesníme při konzultaci", "Upresníme pri konzultácii")],
+                ]
+              : [
+                  [t("Využití", "Využitie"), hallName],
+                  [t("Rozměry", "Rozmery"), dims || t("Probereme společně", "Prejdeme spoločne")],
+                  [t("Místo", "Miesto"), q.misto || t("Zatím neuvedeno", "Zatiaľ neuvedené")],
+                  ...(advice ? [] : [[t("Vybavení", "Vybavenie"), q.vybaveni.join(", ") || t("Upřesníme při konzultaci", "Upresníme pri konzultácii")]]),
+                ]
+            ).map(([k, v]) => (
+              <div key={k} className="border-b border-line py-3.5">
+                <dt className="text-[13px] text-dim">{k}</dt>
+                <dd className="mt-0.5 font-semibold tabular-nums text-ink">{v}</dd>
+              </div>
+            ))}
           </dl>
-          {plocha ? (
+          {tent ? null : plocha ? (
             <>
               <p className="mt-6 font-display text-[49px] leading-[0.9] tabular-nums text-brand">
                 {plocha.toLocaleString(locales[lang])} <span className="text-[24px]">m²</span>
@@ -441,7 +589,7 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
               <p className="mt-2 text-[13px] text-dim">{t("Orientační půdorysná plocha", "Orientačná pôdorysná plocha")}</p>
             </>
           ) : (
-            <p className="mt-6 text-[14px] text-dim">{t("Plocha se spočítá po zadání šířky a délky.", "Plocha sa vypočíta po zadaní šírky a dĺžky.")}</p>
+            <p className="mt-6 text-[14px] text-dim">{t("Plocha se spočítá po zadání šířky a délky.", "Plocha sa vypočíta po zadaní šírky a dĺžky.")}</p>
           )}
 
           <div className="mt-10 border-t border-line pt-6">

@@ -15,6 +15,11 @@ export type QuoteInput = {
   telefon: string;
   zprava: string;
   realizace: string;
+  // Nůžkové stany a „Potřebuji poradit“ mají vlastní druhý krok (klient 9. 12. 2026).
+  stanRozmer: string;
+  stanPocet: string;
+  stanKonstrukce: string;
+  popis: string;
   web: string; // past na roboty, člověk pole nevidí
 };
 
@@ -67,6 +72,13 @@ export const quoteOptions = (lang: Lang) => {
       ["Vrata", "Personální dveře", "Okna a prosvětlení", "Osvětlení", "Větrání", "Vytápění", "Okapy"],
       ["Brány", "Dvere pre personál", "Okná a presvetlenie", "Osvetlenie", "Vetranie", "Vykurovanie", "Odkvapy"],
     ),
+    // Nůžkové stany: rozměry, konstrukce a příslušenství podle nabídky na webu (texty od klienta 2. 12. 2026).
+    tentSizes: ["2 × 2 m", "2 × 3 m", "3 × 3 m", "3 × 4,5 m", "3 × 6 m", "4 × 4 m", "4 × 6 m", "4 × 8 m", "5 × 5 m", "6 × 6 m"],
+    tentFrames: t(["Lehká (profil 45 mm)", "Masivní (profil 57 mm)"], ["Ľahká (profil 45 mm)", "Masívna (profil 57 mm)"]),
+    tentEquipment: t(
+      ["Bočnice", "Polobočnice", "Bočnice s okny nebo dveřmi", "Reklamní potisk", "Okapy", "Zátěže a kotvení"],
+      ["Bočnice", "Polobočnice", "Bočnice s oknami alebo dverami", "Reklamná potlač", "Odkvapy", "Záťaže a kotvenie"],
+    ),
     times: t(
       ["Zatím bez konkrétního termínu", "Co nejdříve", "V následujících 3 měsících", "V následujících 6 měsících", "Později, nyní plánuji"],
       ["Zatiaľ bez konkrétneho termínu", "Čo najskôr", "V nasledujúcich 3 mesiacoch", "V nasledujúcich 6 mesiacoch", "Neskôr, teraz plánujem"],
@@ -91,17 +103,27 @@ export const emptyQuote = (lang: Lang): QuoteInput => {
     telefon: "",
     zprava: "",
     realizace: "",
+    stanRozmer: o.claddingAdvice,
+    stanPocet: "",
+    stanKonstrukce: o.claddingAdvice,
+    popis: "",
     web: "",
   };
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export function validateContact(q: Pick<QuoteInput, "jmeno" | "email" | "telefon">, lang: Lang) {
+// Poptávka chce e-mail i telefon (klient 9. 12. 2026). „Zavolejte mi“ posílá jen jméno a telefon, proto both = false.
+export function validateContact(q: Pick<QuoteInput, "jmeno" | "email" | "telefon">, lang: Lang, both = true) {
   const t = pick(lang);
-  const errors: Partial<Record<"jmeno" | "kontakt" | "email", string>> = {};
-  if (q.jmeno.trim().length < 2) errors.jmeno = t("Vyplňte prosím jméno a příjmení.", "Vyplňte, prosím, meno a priezvisko.");
-  if (!q.email.trim() && !q.telefon.trim()) errors.kontakt = t("Vyplňte e-mail nebo telefon, ať se vám můžeme ozvat.", "Vyplňte e-mail alebo telefón, aby sme sa vám mohli ozvať.");
+  const errors: Partial<Record<"jmeno" | "kontakt" | "email" | "telefon", string>> = {};
+  if (q.jmeno.trim().length < 2) errors.jmeno = t("Vyplňte prosím jméno a příjmení.", "Vyplňte, prosím, meno a priezvisko.");
+  if (both) {
+    if (!q.email.trim()) errors.email = t("Vyplňte prosím e-mail.", "Vyplňte, prosím, e-mail.");
+    if (!q.telefon.trim()) errors.telefon = t("Vyplňte prosím telefon.", "Vyplňte, prosím, telefón.");
+  } else if (!q.email.trim() && !q.telefon.trim()) {
+    errors.kontakt = t("Vyplňte e-mail nebo telefon, ať se vám můžeme ozvat.", "Vyplňte e-mail alebo telefón, aby sme sa vám mohli ozvať.");
+  }
   if (q.email.trim() && !EMAIL.test(q.email.trim())) errors.email = t("E-mail nemá správný tvar.", "E-mail nemá správny tvar.");
   return errors;
 }

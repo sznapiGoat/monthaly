@@ -47,7 +47,7 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
     <>
       <section className="bg-mist">
         <div className={`${container} pt-8`}>
-          <Breadcrumbs lang={lang} items={[{ href: "/haly", label: t("Naše haly", "Naše haly") }, { label: hall.name }]} />
+          <Breadcrumbs lang={lang} items={[{ href: "/haly", label: t("Montované haly", "Montované haly") }, { label: hall.name }]} />
         </div>
         <div className={`${container} grid gap-10 pb-14 pt-10 md:pb-20 lg:grid-cols-12 lg:items-center lg:gap-14 lg:pt-14`}>
           <div className="lg:col-span-5">
@@ -178,6 +178,20 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
               "Fotografie z ponuky MontHaly. Konkrétne prevedenie sa riadi návrhom a ponukou.",
             )}
           </p>
+          {/* Pod fotkami přínosy a vybavení, jako na původním webu (klient 9. 12. 2026). */}
+          {hall.points && (
+            <div className="mt-14">
+              <dl className={`grid gap-x-10 gap-y-8 sm:grid-cols-2 ${hall.points.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+                {hall.points.map((p) => (
+                  <div key={p.title} className="border-t-[3px] border-azure pt-5">
+                    <dt className="text-[17px] font-bold text-ink">{p.title}</dt>
+                    <dd className="mt-2 text-[15px] leading-relaxed text-dim">{p.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              {hall.pointsNote && <p className="mt-8 text-[17px] font-semibold text-ink">{hall.pointsNote}</p>}
+            </div>
+          )}
         </div>
       </section>
 
@@ -227,7 +241,7 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
             </Link>
           </div>
           <div className="lg:col-span-7">
-            <Faq items={[0, 3, 6].map((i) => faq[i])} />
+            <Faq items={[0, 2, 5].map((i) => faq[i])} />
           </div>
         </div>
       </section>

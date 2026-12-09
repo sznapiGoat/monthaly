@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { localize, pick, type Lang } from "@/lib/i18n";
 import { Sheet } from "./Sheet";
 
-// 3D model ocelové konstrukce kreslený do canvasu (bez knihoven): rámy po 5 m, vaznice, ztužidla.
+// 3D model ocelové konstrukce kreslený do canvasu (bez knihoven): rámy po 5 m, čelní sloupy, vaznice, ztužidla.
 // Rozměry z posuvníků jdou do poptávky. Orientační model, ne statický návrh.
 type Dims = { w: number; l: number; h: number };
 type V3 = [number, number, number];
@@ -44,6 +44,18 @@ function segments({ w, l, h }: Dims) {
     );
   }
   const zl = z0 + bays * 5;
+  // Čelní sloupy v obou štítech, rozteč nejvýš 5 m rovnoměrně přes šířku (u 20 m po 5 m), až pod střešní vazník.
+  const gaps = Math.ceil(w / 5);
+  for (let k = 1; k < gaps; k++) {
+    const xi = -x + (k * w) / gaps;
+    const top = h + (x - Math.abs(xi)) * PITCH;
+    for (const z of [z0, zl]) {
+      frame.push([
+        [xi, 0, z],
+        [xi, top, z],
+      ]);
+    }
+  }
   for (const [a, b] of [
     [
       [-x, h],

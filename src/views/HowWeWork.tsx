@@ -34,13 +34,13 @@ export function HowWeWork({ lang }: { lang: Lang }) {
     [
       { k: "Účel haly", v: "Co v ní bude a jak se bude prostor používat. Podle toho volíme konstrukci a opláštění." },
       { k: "Přibližná velikost", v: "Orientační rozměry, nebo jen co se má dovnitř vejít. S přesnými rozměry pomůžeme." },
-      { k: "Obec, kde má hala stát", v: "Místo ovlivňuje zatížení sněhem a větrem, kotvení i dopravu." },
+      { k: "Adresa, kde má hala stát", v: "Místo ovlivňuje zatížení sněhem a větrem, kotvení i dopravu." },
       { k: "Fotky nebo nákres pozemku", v: "Pomohou s přístupem techniky, podkladem a umístěním vjezdů." },
     ],
     [
       { k: "Účel haly", v: "Čo v nej bude a ako sa bude priestor používať. Podľa toho volíme konštrukciu a opláštenie." },
       { k: "Približná veľkosť", v: "Orientačné rozmery, alebo len čo sa má dovnútra zmestiť. S presnými rozmermi pomôžeme." },
-      { k: "Obec, kde má hala stáť", v: "Miesto ovplyvňuje zaťaženie snehom a vetrom, kotvenie aj dopravu." },
+      { k: "Adresa, kde má hala stáť", v: "Miesto ovplyvňuje zaťaženie snehom a vetrom, kotvenie aj dopravu." },
       { k: "Fotky alebo nákres pozemku", v: "Pomôžu s prístupom techniky, podkladom a umiestnením vjazdov." },
     ],
   );

@@ -18,7 +18,7 @@ export function NotFound({ lang }: { lang: Lang }) {
       </p>
       <div className="mt-10 flex flex-col gap-3 sm:flex-row">
         <Link href={localize(lang, "/haly")} className={btn.dark}>
-          {t("Naše haly", "Naše haly")}
+          {t("Montované haly", "Montované haly")}
         </Link>
         <Link href={localize(lang, "/realizace")} className={btn.ghost}>
           {t("Realizace", "Realizácie")}
