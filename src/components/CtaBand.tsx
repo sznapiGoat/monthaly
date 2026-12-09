@@ -28,7 +28,7 @@ export function CtaBand({
           <p className="max-w-md text-[17px] leading-relaxed text-night/90">{text}</p>
           <div className="mt-8 flex flex-col items-start gap-2">
             <Link href={localize(lang, "/poptavka")} className={`${btn.dark} whitespace-nowrap`}>
-              {t("Nezávazná poptávka", "Nezáväzný dopyt")}
+              {t("Poptat halu", "Dopytovať halu")}
             </Link>
             <a href={`tel:${company.phone}`} className="py-2 text-[16px] font-semibold tabular-nums text-night/85 hover:text-night">
               {t("nebo volejte", "alebo volajte")} {company.phoneIntl}

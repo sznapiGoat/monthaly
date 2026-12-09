@@ -40,7 +40,7 @@ export function MobileCta({ lang }: { lang: Lang }) {
       >
         <div className="flex gap-3">
           <Link href={quote} className={`${btn.primary} flex-1 whitespace-nowrap py-3 max-[359px]:px-3 max-[359px]:text-[14px]`}>
-            {t("Nezávazná poptávka", "Nezáväzný dopyt")}
+            {t("Poptat halu", "Dopytovať halu")}
           </Link>
           <a href={`tel:${company.phone}`} className={`${btn.ghost} whitespace-nowrap py-3 max-[359px]:px-3 max-[359px]:text-[14px]`}>
             {t("Zavolat", "Zavolať")}

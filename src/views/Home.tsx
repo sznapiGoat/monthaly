@@ -174,7 +174,7 @@ export function Home({ lang }: { lang: Lang }) {
                 )}
               </p>
               <Link href={l("/poptavka")} className={`${btn.primary} mt-10`}>
-                {t("Nezávazná poptávka", "Nezáväzný dopyt")}
+                {t("Poptat halu", "Dopytovať halu")}
               </Link>
             </div>
           </div>
@@ -289,8 +289,8 @@ export function Home({ lang }: { lang: Lang }) {
             <h2 className="font-display text-[40px] leading-[0.95] sm:text-[51px]">{t("Vyzkoušejte rozměry haly.", "Vyskúšajte rozmery haly.")}</h2>
             <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-white/75">
               {t(
-                "Nastavte šířku, délku a výšku. Rozměry se přenesou do poptávky a kalkulaci pošleme do několika dnů.",
-                "Nastavte šírku, dĺžku a výšku. Rozmery sa prenesú do dopytu a kalkuláciu pošleme do niekoľkých dní.",
+                "Nastavte šířku, délku a výšku. Rozměry se přenesou do poptávky a nabídku pošleme do několika dnů.",
+                "Nastavte šírku, dĺžku a výšku. Rozmery sa prenesú do dopytu a ponuku pošleme do niekoľkých dní.",
               )}
             </p>
           </div>

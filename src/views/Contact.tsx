@@ -110,12 +110,12 @@ export function Contact({ lang }: { lang: Lang }) {
               <h2 className="font-display text-[33px] leading-[1.12] text-ink">{t("Poptávka ve třech krocích.", "Dopyt v troch krokoch.")}</h2>
               <p className="mt-4 text-[17px] leading-relaxed text-dim">
                 {t(
-                  "Poptávka vás provede třemi kroky: využití, orientační rozměry a kontakt. Na jejím základě připravíme kalkulaci.",
-                  "Dopyt vás prevedie tromi krokmi: využitie, orientačné rozmery a kontakt. Na jeho základe pripravíme kalkuláciu.",
+                  "Poptávka vás provede třemi kroky: využití, orientační rozměry a kontakt. Na jejím základě připravíme nabídku.",
+                  "Dopyt vás prevedie tromi krokmi: využitie, orientačné rozmery a kontakt. Na jeho základe pripravíme ponuku.",
                 )}
               </p>
               <Link href={l("/poptavka")} className={`${btn.primary} mt-8`}>
-                {t("Nezávazná poptávka", "Nezáväzný dopyt")}
+                {t("Poptat halu", "Dopytovať halu")}
               </Link>
             </div>
           </div>

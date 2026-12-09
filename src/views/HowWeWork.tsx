@@ -137,7 +137,7 @@ export function HowWeWork({ lang }: { lang: Lang }) {
               )}
             </p>
             <Link href={l("/poptavka")} className={`${btn.primary} mt-8`}>
-              {t("Nezávazná poptávka", "Nezáväzný dopyt")}
+              {t("Poptat halu", "Dopytovať halu")}
             </Link>
           </div>
           <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-7">

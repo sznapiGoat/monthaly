@@ -11,8 +11,8 @@ export const quoteMeta = (lang: Lang): Metadata => {
   return {
     title: t("Nezávazná poptávka montované haly", "Nezáväzný dopyt na montovanú halu"),
     description: t(
-      "Popište svůj záměr ve třech krocích: využití, orientační rozměry a kontakt. Přesnou kalkulaci pošleme do několika dnů podle složitosti haly.",
-      "Opíšte svoj zámer v troch krokoch: využitie, orientačné rozmery a kontakt. Presnú kalkuláciu pošleme do niekoľkých dní podľa zložitosti haly.",
+      "Popište svůj záměr ve třech krocích: využití, orientační rozměry a kontakt. Nabídku pošleme do několika dnů podle složitosti haly.",
+      "Opíšte svoj zámer v troch krokoch: využitie, orientačné rozmery a kontakt. Ponuku pošleme do niekoľkých dní podľa zložitosti haly.",
     ),
     alternates: alternates(lang, "/poptavka"),
   };

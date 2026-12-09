@@ -331,7 +331,7 @@ export function Model3D({ lang }: { lang: Lang }) {
             </div>
             <Link
               href={href}
-              className="inline-flex items-center gap-2 rounded-md bg-azure px-4 py-2.5 text-[14px] font-semibold text-night transition-colors hover:bg-azure-soft"
+              className="inline-flex items-center gap-2 rounded-md bg-royal px-4 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-royal-dark"
             >
               {t("Poptat tuto halu", "Dopytovať túto halu")} →
             </Link>
