@@ -1,6 +1,5 @@
-import Link from "next/link";
 import type { testimonials } from "@/lib/data";
-import { localize, pick, type Lang } from "@/lib/i18n";
+import { pick, type Lang } from "@/lib/i18n";
 import { container } from "@/lib/ui";
 
 type Item = (typeof testimonials)[number];
@@ -12,14 +11,6 @@ export function Testimonials({ lang, items, title }: { lang: Lang; items: Item[]
   const who = (i: Item) => (
     <span className="block text-[14px] not-italic text-dim">
       <span className="font-semibold text-ink">{i.name}</span>, {i.company}
-      {i.slug && (
-        <>
-          {" · "}
-          <Link href={localize(lang, `/realizace/${i.slug}`)} className="font-semibold text-link underline decoration-link/30 underline-offset-4 hover:decoration-link">
-            {t("realizace", "realizácia")}
-          </Link>
-        </>
-      )}
     </span>
   );
 

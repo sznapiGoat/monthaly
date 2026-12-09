@@ -71,14 +71,14 @@ export type Hall = {
   offer?: { title: string; items: { k: string; v: string }[] }[];
 };
 
-// Technické provedení montovaných hal. Zdroj: stránky typů hal na nelpet.cz (2020-2025), před spuštěním potvrdit u klienta.
+// Technické provedení montovaných hal. Texty od klienta (e-mail 10. 12. 2026).
 export const hallSpecs: { k: string; v: string }[] = [
-  { k: "Rozměry", v: "Šířka až 60 m podle potřeby, délka bez omezení v modulech po 5 m." },
-  { k: "Konstrukce", v: "Hliníkové slitiny 6005 AT6, 6061 T6 a 6082 T6, nebo žárově zinkovaná ocel S235JR a S355JR." },
+  { k: "Rozměry", v: "Šířka až 60 m podle potřeby, délka bez omezení v modulech nejčastěji po 5 m (modul lze podle statického posouzení zkrátit, případně výjimečně prodloužit)." },
+  { k: "Konstrukce", v: "Hliníkové slitiny 6005 A T6, 6061 T6 a 6082 T6, nebo žárově zinkovaná ocel S235JR a S355J2." },
   { k: "Opláštění", v: "Technická plachta PES s PVC 650 nebo 900 g/m², thermo plachta, trapézový plech, nebo sendvičové panely PIR." },
-  { k: "Plachta", v: "Nepromokavá, propouští denní světlo, odolná vůči UV záření, teplotní stálost −30 až +70 °C, obtížně zápalná podle DIN 4102 B1." },
-  { k: "Výpočet", v: "Konstrukce podle EN 13782, zatížení sněhem podle EN 1991-1-3 a větrem podle EN 1991-1-4 pro místo stavby." },
-  { k: "Vybavení", v: "Vrata posuvná, křídlová i sekční, dveře včetně protipožárních, okna, větrání, antikondenzační membrány, elektroinstalace a topení." },
+  { k: "Plachta", v: "Nepromokavá, v provedení průsvitném, neprůsvitném, transparentním nebo thermo (dvojitá nafukovací plachta). Většina provedení je odolná vůči UV záření, teplotní stálost −30 až +70 °C. Třída reakce na oheň B‑s2,d0 podle ČSN EN 13501-1 (odpovídá třídě obtížně zápalných materiálů DIN 4102 B1)." },
+  { k: "Výpočet a normy", v: "Konstrukce navrhujeme podle EN 13782 (dočasné stavby) i Eurokódů EN 1990, EN 1993 a EN 1999 (trvalé stavby) na plné zatížení sněhem (EN 1991-1-3) a větrem (EN 1991-1-4) přesně pro místo stavby. Výroba nosných prvků splňuje normu EN 1090 (až do třídy provedení EXC3)." },
+  { k: "Vybavení", v: "Vrata posuvná, křídlová i elektrická sekční, dveře, okna, větrání, okapy, antikondenzační membrány, elektroinstalace a topení." },
 ];
 
 const hallList: Hall[] = [
@@ -93,7 +93,7 @@ const hallList: Hall[] = [
     features: [
       { title: "Vrata podle manipulační techniky", text: "Poloha a rozměry vrat se odvíjejí od vaší manipulační techniky a provozu." },
       { title: "Opláštění podle zboží", text: "Plachta, plech nebo zateplené opláštění podle požadavků skladovaného zboží." },
-      { title: "Možnost rozšíření", text: "Při návrhu můžeme počítat s budoucím prodloužením modulové konstrukce." },
+      { title: "Možnost rozšíření", text: "Modulová hliníková konstrukce umožňuje halu kdykoliv prodloužit, zkrátit, přemístit na jiné místo, nebo dokoupením dílů rozdělit na více samostatných hal." },
     ],
     points: [
       { title: "Blesková realizace", text: "Vaše hala stojí v řádu dnů díky efektivnímu systému montáže." },
@@ -1240,7 +1240,7 @@ export const faq = [
   },
   {
     q: "Musím znát rozměry haly předem?",
-    a: "Ano, pro přípravu přesné cenové nabídky a návrhu konstrukce je dobré znát požadované rozměry haly předem. Potřebujeme vědět alespoň základní parametry (šířku, délku a boční výšku) a účel využití. Díky modulárnímu systému lze však halu v budoucnu snadno prodloužit, zkrátit nebo přemístit.",
+    a: "Přesný projekt mít nemusíte, pro přípravu konkrétní cenové nabídky ale potřebujeme znát alespoň přibližné rozměry (šířku, délku a boční výšku) a účel využití. Pokud si nejste jistí, pomůžeme vám je společně doladit podle toho, co budete v hale skladovat nebo jakou technikou do ní budete vjíždět. Díky modulárnímu systému navíc halu v budoucnu snadno prodloužíte, zkrátíte nebo přemístíte.",
   },
   {
     q: "Co musí být připravené na pozemku před montáží?",
@@ -1267,19 +1267,23 @@ export const faq = [
     a: "Halu dodáme včetně kompletního příslušenství na míru vašemu provozu. Nabízíme posuvná i elektrická sekční vrata, únikové dveře, okna, boční světlíky, transparentní bočnice, děrovanou PVC síťovinu (PVC mesh) na bočnice, LED osvětlení, antikondenzační membránu, okapy, přístřešky, propojovací tunely i reklamní potisk plachty.",
   },
   {
+    q: "Jaký je rozdíl mezi naší halou a levnými halami z e-shopů?",
+    a: "Levné haly z e-shopů tvoří tenkostěnné trubky bez možnosti pevného vypnutí plachty. V zimě u nich proto hrozí zřícení pod tíhou sněhu nebo poškození větrem.\n\nZásadní problém je také v legislativě. Prodejci k těmto halám nedodávají statický výpočet pro danou lokalitu a nemají oprávnění k provádění staveb. Při stavbě bez povolení a statiky riskujete pokuty od stavebního úřadu a pojišťovna vám při škodě odmítne vyplatit plnění.\n\nPřed nákupem si proto vždy vyžádejte:",
+    list: ["Statický posudek na sníh a vítr pro váš pozemek.", "Certifikaci výroby konstrukce podle normy EN 1090.", "Montáž firmou s oprávněním k provádění staveb."],
+  },
+  {
     q: "Kolik montovaná hala stojí?",
     a: "Cena závisí na rozměrech, místě stavby, zatížení, konstrukci, opláštění a vybavení. Pro konkrétní nabídku stačí začít účelem, přibližnou velikostí a adresou, kde má hala stát.",
   },
 ];
 
 // Hodnocení zákazníků z webu nelpet.cz, doslovné úryvky bez názvu původní firmy ([…] = vynechaný text).
-// Citace zůstávají česky i na slovenské verzi, jsou to slova zákazníků. `slug` = související realizace.
-export const testimonials: { text: string; name: string; company: string; slug?: string; topic: "haly" | "stany" }[] = [
+// Citace zůstávají česky i na slovenské verzi, jsou to slova zákazníků. Bez odkazu na konkrétní realizaci, ať není vidět, kdo kterou halu objednal.
+export const testimonials: { text: string; name: string; company: string; topic: "haly" | "stany" }[] = [
   {
     text: "Byli jsme příjemně překvapeni, jak kvalitou materiálů, ze kterých je hala vyrobena, tak i profesionálním přístupem pracovníků při montáži haly. A nemohu pominout ani rychlost montáže této haly, která byla postavena za dva dny.",
     name: "Martin Mičánek",
     company: "oblastní ředitel, OMA CZ, a.s.",
-    slug: "skladova-hala-cerna-hora",
     topic: "haly",
   },
   {
@@ -1298,7 +1302,6 @@ export const testimonials: { text: string; name: string; company: string; slug?:
     text: "Konstruktivní jednání […], kvalitní konstrukce, profesionální a rychlé provedení stavby hangáru pro dvě letadla.",
     name: "Roman Šindelář",
     company: "Swissgreen a.s.",
-    slug: "letecky-hangar-vyskov",
     topic: "haly",
   },
   {

@@ -1,6 +1,8 @@
 export const company = {
   name: "MontHaly s.r.o.",
   country: "Česká republika",
+  // Sídlo jen do patičky (klient 10. 12. 2026). Není to provozovna, nikde ho neukazovat jako místo, kam přijít.
+  address: "Pavlovská 517/21, 623 00 Brno",
   ico: "24015903",
   dic: "CZ24015903",
   register: "Krajský soud v Brně, oddíl C, vložka 148626",

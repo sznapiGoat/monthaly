@@ -1,4 +1,5 @@
-type Item = { q: string; a: string };
+/** Odpověď: odstavce oddělené prázdným řádkem, `list` = odrážky za posledním odstavcem. */
+type Item = { q: string; a: string; list?: string[] };
 
 export function Faq({ items }: { items: Item[] }) {
   const jsonLd = {
@@ -7,7 +8,7 @@ export function Faq({ items }: { items: Item[] }) {
     mainEntity: items.map((f) => ({
       "@type": "Question",
       name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
+      acceptedAnswer: { "@type": "Answer", text: [f.a, ...(f.list ?? [])].join("\n") },
     })),
   };
 
@@ -22,7 +23,18 @@ export function Faq({ items }: { items: Item[] }) {
               className="relative mt-1.5 block h-3.5 w-3.5 shrink-0 before:absolute before:left-0 before:top-1/2 before:h-[2px] before:w-full before:-translate-y-1/2 before:bg-current after:absolute after:left-1/2 after:top-0 after:h-full after:w-[2px] after:-translate-x-1/2 after:bg-current after:transition-transform group-open:after:scale-y-0"
             />
           </summary>
-          <p className="max-w-2xl pb-6 pr-10 text-[16px] leading-relaxed text-dim">{f.a}</p>
+          <div className="max-w-2xl space-y-3 pb-6 pr-10 text-[16px] leading-relaxed text-dim">
+            {f.a.split("\n\n").map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            {f.list && (
+              <ul className="list-disc space-y-1 pl-5 marker:text-azure">
+                {f.list.map((li) => (
+                  <li key={li}>{li}</li>
+                ))}
+              </ul>
+            )}
+          </div>
         </details>
       ))}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

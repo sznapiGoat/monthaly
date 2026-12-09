@@ -26,7 +26,7 @@ export function Footer({ lang }: { lang: Lang }) {
           <address className="mt-6 text-[14px] not-italic leading-relaxed text-white/60">
             {company.name}
             <br />
-            Brno
+            {t("Sídlo", "Sídlo")}: {company.address}
             <br />
             {t("IČ", "IČO")} {company.ico} · DIČ {company.dic}
           </address>

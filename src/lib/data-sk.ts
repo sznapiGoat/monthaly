@@ -22,7 +22,7 @@ export const skHalls: Record<string, HallText> = {
     features: [
       { title: "Brány podľa manipulačnej techniky", text: "Poloha a rozmery brán vychádzajú z vašej manipulačnej techniky a prevádzky." },
       { title: "Opláštenie podľa tovaru", text: "Plachta, plech alebo zateplené opláštenie podľa požiadaviek skladovaného tovaru." },
-      { title: "Možnosť rozšírenia", text: "Pri návrhu môžeme počítať s budúcim predĺžením modulovej konštrukcie." },
+      { title: "Možnosť rozšírenia", text: "Modulová hliníková konštrukcia umožňuje halu kedykoľvek predĺžiť, skrátiť, premiestniť na iné miesto alebo dokúpením dielov rozdeliť na viac samostatných hál." },
     ],
     points: [
       { title: "Blesková realizácia", text: "Vaša hala stojí v priebehu dní vďaka efektívnemu systému montáže." },
@@ -258,12 +258,12 @@ export const skHalls: Record<string, HallText> = {
 };
 
 export const skHallSpecs: { k: string; v: string }[] = [
-  { k: "Rozmery", v: "Šírka až 60 m podľa potreby, dĺžka bez obmedzenia v moduloch po 5 m." },
-  { k: "Konštrukcia", v: "Hliníkové zliatiny 6005 AT6, 6061 T6 a 6082 T6, alebo žiarovo zinkovaná oceľ S235JR a S355JR." },
+  { k: "Rozmery", v: "Šírka až 60 m podľa potreby, dĺžka bez obmedzenia v moduloch najčastejšie po 5 m (modul možno podľa statického posúdenia skrátiť, prípadne výnimočne predĺžiť)." },
+  { k: "Konštrukcia", v: "Hliníkové zliatiny 6005 A T6, 6061 T6 a 6082 T6, alebo žiarovo zinkovaná oceľ S235JR a S355J2." },
   { k: "Opláštenie", v: "Technická plachta PES s PVC 650 alebo 900 g/m², termo plachta, trapézový plech, alebo sendvičové panely PIR." },
-  { k: "Plachta", v: "Nepremokavá, prepúšťa denné svetlo, odolná voči UV žiareniu, teplotná stálosť −30 až +70 °C, ťažko zápalná podľa DIN 4102 B1." },
-  { k: "Výpočet", v: "Konštrukcia podľa EN 13782, zaťaženie snehom podľa EN 1991-1-3 a vetrom podľa EN 1991-1-4 pre miesto stavby." },
-  { k: "Vybavenie", v: "Brány posuvné, krídlové aj sekcionálne, dvere vrátane protipožiarnych, okná, vetranie, antikondenzačné membrány, elektroinštalácia a vykurovanie." },
+  { k: "Plachta", v: "Nepremokavá, v prevedení priesvitnom, nepriesvitnom, transparentnom alebo termo (dvojitá nafukovacia plachta). Väčšina prevedení je odolná voči UV žiareniu, teplotná stálosť −30 až +70 °C. Trieda reakcie na oheň B‑s2,d0 podľa STN EN 13501-1 (zodpovedá triede ťažko zápalných materiálov DIN 4102 B1)." },
+  { k: "Výpočet a normy", v: "Konštrukcie navrhujeme podľa EN 13782 (dočasné stavby) aj Eurokódov EN 1990, EN 1993 a EN 1999 (trvalé stavby) na plné zaťaženie snehom (EN 1991-1-3) a vetrom (EN 1991-1-4) presne pre miesto stavby. Výroba nosných prvkov spĺňa normu EN 1090 (až do triedy vyhotovenia EXC3)." },
+  { k: "Vybavenie", v: "Brány posuvné, krídlové aj elektrické sekcionálne, dvere, okná, vetranie, odkvapy, antikondenzačné membrány, elektroinštalácia a vykurovanie." },
 ];
 
 export const skRealizationCategories: Record<RealizationCategory, string> = {
@@ -601,7 +601,7 @@ export const skFaq = [
   },
   {
     q: "Musím poznať rozmery haly vopred?",
-    a: "Áno, na prípravu presnej cenovej ponuky a návrhu konštrukcie je dobré poznať požadované rozmery haly vopred. Potrebujeme vedieť aspoň základné parametre (šírku, dĺžku a bočnú výšku) a účel využitia. Vďaka modulárnemu systému je však možné halu v budúcnosti jednoducho predĺžiť, skrátiť alebo premiestniť.",
+    a: "Presný projekt mať nemusíte, na prípravu konkrétnej cenovej ponuky však potrebujeme poznať aspoň približné rozmery (šírku, dĺžku a bočnú výšku) a účel využitia. Ak si nie ste istí, pomôžeme vám ich spoločne doladiť podľa toho, čo budete v hale skladovať alebo akou technikou do nej budete vchádzať. Vďaka modulárnemu systému navyše halu v budúcnosti jednoducho predĺžite, skrátite alebo premiestnite.",
   },
   {
     q: "Čo musí byť pripravené na pozemku pred montážou?",
@@ -626,6 +626,11 @@ export const skFaq = [
   {
     q: "Aké doplnkové vybavenie je možné do haly objednať?",
     a: "Halu dodáme vrátane kompletného príslušenstva na mieru vašej prevádzke. Ponúkame posuvné aj elektrické sekcionálne brány, únikové dvere, okná, bočné svetlíky, transparentné bočnice, perforovanú PVC sieťovinu (PVC mesh) na bočnice, LED osvetlenie, antikondenzačnú membránu, odkvapy, prístrešky, prepojovacie tunely aj reklamnú potlač plachty.",
+  },
+  {
+    q: "Aký je rozdiel medzi našou halou a lacnými halami z e-shopov?",
+    a: "Lacné haly z e-shopov tvoria tenkostenné rúrky bez možnosti pevného vypnutia plachty. V zime pri nich preto hrozí zrútenie pod ťarchou snehu alebo poškodenie vetrom.\n\nZásadný problém je aj v legislatíve. Predajcovia k týmto halám nedodávajú statický výpočet pre danú lokalitu a nemajú oprávnenie na uskutočňovanie stavieb. Pri stavbe bez povolenia a statiky riskujete pokuty od stavebného úradu a poisťovňa vám pri škode odmietne vyplatiť plnenie.\n\nPred kúpou si preto vždy vyžiadajte:",
+    list: ["Statický posudok na sneh a vietor pre váš pozemok.", "Certifikáciu výroby konštrukcie podľa normy EN 1090.", "Montáž firmou s oprávnením na uskutočňovanie stavieb."],
   },
   {
     q: "Koľko stojí montovaná hala?",

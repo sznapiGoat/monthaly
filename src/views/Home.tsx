@@ -3,10 +3,12 @@ import Link from "next/link";
 import { HallCard, RealizationCard } from "@/components/Cards";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
+import { Testimonials } from "@/components/Testimonials";
 import { HeroFoto } from "@/components/sekce/HeroFoto";
 import { HeroText } from "@/components/sekce/HeroText";
 import { Model3D } from "@/components/sekce/Model3D";
 import { getContent } from "@/lib/content";
+import { testimonials } from "@/lib/data";
 import { areaText, localize, pick, type Lang } from "@/lib/i18n";
 import { btn, container, link } from "@/lib/ui";
 
@@ -81,6 +83,7 @@ export function Home({ lang }: { lang: Lang }) {
     },
   ];
 
+  const homeTestimonials = ["Martin Mičánek", "Petr Hronek", "Roman Šindelář", "Jiří Hebelka"];
   const featured = ["skladova-hala-lhotka-nad-becvou", "sportovni-hala-brno", "jezdecka-hala-lojovice"].map((s) => getRealization(s)!);
   // Pod třemi hlavními jen výběr, celý seznam je na stránce Realizace.
   const rest = realizations.filter((r) => !featured.some((f) => f.slug === r.slug)).slice(0, 8);
@@ -254,6 +257,9 @@ export function Home({ lang }: { lang: Lang }) {
           </ul>
         </div>
       </section>
+
+      {/* Hodnocení zákazníků ze starého webu NELPET pod realizacemi (klient 10. 12. 2026). */}
+      <Testimonials lang={lang} items={homeTestimonials.map((name) => testimonials.find((x) => x.name === name)!)} />
 
       {/* Postup */}
       <section className="bg-mist py-20 md:py-28">
