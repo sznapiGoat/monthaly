@@ -6,13 +6,11 @@ import { pick, type Lang } from "@/lib/i18n";
 
 // Hero ze skutečné realizace, bez pohybu pozadí (bratr pana Chalupky 9. 12. 2026: 3D hala uprostřed pole
 // nevypadá jako jejich stavby a otáčení ruší). Cíl je krátké video z montáže od klienta. Do rozhodnutí návrhy
-// k porovnání na náhledu: výchozí Lhotka, ?hero=kelcany / rokytnice / litvinov / steti, ?hero=video (časosběr montáže ze zálohy nelpet.cz, jen na
+// k porovnání na náhledu: výchozí Lhotka, ?hero=kelcany a ?hero=litvinov, ?hero=video (časosběr montáže ze zálohy nelpet.cz, jen na
 // počítači, na mobilu a při omezení pohybu snímek hotové haly). Po rozhodnutí přepínač a nepoužité soubory pryč.
 const PHOTOS = {
   lhotka: { src: "/foto/lhotka.webp", cs: "Skladová hala v Lhotce nad Bečvou, 15 × 30 × 6 m", sk: "Skladová hala v Lhotke nad Bečvou, 15 × 30 × 6 m" },
-  steti: { src: "/foto/hero/steti.webp", cs: "Skladová hala ve Štětí", sk: "Skladová hala v Štětí" },
   kelcany: { src: "/foto/skladova-hala-kelcany.webp", cs: "Skladová hala v Kelčanech", sk: "Skladová hala v Kelčanoch" },
-  rokytnice: { src: "/foto/zateplena-hala-rokytnice-v-orlickych-horach-1.webp", cs: "Zateplená hala v Rokytnici v Orlických horách", sk: "Zateplená hala v Rokytnici v Orlických horách" },
   litvinov: { src: "/foto/litvinov.webp", cs: "Skladová hala v Litvínově", sk: "Skladová hala v Litvínove" },
   video: { src: "/foto/hero/montaz-hotova.webp", cs: "Časosběr montáže skladové haly", sk: "Časozber montáže skladovej haly" },
 };
@@ -54,8 +52,8 @@ export function HeroFoto({ lang }: { lang: Lang }) {
       <div className="absolute inset-0 -z-10 overflow-hidden bg-night">
         <Image key={photo.src} src={photo.src} alt="" fill preload sizes="100vw" quality={85} className="object-cover" />
         {playVideo && <video ref={video} src={VIDEO} muted playsInline loop autoPlay aria-hidden className="absolute inset-0 h-full w-full object-cover" />}
-        {/* Clona vlevo za textem, na mobilu odspodu. */}
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(22_26_45/0.7)_0%,rgb(22_26_45/0.4)_42%,rgb(22_26_45/0.05)_70%)] max-md:bg-[linear-gradient(180deg,rgb(22_26_45/0.45)_0%,rgb(22_26_45/0.8)_100%)]" />
+        {/* Lehká clona vlevo za textem (čitelnost drží hlavně stín písma), na mobilu odspodu. */}
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(22_26_45/0.5)_0%,rgb(22_26_45/0.2)_40%,rgb(22_26_45/0)_65%)] max-md:bg-[linear-gradient(180deg,rgb(22_26_45/0.45)_0%,rgb(22_26_45/0.8)_100%)]" />
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-night/70 to-transparent" />
       </div>
 
