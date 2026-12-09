@@ -53,12 +53,12 @@ export function HeroFoto({ lang }: { lang: Lang }) {
         <Image key={photo.src} src={photo.src} alt="" fill preload sizes="100vw" quality={85} className="object-cover" />
         {playVideo && <video ref={video} src={VIDEO} muted playsInline loop autoPlay aria-hidden className="absolute inset-0 h-full w-full object-cover" />}
         {/* Lehká clona vlevo za textem (čitelnost drží hlavně stín písma), na mobilu odspodu. */}
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(22_26_45/0.5)_0%,rgb(22_26_45/0.2)_40%,rgb(22_26_45/0)_65%)] max-md:bg-[linear-gradient(180deg,rgb(22_26_45/0.45)_0%,rgb(22_26_45/0.8)_100%)]" />
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-night/70 to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_70%_at_18%_32%,rgb(22_26_45/0.62)_0%,rgb(22_26_45/0.25)_55%,rgb(22_26_45/0)_80%)] max-md:bg-[linear-gradient(180deg,rgb(22_26_45/0.55)_0%,rgb(22_26_45/0.3)_55%,rgb(22_26_45/0.15)_100%)]" />
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-night/45 to-transparent" />
       </div>
 
       {/* Popisek: kde fotka vznikla. U videa pauza (pohyb delší než 5 s). */}
-      <div className="absolute inset-x-0 top-[88px] z-20 md:top-auto md:bottom-[84px]">
+      <div className="absolute inset-x-0 top-[80px] z-20 md:top-auto md:bottom-[84px]">
         <div className="mx-auto flex w-full max-w-[1240px] min-[1800px]:max-w-[1440px] items-center justify-end gap-4 px-5 text-[12px] text-white/75 sm:px-8 md:text-[13px]">
           <span className="max-sm:hidden">{t(photo.cs, photo.sk)}</span>
           {playVideo && (

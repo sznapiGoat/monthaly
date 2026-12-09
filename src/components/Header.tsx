@@ -95,7 +95,7 @@ export function Header({ lang, halls }: { lang: Lang; halls: { slug: string; nam
   return (
     <>
       <header data-dark className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-40 border-b border-white/15 bg-navy`}>
-        <div className={`${container} flex h-[72px] items-center justify-between gap-6`}>
+        <div className={`${container} flex h-16 items-center justify-between gap-6`}>
           <Link
             href={home}
             aria-label={t("MontHaly, úvodní stránka", "MontHaly, úvodná stránka")}
@@ -152,8 +152,10 @@ export function Header({ lang, halls }: { lang: Lang; halls: { slug: string; nam
 
           <div className="hidden items-center gap-6 xl:flex">
             <span aria-hidden className="h-7 w-px bg-white/25" />
-            <a href={`tel:${company.phone}`} className="flex items-center gap-2 text-[16px] font-semibold tabular-nums text-white transition-colors hover:text-azure-soft">
-              <PhoneIcon />
+            <a href={`tel:${company.phone}`} className="group flex items-center gap-2.5 text-[18px] font-bold tabular-nums text-white transition-colors hover:text-azure-soft">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/30 transition-colors group-hover:bg-white/20">
+                <PhoneIcon />
+              </span>
               {company.phoneIntl}
             </a>
             <span aria-hidden className="h-7 w-px bg-white/25" />
@@ -165,9 +167,10 @@ export function Header({ lang, halls }: { lang: Lang; halls: { slug: string; nam
           </div>
 
           <div className="flex items-center gap-1 xl:hidden">
-            <a href={`tel:${company.phone}`} className="flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-[15px] font-semibold tabular-nums text-white max-[359px]:hidden">
+            <a href={`tel:${company.phone}`} className="flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-[16px] font-bold tabular-nums text-white max-[359px]:hidden">
               <PhoneIcon />
-              {company.phoneLabel}
+              <span className="min-[420px]:hidden">{company.phoneLabel}</span>
+              <span className="max-[419px]:hidden">{company.phoneIntl}</span>
             </a>
             <button
               type="button"
@@ -188,7 +191,7 @@ export function Header({ lang, halls }: { lang: Lang; halls: { slug: string; nam
       </header>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[73px] z-30 overflow-y-auto overscroll-contain bg-white xl:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[65px] z-30 overflow-y-auto overscroll-contain bg-white xl:hidden">
           <nav aria-label={t("Mobilní navigace", "Mobilná navigácia")} className={`${container} flex min-h-full flex-col py-6`}>
             <ul className="divide-y divide-line border-y border-line">
               {[{ href: home, label: t("Úvod", "Úvod") }, ...nav].map((item) => {

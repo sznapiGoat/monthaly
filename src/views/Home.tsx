@@ -88,11 +88,11 @@ export function Home({ lang }: { lang: Lang }) {
   return (
     <>
       {/* Hero */}
-      <section id="hero" className="relative isolate overflow-clip bg-night pt-[72px] text-white">
+      <section id="hero" className="relative isolate overflow-clip bg-night pt-16 text-white">
         <HeroFoto lang={lang} />
         <HeroText lang={lang} />
 
-        <div className="border-t border-white/15 bg-night/80">
+        <div className="border-t border-white/15 bg-night/55 backdrop-blur-sm">
           <ul className={`${container} grid text-[14px] sm:grid-cols-3 sm:text-[15px]`}>
             {[
               { href: "#otazky", strong: t("Záruka až 6 let", "Záruka až 6 rokov"), rest: t("u vybraných řešení", "pri vybraných riešeniach") },
@@ -299,7 +299,7 @@ export function Home({ lang }: { lang: Lang }) {
       </section>
 
       {/* FAQ */}
-      <section id="otazky" className="scroll-mt-[72px] py-20 md:py-28">
+      <section id="otazky" className="scroll-mt-16 py-20 md:py-28">
         <div className={container}>
           <div className="mx-auto max-w-3xl">
             <h2 className={h2}>{t("Ještě než začneme.", "Ešte než začneme.")}</h2>

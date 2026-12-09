@@ -14,7 +14,7 @@ export function HeroText({ lang }: { lang: Lang }) {
   ];
 
   return (
-    <div className="mx-auto flex min-h-[calc(100svh-72px-64px)] w-full max-w-[1240px] min-[1800px]:max-w-[1440px] flex-col justify-center px-5 py-16 sm:px-8 md:min-h-[620px] lg:min-h-[680px]">
+    <div className="mx-auto flex min-h-[calc(100svh-64px-64px)] w-full max-w-[1240px] min-[1800px]:max-w-[1440px] flex-col justify-start px-5 pb-16 pt-12 sm:px-8 md:min-h-[620px] md:pt-16 lg:min-h-[680px] lg:pt-20">
       <div className="max-w-[760px] [text-shadow:0_1px_2px_rgb(22_26_45/0.35),0_2px_28px_rgb(22_26_45/0.6)]">
         <h1 className="hero-in font-display text-[42px] leading-[1.04] [text-wrap:wrap] sm:text-[58px] lg:text-[68px]">
           {/* Řádky jako v návrhu klienta, na mobilu volné zalomení. */}

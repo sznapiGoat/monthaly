@@ -151,7 +151,7 @@ export function HowWeWork({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section id="otazky" className="scroll-mt-[72px] py-20 md:py-28">
+      <section id="otazky" className="scroll-mt-16 py-20 md:py-28">
         <div className={`${container} grid gap-12 lg:grid-cols-12`}>
           <div className="lg:col-span-5">
             <h2 className="font-display text-[42px] leading-[0.92] text-ink sm:text-[49px]">{t("Na co se často ptáte", "Na čo sa často pýtate")}</h2>
