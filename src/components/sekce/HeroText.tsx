@@ -18,7 +18,7 @@ export function HeroText({ lang }: { lang: Lang }) {
       <div className="max-w-[760px] [text-shadow:0_1px_2px_rgb(22_26_45/0.35),0_2px_28px_rgb(22_26_45/0.6)]">
         <h1 className="hero-in font-display text-[42px] leading-[1.04] [text-wrap:wrap] sm:text-[58px] lg:text-[68px]">
           {/* Řádky jako v návrhu klienta, na mobilu volné zalomení. */}
-          {(t(["Montované haly", "na míru vašemu", "provozu"], ["Montované haly", "na mieru vašej", "prevádzke"]) as string[]).map((line, i) => (
+          {(t(["Montované haly", "na míru vašim", "potřebám"], ["Montované haly", "na mieru vašim", "potrebám"]) as string[]).map((line, i) => (
             <span key={line} className="sm:block">
               {i > 0 && " "}
               {line}

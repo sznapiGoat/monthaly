@@ -605,7 +605,7 @@ export const skFaq = [
   },
   {
     q: "Čo musí byť pripravené na pozemku pred montážou?",
-    a: "Halu staviame na rovnom a spevnenom povrchu, pričom kotvenie prebieha vždy presne do pripraveného podkladu podľa projektovej dokumentácie haly.",
+    a: "Základom je rovný a spevnený povrch. Spôsob kotvenia vždy závisí od existujúceho podložia, rozmerov haly a veterného či snehového zaťaženia v danej lokalite. Pri menších stavbách často postačí asfalt, zámková dlažba alebo iný zhutnený povrch, pri väčších halách je potrebná príprava podkladu podľa projektovej dokumentácie. Ideálne riešenie pre váš pozemok s vami radi prejdeme.",
   },
   {
     q: "Zabezpečíte technickú a projektovú dokumentáciu so statikou?",
@@ -613,11 +613,11 @@ export const skFaq = [
   },
   {
     q: "Môže byť montovaná hala zateplená?",
-    a: "Áno, ponúkame tri varianty zateplenia podľa požadovanej tepelnej izolácie. Využívame nafukovaciu strechu (dvojplášťové riešenie so systémom neustáleho dotlakovania vzduchu, ktoré výborne izoluje a zabraňuje snehovej záťaži), termo plachtu (izolačnú vrstvu proti úniku tepla) alebo obvodové sendvičové PIR panely pre maximálnu izoláciu a pevnosť.",
+    a: "Áno, ponúkame tri varianty zateplenia podľa požadovanej tepelnej izolácie. Využívame nafukovacie opláštenie (dvojplášťové riešenie so systémom neustáleho dotlakovania vzduchu, ktoré výborne izoluje a zabraňuje snehovej záťaži), termo plachtu (izolačnú vrstvu proti úniku tepla) alebo sendvičové PIR panely pre maximálnu izoláciu a pevnosť.",
   },
   {
     q: "Aká je záruka a životnosť montovanej haly?",
-    a: "Na montované haly poskytujeme nadštandardnú záruku až 6 rokov. Nosnú konštrukciu tvorí bezúdržbová kombinácia špeciálnej zliatiny hliníka a žiarovo zinkovanej ocele bez potreby náterov, ktorej životnosť dosahuje 50 až 80 rokov. Vysokofrekvenčne zvárané PVC plachty (650 alebo 900 g/m²) s napínaním pomocou závitníc vydržia 15 až 25 rokov.",
+    a: "Na montované haly poskytujeme nadštandardnú záruku až 6 rokov. Nosnú konštrukciu tvorí bezúdržbová kombinácia špeciálnej zliatiny hliníka a žiarovo zinkovanej ocele, prípadne ide o celooceľovú konštrukciu, vždy však žiarovo zinkovanú bez potreby náterov, ktorej životnosť dosahuje 50 až 80 rokov. Vysokofrekvenčne zvárané PVC plachty (650 alebo 900 g/m²) s napínaním pomocou závitníc vydržia 15 až 25 rokov.",
   },
   {
     q: "Potrebujem na montovanú halu stavebné povolenie?",
@@ -625,7 +625,7 @@ export const skFaq = [
   },
   {
     q: "Aké doplnkové vybavenie je možné do haly objednať?",
-    a: "Halu dodáme vrátane kompletného príslušenstva na mieru vašej prevádzke. Ponúkame posuvné aj elektrické sekcionálne brány, únikové dvere, okná, bočné svetlíky, perforovanú PVC sieťovinu (PVC mesh) na bočnice, LED osvetlenie, antikondenzačnú membránu, odkvapy, prístrešky, prepojovacie tunely aj reklamnú potlač plachty.",
+    a: "Halu dodáme vrátane kompletného príslušenstva na mieru vašej prevádzke. Ponúkame posuvné aj elektrické sekcionálne brány, únikové dvere, okná, bočné svetlíky, transparentné bočnice, perforovanú PVC sieťovinu (PVC mesh) na bočnice, LED osvetlenie, antikondenzačnú membránu, odkvapy, prístrešky, prepojovacie tunely aj reklamnú potlač plachty.",
   },
   {
     q: "Koľko stojí montovaná hala?",
