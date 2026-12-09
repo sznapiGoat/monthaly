@@ -123,9 +123,10 @@ export function Home({ lang }: { lang: Lang }) {
           </div>
           <ul className="mt-12 grid gap-x-6 gap-y-12 lg:grid-cols-3">
             {main.map(({ hall, text, proof, extra }) => (
-              <li key={hall.slug}>
+              // Řádek „Z praxe“ dole, ať je u všech tří karet ve stejné výšce bez ohledu na délku textu.
+              <li key={hall.slug} className="flex flex-col">
                 <HallCard lang={lang} hall={hall} text={text} large sizes="(min-width: 1024px) 400px, 100vw" />
-                <Link href={l(`/realizace/${proof.slug}`)} className="mt-3 inline-block text-[14px] text-dim hover:text-brand">
+                <Link href={l(`/realizace/${proof.slug}`)} className="mt-auto self-start pt-3 text-[14px] text-dim hover:text-brand">
                   {t("Z praxe", "Z praxe")}: <span className="font-semibold text-ink">{proof.place}</span>, {areaText(proof)}, {extra}
                 </Link>
               </li>
