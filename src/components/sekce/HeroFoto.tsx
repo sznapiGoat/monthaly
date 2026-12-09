@@ -5,12 +5,15 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { pick, type Lang } from "@/lib/i18n";
 
 // Hero ze skutečné realizace, bez pohybu pozadí (bratr pana Chalupky 9. 12. 2026: 3D hala uprostřed pole
-// nevypadá jako jejich stavby a otáčení ruší). Cíl je krátké video z montáže od klienta. Do rozhodnutí tři návrhy
-// k porovnání na náhledu: výchozí Lhotka, ?hero=steti, ?hero=video (časosběr montáže ze zálohy nelpet.cz, jen na
+// nevypadá jako jejich stavby a otáčení ruší). Cíl je krátké video z montáže od klienta. Do rozhodnutí návrhy
+// k porovnání na náhledu: výchozí Lhotka, ?hero=kelcany / rokytnice / litvinov / steti, ?hero=video (časosběr montáže ze zálohy nelpet.cz, jen na
 // počítači, na mobilu a při omezení pohybu snímek hotové haly). Po rozhodnutí přepínač a nepoužité soubory pryč.
 const PHOTOS = {
   lhotka: { src: "/foto/lhotka.webp", cs: "Skladová hala v Lhotce nad Bečvou, 15 × 30 × 6 m", sk: "Skladová hala v Lhotke nad Bečvou, 15 × 30 × 6 m" },
   steti: { src: "/foto/hero/steti.webp", cs: "Skladová hala ve Štětí", sk: "Skladová hala v Štětí" },
+  kelcany: { src: "/foto/skladova-hala-kelcany.webp", cs: "Skladová hala v Kelčanech", sk: "Skladová hala v Kelčanoch" },
+  rokytnice: { src: "/foto/zateplena-hala-rokytnice-v-orlickych-horach-1.webp", cs: "Zateplená hala v Rokytnici v Orlických horách", sk: "Zateplená hala v Rokytnici v Orlických horách" },
+  litvinov: { src: "/foto/litvinov.webp", cs: "Skladová hala v Litvínově", sk: "Skladová hala v Litvínove" },
   video: { src: "/foto/hero/montaz-hotova.webp", cs: "Časosběr montáže skladové haly", sk: "Časozber montáže skladovej haly" },
 };
 const VIDEO = "/foto/hero/montaz.mp4";
@@ -19,7 +22,7 @@ type Variant = keyof typeof PHOTOS;
 const noSubscribe = () => () => {};
 const readVariant = (): Variant => {
   const v = new URLSearchParams(window.location.search).get("hero");
-  return v === "steti" || v === "video" ? v : "lhotka";
+  return v && v in PHOTOS ? (v as Variant) : "lhotka";
 };
 
 export function HeroFoto({ lang }: { lang: Lang }) {
