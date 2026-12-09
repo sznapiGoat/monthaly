@@ -1,43 +1,51 @@
 import Link from "next/link";
 import { localize, pick, type Lang } from "@/lib/i18n";
-import { company } from "@/lib/company";
 import { btn } from "@/lib/ui";
 
-/** Texty hero v obalu přes celou plochu (text vlevo přes video). Znění podle kontroly klienta 8. 12. 2026. */
+/** Texty hero v obalu přes celou plochu (text vlevo přes fotku). Podle návrhu úvodní strany od klienta (9. 12. 2026),
+ *  řádek pod nadpisem se třemi hlavními účely podle obchodních priorit (sklady, sport, jízdárny). */
 export function HeroText({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const l = (href: string) => localize(lang, href);
+  const types = [
+    { href: "/haly/skladove-haly", label: t("Skladové haly", "Skladové haly") },
+    { href: "/haly/sportovni-haly", label: t("Sportovní haly", "Športové haly") },
+    { href: "/haly/jezdecke-haly", label: t("Jezdecké haly", "Jazdecké haly") },
+  ];
 
   return (
     <div className="mx-auto flex min-h-[calc(100svh-72px-64px)] w-full max-w-[1240px] min-[1800px]:max-w-[1440px] flex-col justify-center px-5 py-16 sm:px-8 md:min-h-[620px] lg:min-h-[680px]">
-      <div className="max-w-[980px] [text-shadow:0_1px_2px_rgb(22_26_45/0.35),0_2px_28px_rgb(22_26_45/0.6)]">
-        {/* Účel hned v nadpisu: tři hlavní využití podle obchodních priorit (kontrola klienta 8. 12. 2026). */}
-        <h1 className="hero-in font-display">
-          <span className="block text-[49px] leading-[0.93] sm:text-[67px] lg:text-[78px]">Montované haly</span>
-          <span className="mt-2 block text-[31px] leading-[0.99] text-white/90 sm:text-[42px] lg:text-[49px]">
-            {t("pro sklady, sportoviště a jízdárny.", "pre sklady, športoviská a jazdiarne.")}
-          </span>
-        </h1>
-        <p className="hero-in mt-7 max-w-[540px] text-[18px] leading-relaxed text-white/85 [animation-delay:120ms]">
-          {t(
-            "Řekněte nám, k čemu bude hala sloužit a kde má stát. Navrhneme halu na míru, spočítáme zatížení sněhem a větrem pro vaše místo a zajistíme montáž.",
-            "Povedzte nám, na čo bude hala slúžiť a kde má stáť. Navrhneme halu na mieru, vypočítame zaťaženie snehom a vetrom pre vaše miesto a zabezpečíme montáž.",
-          )}
-        </p>
-        <div className="hero-in mt-9 flex flex-col items-start gap-5 [animation-delay:240ms] sm:flex-row sm:items-center sm:gap-8">
-          <Link href={l("/poptavka")} className={btn.primary}>
-            {t("Chci nabídku haly", "Chcem ponuku haly")}
-          </Link>
-          {/* Telefon výrazně hned u hlavního tlačítka (klient 9. 12. 2026). */}
-          <a href={`tel:${company.phone}`} className="group flex flex-col leading-tight text-white">
-            <span className="text-[13px] text-white/75">{t("nebo zavolejte", "alebo zavolajte")}</span>
-            <span className="whitespace-nowrap text-[24px] font-bold tabular-nums tracking-tight underline decoration-white/0 underline-offset-4 transition-colors group-hover:decoration-white sm:text-[26px]">
-              {company.phoneIntl}
+      <div className="max-w-[760px] [text-shadow:0_1px_2px_rgb(22_26_45/0.35),0_2px_28px_rgb(22_26_45/0.6)]">
+        <h1 className="hero-in font-display text-[42px] leading-[1.04] [text-wrap:wrap] sm:text-[58px] lg:text-[68px]">
+          {/* Řádky jako v návrhu klienta, na mobilu volné zalomení. */}
+          {(t(["Montované haly", "na míru vašemu", "provozu"], ["Montované haly", "na mieru vašej", "prevádzke"]) as string[]).map((line, i) => (
+            <span key={line} className="sm:block">
+              {i > 0 && " "}
+              {line}
             </span>
-          </a>
+          ))}
+        </h1>
+        <span aria-hidden className="hero-in mt-7 block h-1 w-28 rounded-full bg-royal [animation-delay:80ms]" />
+        <ul className="hero-in mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] text-white/90 [animation-delay:120ms] min-[400px]:text-[16px] sm:gap-x-3 sm:text-[20px]">
+          {types.map((x, i) => (
+            <li key={x.href} className="flex items-center gap-2 sm:gap-3">
+              {i > 0 && <span aria-hidden className="text-white/50">|</span>}
+              <Link href={l(x.href)} className="underline decoration-white/0 underline-offset-4 transition-colors hover:decoration-white">
+                {x.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="hero-in mt-9 flex flex-col items-start gap-4 [animation-delay:240ms] sm:flex-row sm:items-center">
+          <Link href={l("/poptavka")} className={`${btn.primary} px-7 py-4 text-[16px]`}>
+            {t("Poptat halu", "Dopytovať halu")}
+            <svg aria-hidden viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 10h12m-5-5 5 5-5 5" />
+            </svg>
+          </Link>
           <Link
             href={l("/realizace")}
-            className="py-2 text-[15px] font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
+            className="inline-flex items-center justify-center rounded-md border border-white/80 px-7 py-[15px] text-[16px] font-semibold text-white transition-colors hover:bg-white hover:text-navy"
           >
             {t("Prohlédnout realizace", "Pozrieť realizácie")}
           </Link>

@@ -12,10 +12,10 @@ import { btn, container } from "@/lib/ui";
 function LangSwitch({ lang, pathname, light }: { lang: Lang; pathname: string; light?: boolean }) {
   const csHref = toCs(lang, pathname);
   return (
-    <div className="flex items-center gap-1 text-[13px] font-semibold" aria-label={pick(lang)("Jazyk", "Jazyk")} role="group">
+    <div className="flex items-center gap-1 text-[14px] font-semibold" aria-label={pick(lang)("Jazyk", "Jazyk")} role="group">
       {(["cs", "sk"] as const).map((l) =>
         l === lang ? (
-          <span key={l} aria-current="true" className={`rounded px-1.5 py-1 ${light ? "text-white" : "text-ink"}`}>
+          <span key={l} aria-current="true" className={`rounded px-1.5 py-1 underline decoration-2 underline-offset-[9px] ${light ? "text-white" : "text-ink"}`}>
             {l === "cs" ? "CZ" : "SK"}
           </span>
         ) : (
@@ -25,7 +25,7 @@ function LangSwitch({ lang, pathname, light }: { lang: Lang; pathname: string; l
             hrefLang={l}
             lang={l}
             aria-label={l === "cs" ? "CZ, česky" : "SK, slovensky"}
-            className={`rounded px-1.5 py-1 underline-offset-4 hover:underline ${light ? "text-white/95 hover:text-white" : "text-dim hover:text-brand"}`}
+            className={`rounded px-1.5 py-1 underline-offset-4 hover:underline ${light ? "text-white/85 hover:text-white" : "text-dim hover:text-brand"}`}
           >
             {l === "cs" ? "CZ" : "SK"}
           </a>
@@ -35,10 +35,26 @@ function LangSwitch({ lang, pathname, light }: { lang: Lang; pathname: string; l
   );
 }
 
-export function Header({ lang }: { lang: Lang }) {
+const PhoneIcon = () => (
+  <svg aria-hidden viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+  </svg>
+);
+
+const MailIcon = () => (
+  <svg aria-hidden viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="m3 7 9 6 9-6" />
+  </svg>
+);
+
+// Hlavička podle návrhu úvodní strany od klienta (9. 12. 2026): vždy tmavě modrá, u „Montované haly“ rozbalovací
+// seznam typů hal, telefon s ikonou a tlačítko „Poptat halu“.
+export function Header({ lang, halls }: { lang: Lang; halls: { slug: string; name: string }[] }) {
   const t = pick(lang);
+  const hallsHref = localize(lang, "/haly");
   const nav = [
-    { href: localize(lang, "/haly"), label: t("Montované haly", "Montované haly") },
+    { href: hallsHref, label: t("Montované haly", "Montované haly") },
     { href: localize(lang, "/realizace"), label: t("Realizace", "Realizácie") },
     { href: localize(lang, "/jak-pracujeme"), label: t("Jak pracujeme", "Ako pracujeme") },
     { href: localize(lang, "/kontakt"), label: t("Kontakt", "Kontakt") },
@@ -68,28 +84,17 @@ export function Header({ lang }: { lang: Lang }) {
     };
   }, [open]);
 
-  // Na úvodce je hlavička nad tmavým hero průhledná. Jakmile hero odjede pod hlavičku, přepne se na bílou.
+  // Úvodka má hero pod pevnou hlavičkou (hero si nechává místo nahoře), ostatní stránky lepivou hlavičku.
   const isHome = pathname === home;
-  const [heroUnder, setHeroUnder] = useState(true);
-  useEffect(() => {
-    const hero = isHome ? document.getElementById("hero") : null;
-    if (!hero) return;
-    const io = new IntersectionObserver(([e]) => setHeroUnder(e.isIntersecting), { rootMargin: "-72px 0px 0px 0px" });
-    io.observe(hero);
-    return () => io.disconnect();
-  }, [isHome]);
-  const clear = isHome && heroUnder && !open;
-
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const navLink = (active: boolean) =>
+    `relative flex items-center gap-1 whitespace-nowrap py-2 text-[15px] font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-[1px] after:h-[2px] after:origin-left after:bg-azure after:transition-transform ${
+      active ? "text-white after:scale-x-100" : "text-white/85 after:scale-x-0 hover:text-white"
+    }`;
 
   return (
     <>
-      <header
-        data-dark={clear || undefined}
-        className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-40 border-b transition-[background-color,border-color] duration-300 ${
-          clear ? "border-white/15 bg-transparent" : "border-line bg-white"
-        }`}
-      >
+      <header data-dark className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-40 border-b border-white/15 bg-navy`}>
         <div className={`${container} flex h-[72px] items-center justify-between gap-6`}>
           <Link
             href={home}
@@ -102,66 +107,66 @@ export function Header({ lang }: { lang: Lang }) {
               }
             }}
           >
-            <span className="relative block">
-              <Image
-                src="/logo.svg"
-                alt="MontHaly"
-                width={160}
-                height={40}
-                loading="eager"
-                className={`h-8 w-auto transition-opacity duration-300 sm:h-10 ${clear ? "opacity-0" : "opacity-100"}`}
-              />
-              {isHome && (
-                <Image
-                  src="/logo-light.svg"
-                  alt=""
-                  aria-hidden
-                  width={160}
-                  height={40}
-                  loading="eager"
-                  className={`absolute inset-0 h-8 w-auto transition-opacity duration-300 sm:h-10 ${clear ? "opacity-100" : "opacity-0"}`}
-                />
-              )}
-            </span>
+            <Image src="/logo-light.svg" alt="MontHaly" width={160} height={40} loading="eager" className="h-8 w-auto sm:h-10" />
           </Link>
 
           <nav aria-label={t("Hlavní navigace", "Hlavná navigácia")} className="hidden xl:block">
             <ul className="flex items-center gap-8">
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`relative whitespace-nowrap py-2 text-[15px] font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-[1px] after:h-[2px] after:origin-left after:bg-azure after:transition-transform ${
-                      clear
-                        ? "text-white/85 after:scale-x-0 hover:text-white"
-                        : isActive(item.href)
-                          ? "text-brand after:scale-x-100"
-                          : "text-ink/80 after:scale-x-0 hover:text-brand"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+              {nav.map((item) =>
+                item.href === hallsHref ? (
+                  // Rozbalovací seznam typů hal: otevře se najetím myší i fokusem z klávesnice.
+                  <li key={item.href} className="group relative">
+                    <Link href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={navLink(isActive(item.href))}>
+                      {item.label}
+                      <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" fill="currentColor">
+                        <path d="M5.5 7.5 10 12l4.5-4.5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </Link>
+                    <div className="invisible absolute left-0 top-full pt-3 opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                      <ul className="w-64 rounded-md border border-line bg-white py-2 shadow-[0_12px_32px_rgb(15_27_42/0.18)]">
+                        {halls.map((h) => (
+                          <li key={h.slug}>
+                            <Link href={localize(lang, `/haly/${h.slug}`)} className="block px-4 py-2 text-[15px] text-ink hover:bg-mist hover:text-brand">
+                              {h.name}
+                            </Link>
+                          </li>
+                        ))}
+                        <li className="mt-1 border-t border-line pt-1">
+                          <Link href={item.href} className="block px-4 py-2 text-[15px] font-semibold text-link hover:bg-mist">
+                            {t("Všechny montované haly", "Všetky montované haly")}
+                          </Link>
+                        </li>
+                      </ul>
+                    </div>
+                  </li>
+                ) : (
+                  <li key={item.href}>
+                    <Link href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={navLink(isActive(item.href))}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ),
+              )}
             </ul>
           </nav>
 
           <div className="hidden items-center gap-6 xl:flex">
-            <LangSwitch lang={lang} pathname={pathname} light={clear} />
-            <a
-              href={`tel:${company.phone}`}
-              className={`text-[15px] font-semibold tabular-nums transition-colors ${clear ? "text-white hover:text-azure-soft" : "text-ink hover:text-brand"}`}
-            >
+            <span aria-hidden className="h-7 w-px bg-white/25" />
+            <a href={`tel:${company.phone}`} className="flex items-center gap-2 text-[16px] font-semibold tabular-nums text-white transition-colors hover:text-azure-soft">
+              <PhoneIcon />
               {company.phoneIntl}
             </a>
-            <Link href={quote} className={`${btn.primary} px-5 py-2.5 text-[14px]`}>
-              {t("Nezávazná poptávka", "Nezáväzný dopyt")}
+            <span aria-hidden className="h-7 w-px bg-white/25" />
+            <LangSwitch lang={lang} pathname={pathname} light />
+            <Link href={quote} className={`${btn.primary} px-5 py-2.5 text-[15px]`}>
+              <MailIcon />
+              {t("Poptat halu", "Dopytovať halu")}
             </Link>
           </div>
 
           <div className="flex items-center gap-1 xl:hidden">
-            <a href={`tel:${company.phone}`} className={`whitespace-nowrap rounded-md px-2 py-2 text-[15px] font-semibold tabular-nums transition-colors max-[359px]:hidden ${clear ? "text-white" : "text-brand"}`}>
+            <a href={`tel:${company.phone}`} className="flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-[15px] font-semibold tabular-nums text-white max-[359px]:hidden">
+              <PhoneIcon />
               {company.phoneLabel}
             </a>
             <button
@@ -170,7 +175,7 @@ export function Header({ lang }: { lang: Lang }) {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? t("Zavřít menu", "Zavrieť menu") : t("Otevřít menu", "Otvoriť menu")}
-              className={`-mr-2 flex h-11 w-11 items-center justify-center rounded-md transition-colors ${clear ? "text-white" : "text-ink"}`}
+              className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-white"
             >
               <span className="relative block h-3.5 w-6">
                 <span className={`absolute left-0 h-[2px] w-6 bg-current transition-transform ${open ? "top-1.5 rotate-45" : "top-0"}`} />
@@ -199,9 +204,11 @@ export function Header({ lang }: { lang: Lang }) {
             </ul>
             <div className="mt-auto space-y-3 pt-10">
               <Link href={quote} className={`${btn.primary} w-full`}>
-                {t("Nezávazná poptávka", "Nezáväzný dopyt")}
+                <MailIcon />
+                {t("Poptat halu", "Dopytovať halu")}
               </Link>
               <a href={`tel:${company.phone}`} className={`${btn.ghost} w-full tabular-nums`}>
+                <PhoneIcon />
                 {t("Zavolat", "Zavolať")} {company.phoneIntl}
               </a>
               <div className="flex justify-center pt-2">

@@ -6,6 +6,10 @@
   --color-deep: #20253f;
   --color-brand: #2b3254;
   --color-azure: #1bafff;
+  /* Hlavička a hlavní tlačítka podle návrhu úvodní strany od klienta (9. 12. 2026). */
+  --color-navy: #13305f;
+  --color-royal: #1463e6;
+  --color-royal-dark: #0f4fbd;
   --color-azure-soft: #8fd6ff;
   --color-link: #00679a;
   --color-ink: #0f1b2a;
@@ -14,8 +18,8 @@
   --color-line: #d6dfe7;
   --color-line-dark: #343b5c;
 
-  --font-display: var(--font-display-face), Georgia, serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
 
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -35,15 +39,27 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-.font-display {
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  font-feature-settings: "kern", "liga";
+/* V base vrstvě, aby šla váha jednotlivých nadpisů přepsat utilitou (např. font-medium u podnadpisu). */
+@layer base {
+  .font-display {
+    font-weight: 700;
+    font-stretch: 108%;
+    letter-spacing: -0.025em;
+    font-feature-settings: "kern", "liga";
+  }
 }
 
 ::selection {
   background: var(--color-azure-soft);
   color: var(--color-night);
+}
+
+/* Dlouhá slova v nadpisech (třeba „Poľnohospodárske“) se na úzkém displeji zalomí, místo aby stránku roztáhla do šířky. */
+@layer base {
+  h1, h2, h3 {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
 }
 
 /* V base vrstvě, aby šel u nadpisů s tabIndex={-1} přepsat utilitou outline-none. */
@@ -53,7 +69,7 @@ body {
     outline: 2px solid var(--color-link);
     outline-offset: 3px;
   }
-  :where(.bg-night, .bg-deep, .bg-brand, #hero, dialog, [data-dark]) :focus-visible {
+  :where(.bg-night, .bg-deep, .bg-brand, .bg-navy, #hero, dialog, [data-dark]) :focus-visible {
     outline-color: var(--color-azure);
   }
   :where(.bg-azure) :focus-visible {

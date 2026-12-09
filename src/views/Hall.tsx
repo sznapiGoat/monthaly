@@ -51,8 +51,8 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
         </div>
         <div className={`${container} grid gap-10 pb-14 pt-10 md:pb-20 lg:grid-cols-12 lg:items-center lg:gap-14 lg:pt-14`}>
           <div className="lg:col-span-5">
-            <h1 className="font-display text-[45px] leading-[0.93] text-ink sm:text-[56px] lg:text-[60px]">{hall.heading ?? hall.name}</h1>
-            <p className="mt-3 font-display text-[25px] leading-[1.23] text-ink sm:text-[29px]">{hall.tagline}</p>
+            <h1 className="font-display text-[38px] leading-[0.98] text-ink min-[400px]:text-[45px] sm:text-[56px] lg:text-[60px]">{hall.heading ?? hall.name}</h1>
+            <p className="mt-3 font-display text-[25px] font-medium leading-[1.23] text-ink sm:text-[29px]">{hall.tagline}</p>
             <p className="mt-6 text-[18px] leading-relaxed text-dim">{hall.lead}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href={l(`/poptavka?typ=${hall.slug}`)} className={btn.primary}>
