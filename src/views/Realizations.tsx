@@ -3,6 +3,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { PageIntro } from "@/components/PageIntro";
 import { RealizaceVypis } from "@/components/sekce/RealizaceVypis";
 import { getContent } from "@/lib/content";
+import { company } from "@/lib/company";
 import { alternates, pick, type Lang } from "@/lib/i18n";
 import { container } from "@/lib/ui";
 
@@ -38,8 +39,8 @@ export function Realizations({ lang }: { lang: Lang }) {
             </span>
             <span className="mt-3 block">
               {t(
-                "Stovky realizací v Česku i na Slovensku, od kompaktních hal 50 m² až po velké komplexy o ploše 2 000 m². U každé najdete rozměry, plochu a fotografie.",
-                "Stovky realizácií v Česku aj na Slovensku, od kompaktných hál 50 m² až po veľké komplexy s plochou 2 000 m². Pri každej nájdete rozmery, plochu a fotografie.",
+                `${company.realizations} realizací v Česku i na Slovensku, od kompaktních hal 50 m² až po velké komplexy o ploše 2 000 m². U každé najdete rozměry, plochu a fotografie.`,
+                `${company.realizations} realizácií v Česku aj na Slovensku, od kompaktných hál 50 m² až po veľké komplexy s plochou 2 000 m². Pri každej nájdete rozmery, plochu a fotografie.`,
               )}
             </span>
           </>
