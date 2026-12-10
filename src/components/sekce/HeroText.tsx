@@ -18,8 +18,8 @@ export function HeroText({ lang }: { lang: Lang }) {
     <div className="mx-auto flex min-h-[calc(100svh-64px-64px)] w-full max-w-[1240px] min-[1800px]:max-w-[1440px] flex-col justify-start px-5 pb-16 pt-16 sm:px-8 md:min-h-[620px] md:pt-24 lg:min-h-[680px] lg:pt-28">
       <div className="max-w-[900px] [text-shadow:0_1px_2px_rgb(22_26_45/0.35),0_2px_28px_rgb(22_26_45/0.6)]">
         <h1 className="hero-in font-display text-[34px] leading-[1.05] [text-wrap:balance] min-[400px]:text-[38px] sm:text-[min(54px,6.6vw)] lg:text-[64px]">
-          {/* Slogan podle klienta (10. 12. 2026): bez teček, každá věta na vlastním řádku, delší první věta se zalomí vyváženě. */}
-          {(t(["Odolné montované haly rychle a bez starostí", "Od návrhu až po realizaci"], ["Odolné montované haly rýchlo a bez starostí", "Od návrhu až po realizáciu"]) as string[]).map((line, i) => (
+          {/* Slogan podle klienta (10. 12. 2026): bez teček, každá věta na vlastním řádku (varianta s „na míru“ schválená 10. 12.). */}
+          {(t(["Odolné montované haly na míru", "Od návrhu až po realizaci"], ["Odolné montované haly na mieru", "Od návrhu až po realizáciu"]) as string[]).map((line, i) => (
             <span key={line} className={i > 0 ? "mt-[0.2em] block" : "block"}>
               {i > 0 && <span className="sr-only"> </span>}
               {nbsp(line)}

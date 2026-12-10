@@ -1,5 +1,6 @@
-/** Odpověď: odstavce oddělené prázdným řádkem, `list` = odrážky za posledním odstavcem (`b` tučně na začátku), `after` = odstavec za odrážkami. */
-type Item = { q: string; a: string; list?: { b?: string; t: string }[]; after?: string };
+/** Odpověď: odstavce oddělené prázdným řádkem, `sections` = oddíly s tučným mezititulkem a odstavci, `list` = odrážky za posledním odstavcem
+ *  (`b` tučně na začátku), `after` = odstavec za odrážkami. */
+type Item = { q: string; a?: string; sections?: { h: string; p: string[] }[]; list?: { b?: string; t: string }[]; after?: string };
 
 export function Faq({ items }: { items: Item[] }) {
   const jsonLd = {
@@ -8,7 +9,7 @@ export function Faq({ items }: { items: Item[] }) {
     mainEntity: items.map((f) => ({
       "@type": "Question",
       name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: [f.a, ...(f.list ?? []).map((li) => [li.b, li.t].filter(Boolean).join(" ")), f.after].filter(Boolean).join("\n") },
+      acceptedAnswer: { "@type": "Answer", text: [f.a, ...(f.sections ?? []).flatMap((s) => [s.h, ...s.p]), ...(f.list ?? []).map((li) => [li.b, li.t].filter(Boolean).join(" ")), f.after].filter(Boolean).join("\n") },
     })),
   };
 
@@ -24,8 +25,16 @@ export function Faq({ items }: { items: Item[] }) {
             />
           </summary>
           <div className="max-w-2xl space-y-3 pb-6 pr-10 text-[16px] leading-relaxed text-dim">
-            {f.a.split("\n\n").map((p) => (
+            {f.a?.split("\n\n").map((p) => (
               <p key={p}>{p}</p>
+            ))}
+            {f.sections?.map((s) => (
+              <div key={s.h} className="space-y-3 pt-2 first:pt-0">
+                <p className="font-semibold text-ink">{s.h}</p>
+                {s.p.map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+              </div>
             ))}
             {f.list && (
               <ul className="list-disc space-y-2 pl-5 marker:text-azure">

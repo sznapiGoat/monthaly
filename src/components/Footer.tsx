@@ -21,7 +21,7 @@ export function Footer({ lang }: { lang: Lang }) {
             <Img src="/logo-light.svg" alt="MontHaly" width={160} height={40} className="h-10 w-auto" />
           </Link>
           <p className="mt-6 max-w-xs text-[15px] leading-relaxed">
-            {t("Odolné montované haly rychle a bez starostí. Od návrhu až po realizaci.", "Odolné montované haly rýchlo a bez starostí. Od návrhu až po realizáciu.")}
+            {t("Odolné montované haly na míru. Od návrhu až po realizaci.", "Odolné montované haly na mieru. Od návrhu až po realizáciu.")}
           </p>
           <address className="mt-6 text-[14px] not-italic leading-relaxed text-white/60">
             {company.name}

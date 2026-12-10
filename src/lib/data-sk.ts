@@ -628,13 +628,24 @@ export const skFaq = [
     a: "Halu dodáme vrátane kompletného príslušenstva na mieru vašej prevádzke. Ponúkame posuvné aj elektrické sekcionálne brány, únikové dvere, okná, bočné svetlíky, transparentné bočnice, perforovanú PVC sieťovinu (PVC mesh) na bočnice, LED osvetlenie, antikondenzačnú membránu, odkvapy, prístrešky, prepojovacie tunely aj reklamnú potlač plachty.",
   },
   {
-    q: "Aký je rozdiel medzi našou halou a lacnými halami z e-shopov?",
-    a: "Kúpiť halu na e-shope ako bežný tovar je pri väčších, trvalejších stavbách alebo na podnikanie čistý hazard. Použite sedliacky rozum: podozrivo nízka cena znamená lacné materiály a poddimenzovanú konštrukciu.",
-    list: [
-      { b: "Riziko zrútenia a ohrozenia životov.", t: "Konštrukciu väčšinou tvoria tenkostenné rúrky (porovnajte ich s našimi nosnými profilmi) a plachty v celku uchytené len gumami. Takéto plachty sú väčšinou nedokonale vypnuté a môžu tvoriť priehyby plné vody a snehu, pod ktorými sa hala môže zrútiť, zničiť majetok aj ohroziť zdravie a životy." },
-      { b: "Klamlivé sľuby, pokuty a nulové poistenie.", t: "Predajcovia lákajú na nepravdivé údaje (napr. „nehorľavé PVC“ namiesto zníženej horľavosti) a dodávajú len všeobecné dokumenty bez overenia pre váš pozemok. Bez povolenia, odbornej montáže a kolaudácie riskujete vysoké pokuty, nariadenie stavbu odstrániť aj odmietnutie plnenia od poisťovne." },
+    q: "Aký je rozdiel medzi lacnou halou z e-shopu a halou na mieru od nás?",
+    sections: [
+      {
+        h: "Lacná hala sa môže poriadne predražiť",
+        p: [
+          "Pri výbere montovanej haly nerozhoduje iba cena, ale predovšetkým pevnosť konštrukcie, kvalita materiálov, správne kotvenie a odolnosť voči snehu a vetru.",
+          "Lacné haly z e-shopov často využívajú konštrukcie z tenkostenných rúrok a subtílnych profilov, niekedy aj s nedostatočným uchytením plachty. Pri väčšom zaťažení potom hrozí deformácia či poškodenie stavby, škody na majetku aj ohrozenie bezpečnosti.",
+          "Pozor aj na technickú dokumentáciu. Nie každá hala zodpovedá podmienkam danej lokality a nedostatočné statické podklady môžu skomplikovať povoľovanie aj poistenie.",
+        ],
+      },
+      {
+        h: "Prečo si vybrať práve nás?",
+        p: [
+          "Kladieme dôraz na robustné konštrukcie, kvalitné opláštenie, správne kotvenie a odbornú montáž. Súčasťou nášho riešenia je aj technická dokumentácia na mieru zákazke.",
+          "Nešetrite na bezpečnosti, kvalite a životnosti. Investujte do riešenia, ktoré bude dlhodobo chrániť vaše podnikanie aj majetok.",
+        ],
+      },
     ],
-    after: "S nami neriskujete, získate kvalitu a istotu na kľúč. Dodávame robustné konštrukcie zo špičkových materiálov, dokonale vypnuté plachty a vhodné kotvenie. Zabezpečíme overenú statiku pre vašu lokalitu, podklady pre úrady aj odbornú montáž s plnou zárukou pre váš pokojný spánok.",
   },
   {
     q: "Koľko stojí montovaná hala?",

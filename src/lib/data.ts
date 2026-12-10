@@ -1267,13 +1267,24 @@ export const faq = [
     a: "Halu dodáme včetně kompletního příslušenství na míru vašemu provozu. Nabízíme posuvná i elektrická sekční vrata, únikové dveře, okna, boční světlíky, transparentní bočnice, děrovanou PVC síťovinu (PVC mesh) na bočnice, LED osvětlení, antikondenzační membránu, okapy, přístřešky, propojovací tunely i reklamní potisk plachty.",
   },
   {
-    q: "Jaký je rozdíl mezi naší halou a levnými halami z e-shopů?",
-    a: "Koupit halu na e-shopu jako běžné zboží je u větších, trvalejších staveb nebo pro podnikání čistý hazard. Použijte selský rozum: podezřele nízká cena znamená levné materiály a poddimenzovanou konstrukci.",
-    list: [
-      { b: "Riziko zborcení a ohrožení životů.", t: "Konstrukci většinou tvoří tenkostěnné trubky (porovnejte je s našimi nosnými profily) a plachty v celku uchycené jen gumami. Takové plachty jsou většinou nedokonale vypnuté a mohou tvořit průvěsy plné vody a sněhu, pod kterými se hala může zřítit, zničit majetek i ohrozit zdraví a životy." },
-      { b: "Klamavé sliby, pokuty a nulové pojištění.", t: "Prodejci lákají na nepravdivé údaje (např. „nehořlavé PVC“ místo snížené hořlavosti) a dodávají jen obecné dokumenty bez ověření pro váš pozemek. Bez povolení, odborné montáže a kolaudace riskujete vysoké pokuty, nařízení stavbu odstranit i odmítnutí plnění od pojišťovny." },
+    q: "Jaký je rozdíl mezi levnou halou z e-shopu a halou na míru od nás?",
+    sections: [
+      {
+        h: "Levná hala se může pořádně prodražit",
+        p: [
+          "Při výběru montované haly nerozhoduje pouze cena, ale především pevnost konstrukce, kvalita materiálů, správné kotvení a odolnost vůči sněhu a větru.",
+          "Levné haly z e-shopů často využívají konstrukce z tenkostěnných trubek a subtilních profilů, někdy i s nedostatečným uchycením plachty. Při větším zatížení pak hrozí deformace či poškození stavby, škody na majetku i ohrožení bezpečnosti.",
+          "Pozor také na technickou dokumentaci. Ne každá hala odpovídá podmínkám dané lokality a nedostatečné statické podklady mohou zkomplikovat povolování i pojištění.",
+        ],
+      },
+      {
+        h: "Proč zvolit právě nás?",
+        p: [
+          "Klademe důraz na robustní konstrukce, kvalitní opláštění, správné kotvení a odbornou montáž. Součástí našeho řešení je i technická dokumentace na míru zakázce.",
+          "Nešetřete na bezpečnosti, kvalitě a životnosti. Investujte do řešení, které bude dlouhodobě chránit vaše podnikání i majetek.",
+        ],
+      },
     ],
-    after: "S námi neriskujete, získáte kvalitu a jistotu na klíč. Dodáváme robustní konstrukce ze špičkových materiálů, dokonale vypnuté plachty a vhodné kotvení. Zajistíme ověřenou statiku pro vaši lokalitu, podklady pro úřady i odbornou montáž s plnou zárukou pro váš klidný spánek.",
   },
   {
     q: "Kolik montovaná hala stojí?",
@@ -1281,7 +1292,7 @@ export const faq = [
   },
 ];
 
-// Hodnocení zákazníků z webu nelpet.cz, doslovné úryvky bez názvu původní firmy ([…] = vynechaný text).
+// Hodnocení zákazníků z webu nelpet.cz, doslovné úryvky bez názvu původní firmy (vynechaný text bez označení, klient 10. 12. 2026).
 // Citace zůstávají česky i na slovenské verzi, jsou to slova zákazníků. Bez odkazu na konkrétní realizaci, ať není vidět, kdo kterou halu objednal.
 // `role` = funkce česky a slovensky (citace i jména zůstávají v originále, popisky se překládají).
 export const testimonials: { text: string; name: string; role?: [string, string]; company: string; topic: "haly" | "stany" }[] = [
@@ -1293,19 +1304,19 @@ export const testimonials: { text: string; name: string; role?: [string, string]
     topic: "haly",
   },
   {
-    text: "Rychlost vyrobení dílů ke stavbě haly překonala ostatní firmy o třetinu času. […] Oceňuji vstřícnost, komunikaci, rychlost, pečlivost a ochotu v době celého projektu.",
+    text: "Rychlost vyrobení dílů ke stavbě haly překonala ostatní firmy o třetinu času. Oceňuji vstřícnost, komunikaci, rychlost, pečlivost a ochotu v době celého projektu.",
     name: "Petr Hronek",
     company: "AGC Automotive Czech a.s.",
     topic: "haly",
   },
   {
-    text: "Neočekávaná výpověď z pronajatých skladových prostorů byla pro nás v srpnu 2019 doslova likvidační. […] Byli jsme mile překvapeni rychlým jednáním, následným zpracováním nabídky.",
+    text: "Neočekávaná výpověď z pronajatých skladových prostorů byla pro nás v srpnu 2019 doslova likvidační. Byli jsme mile překvapeni rychlým jednáním, následným zpracováním nabídky.",
     name: "Ing. Josef Paroubek",
     company: "TEPOSTOP, s.r.o.",
     topic: "haly",
   },
   {
-    text: "Konstruktivní jednání […], kvalitní konstrukce, profesionální a rychlé provedení stavby hangáru pro dvě letadla.",
+    text: "Konstruktivní jednání, kvalitní konstrukce, profesionální a rychlé provedení stavby hangáru pro dvě letadla.",
     name: "Roman Šindelář",
     company: "Swissgreen a.s.",
     topic: "haly",
