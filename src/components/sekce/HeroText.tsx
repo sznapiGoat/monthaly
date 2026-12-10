@@ -16,8 +16,8 @@ export function HeroText({ lang }: { lang: Lang }) {
   return (
     <div className="mx-auto flex min-h-[calc(100svh-64px-64px)] w-full max-w-[1240px] min-[1800px]:max-w-[1440px] flex-col justify-start px-5 pb-16 pt-12 sm:px-8 md:min-h-[620px] md:pt-16 lg:min-h-[680px] lg:pt-20">
       <div className="max-w-[900px] [text-shadow:0_1px_2px_rgb(22_26_45/0.35),0_2px_28px_rgb(22_26_45/0.6)]">
-        <h1 className="hero-in font-display text-[38px] leading-[1.06] [text-wrap:balance] sm:text-[50px] lg:text-[58px]">
-          {/* Nadpis podle klienta (10. 12. 2026), každá věta na vlastním řádku. */}
+        <h1 className="hero-in font-display text-[38px] leading-[1.05] [text-wrap:balance] sm:text-[min(54px,6.6vw)] lg:text-[64px]">
+          {/* Nadpis podle klienta (10. 12. 2026), každá věta na vlastním řádku, od 640 px vždy na jednom (na tabletu písmo podle šířky). */}
           {(t(["Montované haly na míru.", "Od návrhu až po realizaci."], ["Montované haly na mieru.", "Od návrhu až po realizáciu."]) as string[]).map((line, i) => (
             <span key={line} className="block">
               {i > 0 && <span className="sr-only"> </span>}
