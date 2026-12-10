@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { localize, pagePath, pick, type Lang } from "@/lib/i18n";
+import { track } from "@/lib/track";
 
 // „Zavolejte mi zpět“ pro ty, kdo nechtějí vyplňovat celou poptávku: jméno a telefon. Bez jména obchodníka (klient 2. 12. 2026).
 export function CallbackForm({ lang, tone = "light" }: { lang: Lang; tone?: "light" | "azure" }) {
@@ -32,6 +33,10 @@ export function CallbackForm({ lang, tone = "light" }: { lang: Lang; tone?: "lig
       const data = await res.json().catch(() => ({}));
       // Bez nastaveného odesílání (ukázková verze) se nic neodešle: nepředstírat, že někdo zavolá.
       setStatus(!res.ok ? "error" : data.demo ? "demo" : "done");
+      // Konverze stejně jako u poptávky, rozlišená typem (GTM ji předá do GA4).
+      if (res.ok && !data.demo) {
+        track("generate_lead", { lead_type: "zavolat", page_path: pathname });
+      }
     } catch {
       setStatus("error");
     }

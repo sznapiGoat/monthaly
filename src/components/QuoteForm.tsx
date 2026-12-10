@@ -6,13 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { company } from "@/lib/company";
 import { localize, locales, pick, type Lang } from "@/lib/i18n";
 import { area, emptyQuote, quoteOptions, validateContact, type QuoteInput } from "@/lib/quote";
+import { track } from "@/lib/track";
 import { btn } from "@/lib/ui";
-
-declare global {
-  interface Window {
-    dataLayer?: Record<string, unknown>[];
-  }
-}
 
 const pill = (on: boolean) =>
   `cursor-pointer select-none rounded-md border px-4 py-2.5 text-[15px] font-medium transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-azure ${
@@ -114,8 +109,7 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
       setDemo(Boolean(data.demo));
       setStatus("done");
       // Konverze pro Google Ads a Analytics. Jakmile se na web připojí GTM, převezme ji.
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: "generate_lead", hall_type: q.typ, lead_area_m2: plocha ?? undefined });
+      track("generate_lead", { lead_type: "poptavka", hall_type: q.typ, lead_area_m2: plocha ?? undefined });
     } catch {
       setStatus("error");
     }
