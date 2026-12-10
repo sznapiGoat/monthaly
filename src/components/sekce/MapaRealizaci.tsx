@@ -155,7 +155,7 @@ export function MapaRealizaci({ lang, realizations }: HeroProps) {
             <Image src={a.photo} alt="" fill sizes="90px" className="object-cover" />
           </span>
           <span className="min-w-0 text-[12px] leading-snug">
-            <span className="block truncate font-semibold text-white">{a.title}</span>
+            <span className="line-clamp-2 font-semibold leading-snug text-white">{a.title}</span>
             <span className="block text-white/65">
               {a.areaM2.toLocaleString("cs-CZ")} m²
               {a.assemblyDays
