@@ -11,6 +11,7 @@ export const company = {
   phoneLabel: "727 882 623",
   phoneIntl: "+420 727 882 623",
   email: "info@mont-haly.cz",
-  // Počet realizací na webu jednotně (klient 10. 12. 2026): jen „100+“, žádné přesné počty.
+  // Počty na webu jednotně a zaokrouhleně (klient 10. 12. 2026), žádné přesné počty.
   realizations: "100+",
+  placesSk: "10+",
 };

@@ -25,8 +25,6 @@ export function MapaRealizaci({ lang, realizations }: HeroProps) {
     const known = new Set(realizations.map((r) => norm(r.place)));
     return buildPlaces.filter((p) => !known.has(norm(p.place))).map((p) => ({ ...p, ...project(p.coords) }));
   }, [realizations]);
-  const places = (list: { place: string }[]) => new Set(list.map((r) => norm(r.place))).size;
-  const skCount = places(realizations.filter((r) => r.country === "SK")) + others.filter((p) => p.country === "SK").length;
   const [active, setActive] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
@@ -63,12 +61,12 @@ export function MapaRealizaci({ lang, realizations }: HeroProps) {
   return (
     <Sheet
       stamp={
-        // Počet jen jednotně „100+“ (company.realizations), přesná čísla klient nechce.
+        // Počty jen zaokrouhleně (company.realizations, company.placesSk), přesná čísla klient nechce.
         <div className="grid grid-cols-2">
           <StampCell label={t("Realizací", "Realizácií")} className="border-r border-white/20">
             {company.realizations}
           </StampCell>
-          <StampCell label={t("Míst na Slovensku", "Miest na Slovensku")}>{skCount}</StampCell>
+          <StampCell label={t("Míst na Slovensku", "Miest na Slovensku")}>{company.placesSk}</StampCell>
         </div>
       }
     >
