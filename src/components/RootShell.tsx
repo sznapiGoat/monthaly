@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
+import { ClickTracking } from "@/components/ClickTracking";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Footer } from "@/components/Footer";
 import { MobileCta } from "@/components/MobileCta";
@@ -84,6 +85,7 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
         <Footer lang={lang} />
         <MobileCta lang={lang} />
         <CookieConsent lang={lang} />
+        <ClickTracking />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(lang)) }} />
       </body>
     </html>
