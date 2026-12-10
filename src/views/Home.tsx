@@ -10,6 +10,7 @@ import { Model3D } from "@/components/sekce/Model3D";
 import { getContent } from "@/lib/content";
 import { testimonials } from "@/lib/data";
 import { areaText, localize, pick, type Lang } from "@/lib/i18n";
+import { nbsp } from "@/lib/typo";
 import { btn, container, link } from "@/lib/ui";
 
 const h2 = "font-display text-[40px] leading-[0.95] text-ink sm:text-[51px]";
@@ -100,11 +101,11 @@ export function Home({ lang }: { lang: Lang }) {
             {[
               { href: "#otazky", strong: t("Záruka až 6 let", "Záruka až 6 rokov"), rest: t("u vybraných řešení", "pri vybraných riešeniach") },
               { href: l("/jak-pracujeme"), strong: t("Hala na klíč", "Hala na kľúč"), rest: t("už od 4 týdnů", "už od 4 týždňov") },
-              { href: l("/jak-pracujeme"), strong: t("Počítané na sníh a vítr", "Počítané na sneh a vietor"), rest: t("ve vaší lokalitě", "vo vašej lokalite") },
+              { href: l("/jak-pracujeme"), strong: t("Navržené na sníh a vítr", "Navrhnuté na sneh a vietor"), rest: t("v místě stavby", "v mieste stavby") },
             ].map((item, i) => (
               <li key={item.strong} className={i > 0 ? "border-white/15 max-sm:border-t sm:border-l" : ""}>
                 <Link href={item.href} className={`block py-4 text-white/70 hover:text-white sm:py-5 ${i === 0 ? "sm:pr-6" : "sm:px-6"}`}>
-                  <span className="font-semibold text-azure">{item.strong}</span> {item.rest}
+                  <span className="font-semibold text-azure">{item.strong}</span> {nbsp(item.rest)}
                 </Link>
               </li>
             ))}

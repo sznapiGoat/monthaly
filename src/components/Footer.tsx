@@ -95,7 +95,6 @@ export function Footer({ lang }: { lang: Lang }) {
               {t("Spotřebitelské spory", "Spotrebiteľské spory")}
             </Link>
             <CookieSettingsButton className="text-left hover:text-white" label={t("Nastavení cookies", "Nastavenie cookies")} />
-            {process.env.SITE_LIVE !== "1" && <span>{t("Ukázková verze webu", "Ukážková verzia webu")}</span>}
           </div>
         </div>
       </div>

@@ -29,7 +29,7 @@ export function Contact({ lang }: { lang: Lang }) {
         lang={lang}
         crumbs={[{ label: "Kontakt" }]}
         title={t("Promluvme si o vaší hale.", "Porozprávajme sa o vašej hale.")}
-        lead={t("Ozvěte se přímo. Pro první rozhovor nepotřebujete hotový projekt.", "Ozvite sa priamo. Na prvý rozhovor nepotrebujete hotový projekt.")}
+        lead={t("Kontaktujte nás přímo. Pro první konzultaci nepotřebujete hotový projekt ani přesné rozměry.", "Kontaktujte nás priamo. Na prvú konzultáciu nepotrebujete hotový projekt ani presné rozmery.")}
       />
 
       <section className="py-20 md:py-24">

@@ -61,7 +61,7 @@ export function CallbackForm({ lang, tone = "light" }: { lang: Lang; tone?: "lig
   return (
     <form onSubmit={submit} noValidate>
       <p className="text-[15px] font-semibold">
-        {t("Nechcete vyplňovat? Nechte nám číslo, brzy se vám ozveme.", "Nechcete vypĺňať? Nechajte nám číslo, čoskoro sa vám ozveme.")}
+        {t("Nechcete vyplňovat formulář? Zanechte nám své telefonní číslo.", "Nechcete vypĺňať formulár? Nechajte nám svoje telefónne číslo.")}
       </p>
       <div className="mt-4 grid items-end gap-3 sm:grid-cols-[1fr_1fr_auto]">
         <label className="block text-[14px] font-semibold">

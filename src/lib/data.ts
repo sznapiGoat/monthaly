@@ -74,8 +74,8 @@ export type Hall = {
 // Technické provedení montovaných hal. Texty od klienta (e-mail 10. 12. 2026).
 export const hallSpecs: { k: string; v: string }[] = [
   { k: "Rozměry", v: "Šířka až 60 m podle potřeby, délka bez omezení v modulech nejčastěji po 5 m (modul lze podle statického posouzení zkrátit, případně výjimečně prodloužit)." },
-  { k: "Konstrukce", v: "Hliníkové slitiny 6005 A T6, 6061 T6 a 6082 T6, nebo žárově zinkovaná ocel S235JR a S355J2." },
-  { k: "Opláštění", v: "Technická plachta PES s PVC 650 nebo 900 g/m², thermo plachta, trapézový plech, nebo sendvičové panely PIR." },
+  { k: "Konstrukce", v: "Hliníkové slitiny EN AW‑6005A T6, EN AW‑6061 T6 a EN AW‑6082 T6, nebo žárově zinkovaná ocel S235JR a S355J2." },
+  { k: "Opláštění", v: "Technická plachta PES/PVC 650 nebo 900 g/m², thermo plachta, trapézový plech, nebo sendvičové panely PIR." },
   { k: "Plachta", v: "Nepromokavá, v provedení průsvitném, neprůsvitném, transparentním nebo thermo (dvojitá nafukovací plachta). Většina provedení je odolná vůči UV záření, teplotní stálost −30 až +70 °C. Třída reakce na oheň B‑s2,d0 podle ČSN EN 13501‑1 (odpovídá třídě obtížně zápalných materiálů DIN 4102 B1)." },
   { k: "Výpočet a normy", v: "Konstrukce navrhujeme podle EN 13782 (dočasné stavby) i Eurokódů EN 1990, EN 1993 a EN 1999 (trvalé stavby) na plné zatížení sněhem (EN 1991‑1‑3) a větrem (EN 1991‑1‑4) přesně pro místo stavby. Výroba nosných prvků splňuje normu EN 1090 (až do třídy provedení EXC3)." },
   { k: "Vybavení", v: "Vrata posuvná, křídlová i elektrická sekční, dveře, okna, větrání, okapy, antikondenzační membrány, elektroinstalace a topení." },
@@ -89,10 +89,10 @@ const hallList: Hall[] = [
     short: "Zboží, materiál a logistika.",
     group: "skladovani",
     tagline: "Sklad navržený podle zboží, techniky a manipulace.",
-    lead: "Skladovací hala má usnadňovat každý pracovní den. Společně navrhneme rozměry, vjezdy a opláštění podle toho, co ukládáte a jak s materiálem manipulujete.",
+    lead: "Dobře navržený sklad vám usnadní každodenní provoz. Společně navrhneme rozměry, vjezdy a opláštění podle toho, co ukládáte a jak s materiálem manipulujete.",
     features: [
       { title: "Vrata podle manipulační techniky", text: "Poloha a rozměry vrat se odvíjejí od vaší manipulační techniky a provozu." },
-      { title: "Opláštění podle zboží", text: "Plachta, plech nebo zateplené opláštění podle požadavků skladovaného zboží." },
+      { title: "Opláštění podle zboží", text: "Zvolíme plachtové, plechové nebo zateplené opláštění podle druhu skladovaného zboží a požadavků na provoz." },
       { title: "Možnost rozšíření", text: "Modulová hliníková konstrukce umožňuje halu kdykoliv prodloužit, zkrátit, přemístit na jiné místo, nebo dokoupením dílů rozdělit na více samostatných hal." },
     ],
     points: [
@@ -120,7 +120,7 @@ const hallList: Hall[] = [
     heading: "Montované sportovní haly",
     short: "Trénink, zápasy a volný čas.",
     group: "sport-jezdectvi",
-    tagline: "V létě otevřené boky a hřiště větrá, v zimě uzavřená hala.",
+    tagline: "V létě otevřené boční stěny, v zimě komfortní zázemí pro sport.",
     lead: "Pro trénink, zápasy i volný čas. Sportovní halu připravíme kolem konkrétního sportu, potřebné světlé výšky a podmínek celoročního nebo sezónního provozu.",
     features: [
       { title: "Volná hrací plocha", text: "Dispozice bez vnitřních podpěr podle zvoleného konstrukčního systému." },
@@ -131,9 +131,9 @@ const hallList: Hall[] = [
       { title: "Celoroční variabilita", text: "V zimě ochrana před mrazem, v létě otevřený a vzdušný prostor pro maximální komfort." },
       { title: "Vlastní identita", text: "Využijte možnost potisku plachet: umístěte logo klubu nebo reklamy sponzorů přímo na halu." },
       { title: "Neomezený prostor", text: "Čistá plocha pro tenis, padel i volejbal bez jakýchkoliv překážek." },
-      { title: "Úsporný provoz", text: "Světlopropustné materiály prosvětlí hrací plochu během dne zcela zdarma." },
+      { title: "Úsporný provoz", text: "Světlopropustné materiály přivádějí do haly přirozené denní světlo a pomáhají snižovat náklady na osvětlení." },
     ],
-    pointsNote: "S námi stavíte reprezentativní zázemí, které vydělává a šetří náklady od prvního dne.",
+    pointsNote: "Získáte reprezentativní sportovní zázemí s efektivním a ekonomickým provozem.",
     uses: ["Tenis a padel", "Volejbal a beachvolejbal", "Víceúčelová sportoviště"],
     prompt: {
       title: "Jaký sport se bude v hale hrát?",
@@ -160,12 +160,12 @@ const hallList: Hall[] = [
       { title: "Otevíratelné boční stěny", text: "Možnost otevřených nebo částečně otevíratelných bočních stěn." },
     ],
     points: [
-      { title: "Absolutní flexibilita", text: "Halu můžete kdykoliv prodloužit, zkrátit nebo kompletně přemístit podle aktuálních potřeb areálu." },
+      { title: "Absolutní flexibilita", text: "Modulovou konstrukci lze podle potřeby prodloužit, zkrátit nebo přemístit." },
       { title: "Akustický komfort", text: "Plachty efektivně tlumí hluk deště a větru, takže koně zůstávají v klidu i při nepříznivém počasí." },
       { title: "Světelná pohoda", text: "Světlopropustné materiály prosvětlí celou plochu přirozeným světlem, což šetří náklady na elektřinu." },
       { title: "Chytrá investice", text: "Rychlá montáž a maximální celoroční využití." },
     ],
-    pointsNote: "S námi nečekáte na sezónu, vy ji tvoříte.",
+    pointsNote: "Dopřejte si možnost trénovat po celý rok, bez ohledu na počasí.",
     uses: ["Kryté jízdárny", "Tréninkové areály", "Zastřešení jízdních ploch"],
     prompt: {
       title: "Jak se má jízdárna propojit s vaším areálem?",
@@ -402,8 +402,8 @@ export const realizations: Realization[] = [
     category: "viceucelove",
     hallType: "vyrobni-haly",
     dimensions: "24 × 17 × 5,3 m",
-    summary: "Montovaná zateplená hala s ocelovou pozinkovanou konstrukcí a opláštěním z PIR sendvičových panelů o rozměrech 24 × 17 × 5,3 m. Dodali a nainstalovali jsme 3 únikové dveře, 8 plastových oken a dešťový okapový systém. Čtyři elektrická sekční vrata a betonovou podlahu si klient doplní sám.",
-    notes: ["Opláštění z PIR sendvičových panelů", "Ocelová pozinkovaná konstrukce", "Montáž za 12 pracovních dnů"],
+    summary: "Montovaná zateplená hala se žárově zinkovanou ocelovou konstrukcí a opláštěním ze sendvičových panelů PIR o rozměrech 24 × 17 × 5,3 m. Dodali a nainstalovali jsme 3 únikové dveře, 8 plastových oken a dešťový okapový systém. Čtyři elektrická sekční vrata a betonovou podlahu si klient doplní sám.",
+    notes: ["Opláštění ze sendvičových panelů PIR", "Žárově zinkovaná ocelová konstrukce", "Montáž za 12 pracovních dnů"],
     assemblyDays: 12,
     photos: [
       p("zateplena-hala-kresice.webp", "Zateplená hala v Křešicích se čtyřmi otvory pro vrata"),
@@ -534,8 +534,8 @@ export const realizations: Realization[] = [
     category: "skladove",
     hallType: "skladove-haly",
     dimensions: "8 × 12 × 4,5 m",
-    summary: "Zateplená montovaná hala 8 × 12 × 4,5 m spojuje dobré izolační vlastnosti s rychlou výstavbou. Obvodový plášť tvoří izolační sendvičové PIR panely, střechu odolná plachta Thermo PVC se světlíky pro přirozené prosvětlení. Přístup zajišťují posuvná vrata a únikové dveře. Montáž trvala 2 dny.",
-    notes: ["PIR panely a střecha Thermo PVC", "Světlíky ve střeše", "Montáž za 2 dny"],
+    summary: "Zateplená montovaná hala 8 × 12 × 4,5 m spojuje dobré izolační vlastnosti s rychlou výstavbou. Obvodový plášť tvoří izolační sendvičové panely PIR, střechu odolná thermo plachta PVC se světlíky pro přirozené prosvětlení. Přístup zajišťují posuvná vrata a únikové dveře. Montáž trvala 2 dny.",
+    notes: ["Panely PIR a střecha z thermo plachty", "Světlíky ve střeše", "Montáž za 2 dny"],
     assemblyDays: 2,
     photos: [
       p("zateplena-hala-nahy-ujezdec.webp", "Zateplená hala v Nahém Újezdci s okny a posuvnými vraty"),
@@ -573,8 +573,8 @@ export const realizations: Realization[] = [
     category: "skladove",
     hallType: "skladove-haly",
     dimensions: "10 × 20 × 4 m",
-    summary: "Odolná zateplená montovaná hala 10 × 20 × 4 m do náročnějších horských podmínek. Obvodový plášť tvoří izolační sendvičové PIR panely, střechu thermo plachta s okapovým systémem pro spolehlivý odvod vody. Hala má dvoje posuvná vrata a únikové dveře, montáž zabrala 2 dny.",
-    notes: ["PIR panely a thermo plachta", "2 posuvná vrata a únikové dveře", "Montáž za 2 dny"],
+    summary: "Odolná zateplená montovaná hala 10 × 20 × 4 m do náročnějších horských podmínek. Obvodový plášť tvoří izolační sendvičové panely PIR, střechu thermo plachta s okapovým systémem pro spolehlivý odvod vody. Hala má dvoje posuvná vrata a únikové dveře, montáž zabrala 2 dny.",
+    notes: ["Panely PIR a thermo plachta", "2 posuvná vrata a únikové dveře", "Montáž za 2 dny"],
     assemblyDays: 2,
     photos: [
       p("zateplena-hala-rokytnice-v-orlickych-horach.webp", "Zateplená hala v Rokytnici v Orlických horách s posuvnými vraty"),
@@ -1252,11 +1252,11 @@ export const faq = [
   },
   {
     q: "Může být montovaná hala zateplená?",
-    a: "Ano, nabízíme tři varianty zateplení podle požadované tepelné izolace. Využíváme nafukovací opláštění (dvouplášťové řešení se systémem neustálého dotlakování vzduchu, které skvěle izoluje a zamezuje sněhové zátěži), thermo plachtu (izolační vrstvu proti úniku tepla) nebo sendvičové PIR panely pro maximální izolaci a pevnost.",
+    a: "Ano, nabízíme tři varianty zateplení podle požadované tepelné izolace. Využíváme nafukovací opláštění (dvouplášťové řešení se systémem neustálého dotlakování vzduchu, které skvěle izoluje a zamezuje sněhové zátěži), thermo plachtu (izolační vrstvu proti úniku tepla) nebo sendvičové panely PIR pro maximální izolaci a pevnost.",
   },
   {
     q: "Jaká je záruka a životnost montované haly?",
-    a: "Na montované haly poskytujeme nadstandardní záruku až 6 let. Nosnou konstrukci tvoří bezúdržbová kombinace speciální slitiny hliníku a žárově zinkované oceli, případně jde o konstrukci celoocelovou, vždy však žárově zinkovanou bez nutnosti nátěrů, jejíž životnost dosahuje 50 až 80 let. Vysokofrekvenčně svařované PVC plachty (650 nebo 900 g/m²) s napínáním pomocí závitnic vydrží 15 až 25 let.",
+    a: "Na montované haly poskytujeme nadstandardní záruku až 6 let. Nosnou konstrukci tvoří bezúdržbová kombinace speciální slitiny hliníku a žárově zinkované oceli, případně jde o konstrukci celoocelovou, vždy však žárově zinkovanou bez nutnosti nátěrů, jejíž životnost dosahuje 50 až 80 let. Vysokofrekvenčně svařované plachty PES/PVC (650 nebo 900 g/m²) s napínáním pomocí závitnic vydrží 15 až 25 let.",
   },
   {
     q: "Potřebuji na montovanou halu stavební povolení?",
@@ -1349,7 +1349,7 @@ export const steps = [
     short: "Připravíme řešení.",
     text: "Navrhneme vhodnou konstrukci, opláštění, vstupy a potřebné vybavení. Nabídka vymezí rozsah dodávky, cenu a předpoklady termínu.",
     shortText: "Sladíme konstrukci, opláštění i vybavení. V nabídce vymezíme rozsah dodávky a cenu.",
-    note: "Co budete mít: konkrétní návrh a jasně popsaný rozsah.",
+    note: "Co získáte: konkrétní návrh a přehledně vymezený rozsah dodávky.",
   },
   {
     title: "Příprava a montáž",
@@ -1363,7 +1363,7 @@ export const steps = [
     short: "Předání prostoru.",
     text: "Při předání projdeme hotové řešení a podmínky používání. Záruční podmínky, doporučená údržba i případný servis se vztahují ke konkrétní dodávce.",
     shortText: "Spolu s halou dostanete potřebné informace pro její provoz a údržbu.",
-    note: "Co následuje: užívání haly a kontakt pro další potřeby.",
+    note: "Po předání můžete halu začít využívat. V případě dalších požadavků jsme vám k dispozici.",
   },
 ];
 
