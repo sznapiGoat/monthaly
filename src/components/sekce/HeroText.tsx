@@ -25,6 +25,10 @@ export function HeroText({ lang }: { lang: Lang }) {
             </span>
           ))}
         </h1>
+        {/* Podtitulek podle klienta (10. 12. 2026). */}
+        <p className="hero-in mt-5 text-[19px] font-medium leading-snug text-white sm:text-[24px] [animation-delay:40ms]">
+          {t("Montované haly na míru. Od návrhu až po realizaci.", "Montované haly na mieru. Od návrhu až po realizáciu.")}
+        </p>
         <span aria-hidden className="hero-in mt-7 block h-1 w-28 rounded-full bg-royal [animation-delay:80ms]" />
         {/* Pod 390 px se řádek zalomí, svislítka by pak začínala řádek: tam jen mezery. */}
         <ul className="hero-in mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-white/90 [animation-delay:120ms] min-[390px]:gap-x-2 min-[400px]:text-[16px] sm:gap-x-3 sm:text-[20px]">
