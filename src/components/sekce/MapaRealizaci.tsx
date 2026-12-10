@@ -27,7 +27,12 @@ export function MapaRealizaci({ lang, realizations }: HeroProps) {
   }, [realizations]);
   const [active, setActive] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
-  const [paused, setPaused] = useState(false);
+  // Střídání stojí pod myší, při fokusu uvnitř mapy a po zastavení tlačítkem (WCAG 2.2.2, i pro klávesnici a dotyk).
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [stopped, setStopped] = useState(false);
+  const [motionOk, setMotionOk] = useState(false);
+  const paused = hovered || focused || stopped;
   const [onScreen, setOnScreen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
@@ -35,6 +40,7 @@ export function MapaRealizaci({ lang, realizations }: HeroProps) {
   useEffect(() => {
     const el = box.current;
     if (!el) return;
+    setMotionOk(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     let inView = false;
     const update = () => setOnScreen(inView && !document.hidden);
     const io = new IntersectionObserver(([e]) => {
@@ -50,10 +56,10 @@ export function MapaRealizaci({ lang, realizations }: HeroProps) {
   }, []);
 
   useEffect(() => {
-    if (paused || !onScreen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused || !onScreen || !motionOk) return;
     const id = setInterval(() => setActive((i) => (i + 1) % points.length), STEP_MS);
     return () => clearInterval(id);
-  }, [paused, onScreen, points.length]);
+  }, [paused, onScreen, motionOk, points.length]);
 
   const a = points[active];
   const left = a.x > mapBox.width * 0.62;
@@ -70,8 +76,27 @@ export function MapaRealizaci({ lang, realizations }: HeroProps) {
         </div>
       }
     >
-      <div ref={box} className="relative px-3 pb-3 pt-5 sm:px-6" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-        <p className="mb-2 flex flex-wrap justify-end gap-x-5 gap-y-1 text-[12px] text-white/65">
+      <div
+        ref={box}
+        className="relative px-3 pb-3 pt-5 sm:px-6"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
+        }}
+      >
+        <div className="mb-2 flex flex-wrap items-center justify-end gap-x-5 gap-y-1 text-[12px] text-white/65">
+          {motionOk && (
+            <button
+              type="button"
+              onClick={() => setStopped((v) => !v)}
+              aria-pressed={stopped}
+              className="mr-auto font-semibold text-white/80 underline decoration-white/30 underline-offset-4 hover:text-white"
+            >
+              {stopped ? t("Spustit střídání", "Spustiť striedanie") : t("Zastavit střídání", "Zastaviť striedanie")}
+            </button>
+          )}
           <span className="inline-flex items-center gap-1.5">
             <span className="size-2.5 rounded-full bg-azure" aria-hidden />
             {t("Realizace s fotkami", "Realizácie s fotkami")}
@@ -80,7 +105,7 @@ export function MapaRealizaci({ lang, realizations }: HeroProps) {
             <span className="size-2 rounded-full bg-white/40" aria-hidden />
             {t("Další místa, kde jsme stavěli", "Ďalšie miesta, kde sme stavali")}
           </span>
-        </p>
+        </div>
         <svg viewBox={`-20 -20 ${mapBox.width + 40} ${mapBox.height + 40}`} className="h-auto w-full overflow-visible" aria-hidden>
           <path d={czPath} className="fill-deep stroke-line-dark" strokeWidth={2} strokeLinejoin="round" />
           <path d={skPath} className="fill-deep stroke-line-dark" strokeWidth={2} strokeLinejoin="round" />
@@ -141,25 +166,24 @@ export function MapaRealizaci({ lang, realizations }: HeroProps) {
           )}
         </svg>
 
-        {/* Karta aktivní realizace. */}
+        {/* Karta aktivní realizace. Odkaz zůstává stejný prvek (fokus z klávesnice nespadne), při změně se odkryje jen obsah. */}
         <Link
-          key={`c-${a.slug}`}
           href={localize(lang, `/realizace/${a.slug}`)}
-          className="map-card group relative mt-3 flex w-full gap-3 border border-white/20 bg-night/85 p-2 backdrop-blur-sm sm:absolute sm:bottom-5 sm:left-6 sm:mt-0 sm:w-[min(300px,calc(100%-24px))]"
+          className="group relative mt-3 flex w-full border border-white/20 bg-night/85 p-2 backdrop-blur-sm sm:absolute sm:bottom-5 sm:left-6 sm:mt-0 sm:w-[min(300px,calc(100%-24px))]"
         >
-          <span className="relative block h-[68px] w-[90px] shrink-0 overflow-hidden">
-            <Image src={a.photo} alt="" fill sizes="90px" className="object-cover" />
-          </span>
-          <span className="min-w-0 text-[12px] leading-snug">
-            <span className="line-clamp-2 font-semibold leading-snug text-white">{a.title}</span>
-            <span className="block text-white/65">
-              {a.areaM2.toLocaleString("cs-CZ")} m²
-              {a.assemblyDays
-                ? ` · ${t("montáž", "montáž")} ${days(lang, a.assemblyDays)}`
-                : ""}
+          <span key={a.slug} className="map-card flex min-w-0 flex-1 gap-3">
+            <span className="relative block h-[68px] w-[90px] shrink-0 overflow-hidden">
+              <Image src={a.photo} alt="" fill sizes="90px" className="object-cover" />
             </span>
-            <span className="mt-1 block text-azure underline decoration-azure/40 underline-offset-4 group-hover:decoration-azure">
-              {t("Detail realizace", "Detail realizácie")}
+            <span className="min-w-0 text-[12px] leading-snug">
+              <span className="line-clamp-2 font-semibold leading-snug text-white">{a.title}</span>
+              <span className="block text-white/65">
+                {a.areaM2.toLocaleString("cs-CZ")} m²
+                {a.assemblyDays ? ` · ${t("montáž", "montáž")} ${days(lang, a.assemblyDays)}` : ""}
+              </span>
+              <span className="mt-1 block text-azure underline decoration-azure/40 underline-offset-4 group-hover:decoration-azure">
+                {t("Detail realizace", "Detail realizácie")}
+              </span>
             </span>
           </span>
         </Link>
