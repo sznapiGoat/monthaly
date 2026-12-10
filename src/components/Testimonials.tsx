@@ -22,7 +22,7 @@ export function Testimonials({ lang, items, title }: { lang: Lang; items: Item[]
         </h2>
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
           <figure className="border-t-[3px] border-azure pt-8 lg:col-span-7">
-            <blockquote lang="cs" className="font-display text-[27px] leading-[1.25] text-ink sm:text-[33px]">
+            <blockquote lang="cs" className="font-display text-[22px] leading-[1.3] text-ink sm:text-[27px] lg:text-[33px] lg:leading-[1.25]">
               „{main.text}“
             </blockquote>
             <figcaption className="mt-6">{who(main)}</figcaption>

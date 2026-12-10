@@ -26,10 +26,11 @@ export function HeroText({ lang }: { lang: Lang }) {
           ))}
         </h1>
         <span aria-hidden className="hero-in mt-7 block h-1 w-28 rounded-full bg-royal [animation-delay:80ms]" />
-        <ul className="hero-in mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] text-white/90 [animation-delay:120ms] min-[400px]:text-[16px] sm:gap-x-3 sm:text-[20px]">
+        {/* Pod 390 px se řádek zalomí, svislítka by pak začínala řádek: tam jen mezery. */}
+        <ul className="hero-in mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-white/90 [animation-delay:120ms] min-[390px]:gap-x-2 min-[400px]:text-[16px] sm:gap-x-3 sm:text-[20px]">
           {types.map((x, i) => (
             <li key={x.href} className="flex items-center gap-2 sm:gap-3">
-              {i > 0 && <span aria-hidden className="text-white/50">|</span>}
+              {i > 0 && <span aria-hidden className="text-white/50 max-[389px]:hidden">|</span>}
               <Link href={l(x.href)} className="underline decoration-white/0 underline-offset-4 transition-colors hover:decoration-white">
                 {x.label}
               </Link>
