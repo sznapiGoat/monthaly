@@ -111,7 +111,7 @@ export function Header({ lang, halls }: { lang: Lang; halls: { slug: string; nam
           </Link>
 
           <nav aria-label={t("Hlavní navigace", "Hlavná navigácia")} className="hidden xl:block">
-            <ul className="flex items-center gap-8">
+            <ul className="flex items-center gap-6 2xl:gap-8">
               {nav.map((item) =>
                 item.href === hallsHref ? (
                   // Rozbalovací seznam typů hal: otevře se najetím myší i fokusem z klávesnice.
@@ -150,9 +150,9 @@ export function Header({ lang, halls }: { lang: Lang; halls: { slug: string; nam
             </ul>
           </nav>
 
-          <div className="hidden items-center gap-6 xl:flex">
+          <div className="hidden shrink-0 items-center gap-5 xl:flex 2xl:gap-6">
             <span aria-hidden className="h-7 w-px bg-white/25" />
-            <a href={`tel:${company.phone}`} className="group flex items-center gap-2.5 text-[18px] font-bold tabular-nums text-white transition-colors hover:text-azure-soft">
+            <a href={`tel:${company.phone}`} className="group flex items-center gap-2.5 whitespace-nowrap text-[18px] font-bold tabular-nums text-white transition-colors hover:text-azure-soft">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/30 transition-colors group-hover:bg-white/20">
                 <PhoneIcon />
               </span>
@@ -160,7 +160,7 @@ export function Header({ lang, halls }: { lang: Lang; halls: { slug: string; nam
             </a>
             <span aria-hidden className="h-7 w-px bg-white/25" />
             <LangSwitch lang={lang} pathname={pathname} light />
-            <Link href={quote} className={`${btn.primary} px-5 py-2.5 text-[15px]`}>
+            <Link href={quote} className={`${btn.primary} whitespace-nowrap px-5 py-2.5 text-[15px]`}>
               <MailIcon />
               {t("Poptat halu", "Dopytovať halu")}
             </Link>

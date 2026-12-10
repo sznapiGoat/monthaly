@@ -261,8 +261,8 @@ export const skHallSpecs: { k: string; v: string }[] = [
   { k: "Rozmery", v: "Šírka až 60 m podľa potreby, dĺžka bez obmedzenia v moduloch najčastejšie po 5 m (modul možno podľa statického posúdenia skrátiť, prípadne výnimočne predĺžiť)." },
   { k: "Konštrukcia", v: "Hliníkové zliatiny 6005 A T6, 6061 T6 a 6082 T6, alebo žiarovo zinkovaná oceľ S235JR a S355J2." },
   { k: "Opláštenie", v: "Technická plachta PES s PVC 650 alebo 900 g/m², termo plachta, trapézový plech, alebo sendvičové panely PIR." },
-  { k: "Plachta", v: "Nepremokavá, v prevedení priesvitnom, nepriesvitnom, transparentnom alebo termo (dvojitá nafukovacia plachta). Väčšina prevedení je odolná voči UV žiareniu, teplotná stálosť −30 až +70 °C. Trieda reakcie na oheň B‑s2,d0 podľa STN EN 13501-1 (zodpovedá triede ťažko zápalných materiálov DIN 4102 B1)." },
-  { k: "Výpočet a normy", v: "Konštrukcie navrhujeme podľa EN 13782 (dočasné stavby) aj Eurokódov EN 1990, EN 1993 a EN 1999 (trvalé stavby) na plné zaťaženie snehom (EN 1991-1-3) a vetrom (EN 1991-1-4) presne pre miesto stavby. Výroba nosných prvkov spĺňa normu EN 1090 (až do triedy vyhotovenia EXC3)." },
+  { k: "Plachta", v: "Nepremokavá, v prevedení priesvitnom, nepriesvitnom, transparentnom alebo termo (dvojitá nafukovacia plachta). Väčšina prevedení je odolná voči UV žiareniu, teplotná stálosť −30 až +70 °C. Trieda reakcie na oheň B‑s2,d0 podľa STN EN 13501‑1 (zodpovedá triede ťažko zápalných materiálov DIN 4102 B1)." },
+  { k: "Výpočet a normy", v: "Konštrukcie navrhujeme podľa EN 13782 (dočasné stavby) aj Eurokódov EN 1990, EN 1993 a EN 1999 (trvalé stavby) na plné zaťaženie snehom (EN 1991‑1‑3) a vetrom (EN 1991‑1‑4) presne pre miesto stavby. Výroba nosných prvkov spĺňa normu EN 1090 (až do triedy vyhotovenia EXC3)." },
   { k: "Vybavenie", v: "Brány posuvné, krídlové aj elektrické sekcionálne, dvere, okná, vetranie, odkvapy, antikondenzačné membrány, elektroinštalácia a vykurovanie." },
 ];
 
