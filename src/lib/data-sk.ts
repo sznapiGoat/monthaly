@@ -629,8 +629,12 @@ export const skFaq = [
   },
   {
     q: "Aký je rozdiel medzi našou halou a lacnými halami z e-shopov?",
-    a: "Lacné haly z e-shopov tvoria tenkostenné rúrky bez možnosti pevného vypnutia plachty. V zime pri nich preto hrozí zrútenie pod ťarchou snehu alebo poškodenie vetrom.\n\nZásadný problém je aj v legislatíve. Predajcovia k týmto halám nedodávajú statický výpočet pre danú lokalitu a nemajú oprávnenie na uskutočňovanie stavieb. Pri stavbe bez povolenia a statiky riskujete pokuty od stavebného úradu a poisťovňa vám pri škode odmietne vyplatiť plnenie.\n\nPred kúpou si preto vždy vyžiadajte:",
-    list: ["Statický posudok na sneh a vietor pre váš pozemok.", "Certifikáciu výroby konštrukcie podľa normy EN 1090.", "Montáž firmou s oprávnením na uskutočňovanie stavieb."],
+    a: "Kúpiť halu na e-shope ako bežný tovar je pri väčších, trvalejších stavbách alebo na podnikanie čistý hazard. Použite sedliacky rozum: podozrivo nízka cena znamená lacné materiály a poddimenzovanú konštrukciu.",
+    list: [
+      { b: "Riziko zrútenia a ohrozenia životov.", t: "Konštrukciu väčšinou tvoria tenkostenné rúrky (porovnajte ich s našimi nosnými profilmi) a plachty v celku uchytené len gumami. Takéto plachty sú väčšinou nedokonale vypnuté a môžu tvoriť priehyby plné vody a snehu, pod ktorými sa hala môže zrútiť, zničiť majetok aj ohroziť zdravie a životy." },
+      { b: "Klamlivé sľuby, pokuty a nulové poistenie.", t: "Predajcovia lákajú na nepravdivé údaje (napr. „nehorľavé PVC“ namiesto zníženej horľavosti) a dodávajú len všeobecné dokumenty bez overenia pre váš pozemok. Bez povolenia, odbornej montáže a kolaudácie riskujete vysoké pokuty, nariadenie stavbu odstrániť aj odmietnutie plnenia od poisťovne." },
+    ],
+    after: "S nami neriskujete, získate kvalitu a istotu na kľúč. Dodávame robustné konštrukcie zo špičkových materiálov, dokonale vypnuté plachty a vhodné kotvenie. Zabezpečíme overenú statiku pre vašu lokalitu, podklady pre úrady aj odbornú montáž s plnou zárukou pre váš pokojný spánok.",
   },
   {
     q: "Koľko stojí montovaná hala?",

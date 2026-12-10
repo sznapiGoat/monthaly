@@ -1,5 +1,5 @@
-/** Odpověď: odstavce oddělené prázdným řádkem, `list` = odrážky za posledním odstavcem. */
-type Item = { q: string; a: string; list?: string[] };
+/** Odpověď: odstavce oddělené prázdným řádkem, `list` = odrážky za posledním odstavcem (`b` tučně na začátku), `after` = odstavec za odrážkami. */
+type Item = { q: string; a: string; list?: { b?: string; t: string }[]; after?: string };
 
 export function Faq({ items }: { items: Item[] }) {
   const jsonLd = {
@@ -8,7 +8,7 @@ export function Faq({ items }: { items: Item[] }) {
     mainEntity: items.map((f) => ({
       "@type": "Question",
       name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: [f.a, ...(f.list ?? [])].join("\n") },
+      acceptedAnswer: { "@type": "Answer", text: [f.a, ...(f.list ?? []).map((li) => [li.b, li.t].filter(Boolean).join(" ")), f.after].filter(Boolean).join("\n") },
     })),
   };
 
@@ -28,12 +28,16 @@ export function Faq({ items }: { items: Item[] }) {
               <p key={p}>{p}</p>
             ))}
             {f.list && (
-              <ul className="list-disc space-y-1 pl-5 marker:text-azure">
+              <ul className="list-disc space-y-2 pl-5 marker:text-azure">
                 {f.list.map((li) => (
-                  <li key={li}>{li}</li>
+                  <li key={li.t}>
+                    {li.b && <strong className="font-semibold text-ink">{li.b} </strong>}
+                    {li.t}
+                  </li>
                 ))}
               </ul>
             )}
+            {f.after && <p>{f.after}</p>}
           </div>
         </details>
       ))}

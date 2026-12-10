@@ -1268,8 +1268,12 @@ export const faq = [
   },
   {
     q: "Jaký je rozdíl mezi naší halou a levnými halami z e-shopů?",
-    a: "Levné haly z e-shopů tvoří tenkostěnné trubky bez možnosti pevného vypnutí plachty. V zimě u nich proto hrozí zřícení pod tíhou sněhu nebo poškození větrem.\n\nZásadní problém je také v legislativě. Prodejci k těmto halám nedodávají statický výpočet pro danou lokalitu a nemají oprávnění k provádění staveb. Při stavbě bez povolení a statiky riskujete pokuty od stavebního úřadu a pojišťovna vám při škodě odmítne vyplatit plnění.\n\nPřed nákupem si proto vždy vyžádejte:",
-    list: ["Statický posudek na sníh a vítr pro váš pozemek.", "Certifikaci výroby konstrukce podle normy EN 1090.", "Montáž firmou s oprávněním k provádění staveb."],
+    a: "Koupit halu na e-shopu jako běžné zboží je u větších, trvalejších staveb nebo pro podnikání čistý hazard. Použijte selský rozum: podezřele nízká cena znamená levné materiály a poddimenzovanou konstrukci.",
+    list: [
+      { b: "Riziko zborcení a ohrožení životů.", t: "Konstrukci většinou tvoří tenkostěnné trubky (porovnejte je s našimi nosnými profily) a plachty v celku uchycené jen gumami. Takové plachty jsou většinou nedokonale vypnuté a mohou tvořit průvěsy plné vody a sněhu, pod kterými se hala může zřítit, zničit majetek i ohrozit zdraví a životy." },
+      { b: "Klamavé sliby, pokuty a nulové pojištění.", t: "Prodejci lákají na nepravdivé údaje (např. „nehořlavé PVC“ místo snížené hořlavosti) a dodávají jen obecné dokumenty bez ověření pro váš pozemek. Bez povolení, odborné montáže a kolaudace riskujete vysoké pokuty, nařízení stavbu odstranit i odmítnutí plnění od pojišťovny." },
+    ],
+    after: "S námi neriskujete, získáte kvalitu a jistotu na klíč. Dodáváme robustní konstrukce ze špičkových materiálů, dokonale vypnuté plachty a vhodné kotvení. Zajistíme ověřenou statiku pro vaši lokalitu, podklady pro úřady i odbornou montáž s plnou zárukou pro váš klidný spánek.",
   },
   {
     q: "Kolik montovaná hala stojí?",

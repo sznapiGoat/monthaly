@@ -3,7 +3,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { PageIntro } from "@/components/PageIntro";
 import { RealizaceVypis } from "@/components/sekce/RealizaceVypis";
 import { getContent } from "@/lib/content";
-import { alternates, locales, pick, type Lang } from "@/lib/i18n";
+import { alternates, pick, type Lang } from "@/lib/i18n";
 import { container } from "@/lib/ui";
 
 export const realizationsMeta = (lang: Lang): Metadata => {
@@ -21,12 +21,6 @@ export const realizationsMeta = (lang: Lang): Metadata => {
 export function Realizations({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const { realizations, realizationCategories } = getContent(lang);
-  // Přístřešek není hala, do „od kompaktní haly … m²“ se nepočítá.
-  const bySize = realizations.filter((r) => !r.slug.startsWith("prestresek-")).sort((a, b) => a.areaM2 - b.areaM2);
-  const smallest = bySize[0];
-  const largest = bySize[bySize.length - 1];
-  const fmt = (n: number) => n.toLocaleString(locales[lang]);
-  const pair = largest.slug === "skladove-haly-mosnov";
 
   return (
     <>
@@ -44,8 +38,8 @@ export function Realizations({ lang }: { lang: Lang }) {
             </span>
             <span className="mt-3 block">
               {t(
-                `${realizations.length} realizací v Česku i na Slovensku, od kompaktní haly ${fmt(smallest.areaM2)} m² po ${pair ? "dvojici skladových hal" : "halu"} s ${fmt(largest.areaM2)} m². U každé najdete rozměry, plochu a fotografie.`,
-                `${realizations.length} realizácií v Česku aj na Slovensku, od kompaktnej haly ${fmt(smallest.areaM2)} m² po ${pair ? "dvojicu skladových hál" : "halu"} s ${fmt(largest.areaM2)} m². Pri každej nájdete rozmery, plochu a fotografie.`,
+                "Stovky realizací v Česku i na Slovensku, od kompaktních hal 50 m² až po velké komplexy o ploše 2 000 m². U každé najdete rozměry, plochu a fotografie.",
+                "Stovky realizácií v Česku aj na Slovensku, od kompaktných hál 50 m² až po veľké komplexy s plochou 2 000 m². Pri každej nájdete rozmery, plochu a fotografie.",
               )}
             </span>
           </>

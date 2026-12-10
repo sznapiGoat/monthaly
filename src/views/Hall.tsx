@@ -10,7 +10,7 @@ import { Gallery } from "@/components/Gallery";
 import { Testimonials } from "@/components/Testimonials";
 import { getContent } from "@/lib/content";
 import { halls, testimonials } from "@/lib/data";
-import { alternates, locales, localize, pick, plural, type Lang } from "@/lib/i18n";
+import { alternates, localize, pick, type Lang } from "@/lib/i18n";
 import { btn, container, link } from "@/lib/ui";
 
 export const hallParams = () => halls.map((h) => ({ slug: h.slug }));
@@ -29,7 +29,7 @@ export const hallMeta = (lang: Lang, slug: string): Metadata => {
 export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
   const t = pick(lang);
   const l = (href: string) => localize(lang, href);
-  const { faq, getHall, getRealization, hallSpecs, halls, realizations } = getContent(lang);
+  const { faq, getHall, getRealization, hallSpecs, halls } = getContent(lang);
   const hall = getHall(slug);
   if (!hall) notFound();
 
@@ -37,8 +37,6 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
   const next = halls[(idx + 1) % halls.length];
   const related = hall.related.map((s) => getRealization(s)!).filter(Boolean);
   // Všechny realizace tohoto typu, od nejmenší po největší.
-  const built = realizations.filter((r) => r.hallType === hall.slug).sort((a, b) => a.areaM2 - b.areaM2);
-  const fmt = (n: number) => n.toLocaleString(locales[lang]);
   const [hero, ...more] = hall.photos;
   const specs = hall.specs ?? hallSpecs;
   const isTent = hall.slug === "nuzkove-stany";
@@ -136,15 +134,6 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
                 <h2 className="font-display text-[38px] leading-[0.94] text-ink sm:text-[45px]">{t("Z praxe", "Z praxe")}</h2>
-                {built.length > 1 && (
-                  <p className="mt-4 text-[17px] text-dim">
-                    {t(
-                      // „V portfoliu“ místo „postavili jsme“: pokryje i převzaté realizace značky NELPET (kontrola klienta 8. 12. 2026).
-                      `V našem portfoliu najdete ${built.length} ${plural(built.length, "takovou halu", "takové haly", "takových hal")}, od ${fmt(built[0].areaM2)} do ${fmt(built[built.length - 1].areaM2)} m².`,
-                      `V našom portfóliu nájdete ${built.length} ${plural(built.length, "takú halu", "také haly", "takých hál")}, od ${fmt(built[0].areaM2)} do ${fmt(built[built.length - 1].areaM2)} m².`,
-                    )}
-                  </p>
-                )}
               </div>
               <Link href={l("/realizace")} className={link}>
                 {t("Všechny realizace", "Všetky realizácie")}

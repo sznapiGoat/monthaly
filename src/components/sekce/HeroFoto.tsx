@@ -45,7 +45,8 @@ export function HeroFoto({ lang }: { lang: Lang }) {
           <source srcSet={mobile} />
           <img {...img} alt="" className="absolute inset-0 h-full w-full object-cover" />
         </picture>
-        {playVideo && <video ref={video} src={VIDEO} muted playsInline loop autoPlay aria-hidden className="absolute inset-0 h-full w-full object-cover" />}
+        {/* Bez smyčky (klient 10. 12. 2026): po stavbě haly zůstane stát poslední snímek s hotovou halou. */}
+        {playVideo && <video ref={video} src={VIDEO} muted playsInline autoPlay onEnded={() => setPaused(true)} aria-hidden className="absolute inset-0 h-full w-full object-cover" />}
         {/* Lehká clona vlevo za textem (čitelnost drží hlavně stín písma), na mobilu odspodu. */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_70%_at_18%_32%,rgb(22_26_45/0.62)_0%,rgb(22_26_45/0.25)_55%,rgb(22_26_45/0)_80%)] max-md:bg-[linear-gradient(180deg,rgb(22_26_45/0.55)_0%,rgb(22_26_45/0.3)_55%,rgb(22_26_45/0.15)_100%)]" />
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-night/45 to-transparent" />
