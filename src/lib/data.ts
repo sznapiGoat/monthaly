@@ -1283,11 +1283,13 @@ export const faq = [
 
 // Hodnocení zákazníků z webu nelpet.cz, doslovné úryvky bez názvu původní firmy ([…] = vynechaný text).
 // Citace zůstávají česky i na slovenské verzi, jsou to slova zákazníků. Bez odkazu na konkrétní realizaci, ať není vidět, kdo kterou halu objednal.
-export const testimonials: { text: string; name: string; company: string; topic: "haly" | "stany" }[] = [
+// `role` = funkce česky a slovensky (citace i jména zůstávají v originále, popisky se překládají).
+export const testimonials: { text: string; name: string; role?: [string, string]; company: string; topic: "haly" | "stany" }[] = [
   {
     text: "Byli jsme příjemně překvapeni, jak kvalitou materiálů, ze kterých je hala vyrobena, tak i profesionálním přístupem pracovníků při montáži haly. A nemohu pominout ani rychlost montáže této haly, která byla postavena za dva dny.",
     name: "Martin Mičánek",
-    company: "oblastní ředitel, OMA CZ, a.s.",
+    role: ["oblastní ředitel", "oblastný riaditeľ"],
+    company: "OMA CZ, a.s.",
     topic: "haly",
   },
   {

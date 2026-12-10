@@ -10,7 +10,8 @@ export function Testimonials({ lang, items, title }: { lang: Lang; items: Item[]
   const [main, ...rest] = items;
   const who = (i: Item) => (
     <span className="block text-[14px] not-italic text-dim">
-      <span className="font-semibold text-ink">{i.name}</span>, {i.company}
+      <span className="font-semibold text-ink">{i.name}</span>, {i.role && `${t(...i.role)}, `}
+      {i.company}
     </span>
   );
 

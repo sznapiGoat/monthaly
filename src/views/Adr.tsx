@@ -26,9 +26,9 @@ export function Adr({ lang }: { lang: Lang }) {
             )}
           </p>
           <address className="mt-8 border-l-[3px] border-azure pl-5 not-italic text-ink">
-            Česká obchodní inspekce
+            {t("Česká obchodní inspekce", "Česká obchodná inšpekcia")}
             <br />
-            Ústřední inspektorát, oddělení ADR
+            {t("Ústřední inspektorát, oddělení ADR", "Ústredný inšpektorát, oddelenie ADR")}
             <br />
             Gorazdova 1969/24
             <br />

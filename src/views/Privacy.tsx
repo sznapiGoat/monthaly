@@ -113,7 +113,7 @@ export function Privacy({ lang }: { lang: Lang }) {
         h: "Vaše práva",
         p: [
           "Máte právo na prístup k svojim údajom, ich opravu, vymazanie, obmedzenie spracúvania a prenosnosť. Proti spracúvaniu na základe oprávneného záujmu môžete namietať a udelený súhlas môžete kedykoľvek odvolať.",
-          `Stačí napísať na ${company.email}. Sťažnosť môžete podať na Úrade na ochranu osobných údajov Slovenskej republiky alebo na českom Úrade pro ochranu osobních údajů, pod ktorý patríme.`,
+          `Stačí napísať na ${company.email}. Sťažnosť môžete podať na Úrade na ochranu osobných údajov Slovenskej republiky alebo na českom Úrade pre ochranu osobných údajov, pod ktorý patríme.`,
         ],
       },
     ],
