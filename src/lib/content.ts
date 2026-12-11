@@ -60,7 +60,6 @@ export function getContent(lang: Lang) {
     clients: cs.clients,
     company: cs.company,
     sales: c.contacts.find((x) => x.kind === "sales")!,
-    rental: c.contacts.find((x) => x.kind === "rental")!,
     getHall,
     getRealization,
     /** Podobné realizace: nejdřív stejná kategorie, pak nejbližší plochou. */

@@ -15,8 +15,9 @@ export function Footer({ lang }: { lang: Lang }) {
 
   return (
     <footer className="bg-night text-white/75">
-      <div className={`${container} grid gap-12 py-16 md:grid-cols-12 md:py-20`}>
-        <div className="md:col-span-4">
+      <div className={`${container} grid gap-x-8 gap-y-12 py-16 md:grid-cols-12 md:py-20`}>
+        {/* Pod 1280 px logo na samostatném řádku, aby se telefon vešel na jeden řádek (13" MacBook, 12/2026). */}
+        <div className="md:col-span-12 xl:col-span-4">
           <Link href={l("/")} aria-label={t("MontHaly, úvodní stránka", "MontHaly, úvodná stránka")} className="inline-block">
             <Img src="/logo-light.svg" alt="MontHaly" width={160} height={40} className="h-10 w-auto" />
           </Link>
@@ -32,7 +33,7 @@ export function Footer({ lang }: { lang: Lang }) {
           </address>
         </div>
 
-        <div className="md:col-span-3">
+        <div className="md:col-span-5 xl:col-span-3">
           <h2 className={heading}>{t("Montované haly", "Montované haly")}</h2>
           <ul className="mt-5 space-y-2.5 text-[15px]">
             {halls.map((h) => (
@@ -45,7 +46,7 @@ export function Footer({ lang }: { lang: Lang }) {
           </ul>
         </div>
 
-        <div className="md:col-span-2">
+        <div className="md:col-span-3 xl:col-span-2">
           <h2 className={heading}>MontHaly</h2>
           <ul className="mt-5 space-y-2.5 text-[15px]">
             <li>
@@ -63,11 +64,11 @@ export function Footer({ lang }: { lang: Lang }) {
           </ul>
         </div>
 
-        <div className="md:col-span-3">
+        <div className="md:col-span-4 xl:col-span-3">
           <h2 className={heading}>{t("Jsme vám k dispozici", "Sme vám k dispozícii")}</h2>
           <a
             href={`tel:${company.phone}`}
-            className="mt-5 block font-display text-[29px] leading-[0.9] tabular-nums text-white hover:text-azure-soft"
+            className="mt-5 block whitespace-nowrap font-display text-[29px] leading-[0.9] tabular-nums md:text-[22px] lg:text-[29px] text-white hover:text-azure-soft"
           >
             {company.phoneIntl}
           </a>

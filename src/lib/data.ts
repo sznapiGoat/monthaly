@@ -5,10 +5,9 @@ const p = (file: string, alt: string): Photo => ({ src: `/foto/${file}`, alt });
 // Kontakty jsou zvlášť, aby klientské komponenty nestahovaly celý obsah webu.
 export { company } from "./company";
 
-// Hlavní slovo má prodej, pronájem je jen řádek v kontaktech (dohoda s klientem 12/2026).
+// Prodej i pronájem má Roman Chalupka, pronájem je jen v názvu pozice (klient 10. 12. 2026).
 export const contacts = [
-  { name: "Roman Chalupka", role: "Prodej hal", phone: "+420727882623", phoneLabel: "+420 727 882 623", kind: "sales" },
-  { name: "Ing. Romana Chalupková", role: "Pronájem", phone: "+420724323672", phoneLabel: "+420 724 323 672", kind: "rental" },
+  { name: "Roman Chalupka", role: "Prodej a pronájem hal", phone: "+420727882623", phoneLabel: "+420 727 882 623", kind: "sales" },
   { name: "Ing. Samir Asfour", role: "Projektant", phone: "+420731506612", phoneLabel: "+420 731 506 612", kind: "team" },
   { name: "Ing. Libor Švaříček", role: "Projektant", phone: "+420722720010", phoneLabel: "+420 722 720 010", kind: "team" },
   { name: "Ing. Ilona Divišová", role: "Účetní", phone: "+420777876727", phoneLabel: "+420 777 876 727", kind: "team" },
@@ -16,7 +15,6 @@ export const contacts = [
 
 // Loga ze současného webu mont-haly.cz, šedá na průhledném pozadí.
 export const sales = contacts.find((c) => c.kind === "sales")!;
-export const rental = contacts.find((c) => c.kind === "rental")!;
 
 export const clients = [
   { name: "Alza.cz", logo: "/loga/alza.png" },

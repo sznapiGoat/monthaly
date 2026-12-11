@@ -685,8 +685,7 @@ export const skSteps = [
 ];
 
 export const skContactRoles: Record<string, string> = {
-  "Prodej hal": "Predaj hál",
-  Pronájem: "Prenájom",
+  "Prodej a pronájem hal": "Predaj a prenájom hál",
   Projektant: "Projektant",
   Účetní: "Účtovníčka",
 };

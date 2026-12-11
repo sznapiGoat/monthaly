@@ -11,8 +11,8 @@ import { btn, container } from "@/lib/ui";
 export const contactMeta = (lang: Lang): Metadata => ({
   title: "Kontakt",
   description: pick(lang)(
-    "Prodej montovaných hal na míru: Roman Chalupka, +420 727 882 623, info@mont-haly.cz. MontHaly s.r.o., Brno.",
-    "Predaj montovaných hál na mieru: Roman Chalupka, +420 727 882 623, info@mont-haly.cz. MontHaly s.r.o., Brno.",
+    "Prodej a pronájem montovaných hal na míru: Roman Chalupka, +420 727 882 623, info@mont-haly.cz. MontHaly s.r.o., Brno.",
+    "Predaj a prenájom montovaných hál na mieru: Roman Chalupka, +420 727 882 623, info@mont-haly.cz. MontHaly s.r.o., Brno.",
   ),
   alternates: alternates(lang, "/kontakt"),
 });
@@ -20,7 +20,7 @@ export const contactMeta = (lang: Lang): Metadata => ({
 export function Contact({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const l = (href: string) => localize(lang, href);
-  const { company, contacts, realizations, rental, sales } = getContent(lang);
+  const { company, contacts, realizations, sales } = getContent(lang);
   const team = contacts.filter((c) => c.kind === "team");
 
   return (
@@ -45,34 +45,35 @@ export function Contact({ lang }: { lang: Lang }) {
                 {company.email}
               </a>
             </div>
-            <p className="text-[14px] leading-relaxed text-dim md:col-span-5 md:border-l md:border-line md:pl-8">
-              {t("Halu potřebujete jen na čas? Pronájem:", "Halu potrebujete len na čas? Prenájom:")}{" "}
-              <span className="whitespace-nowrap text-ink">{rental.name}</span>,{" "}
-              <a href={`tel:${rental.phone}`} className="whitespace-nowrap tabular-nums text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand">
-                {rental.phoneLabel}
-              </a>
-            </p>
+            {company.premises && (
+              <address className="text-[16px] not-italic leading-relaxed text-dim md:col-span-5 md:border-l md:border-line md:pl-8">
+                <span className="block text-[13px]">{t("Provozovna", "Prevádzka")}</span>
+                <span translate="no" className="text-ink">{company.premises}</span>
+              </address>
+            )}
           </div>
 
-          <table className="mt-20 w-full text-left text-[16px]">
-            <caption className="mb-4 text-left font-display text-[29px] text-ink">{t("Projekce a kancelář", "Projekcia a kancelária")}</caption>
-            <tbody className="border-t border-ink">
-              {team.map((c) => (
-                <tr key={c.name} className="border-b border-line">
-                  <th scope="row" className="py-4 pr-4 font-semibold text-ink">
-                    {c.name}
-                  </th>
-                  <td className="hidden py-4 pr-4 text-dim sm:table-cell">{c.role}</td>
-                  <td className="py-4 text-right">
-                    <a href={`tel:${c.phone}`} className="tabular-nums text-ink hover:text-brand">
-                      {c.phoneLabel}
-                    </a>
-                    <span className="block text-[13px] text-dim sm:hidden">{c.role}</span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          {team.length > 0 && (
+            <table className="mt-20 w-full text-left text-[16px]">
+              <caption className="mb-4 text-left font-display text-[29px] text-ink">{t("Projekce a kancelář", "Projekcia a kancelária")}</caption>
+              <tbody className="border-t border-ink">
+                {team.map((c) => (
+                  <tr key={c.name} className="border-b border-line">
+                    <th scope="row" className="py-4 pr-4 font-semibold text-ink">
+                      {c.name}
+                    </th>
+                    <td className="hidden py-4 pr-4 text-dim sm:table-cell">{c.role}</td>
+                    <td className="py-4 text-right">
+                      <a href={`tel:${c.phone}`} className="tabular-nums text-ink hover:text-brand">
+                        {c.phoneLabel}
+                      </a>
+                      <span className="block text-[13px] text-dim sm:hidden">{c.role}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
         </div>
       </section>
 

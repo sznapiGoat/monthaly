@@ -60,6 +60,14 @@ body {
     overflow-wrap: anywhere;
     hyphens: auto;
   }
+  /* Telefonní číslo se nikdy nesmí rozdělit na dva řádky (koncovka 623 na MacBooku, klient 10. 12. 2026). */
+  a[href^="tel:"] {
+    white-space: nowrap;
+  }
+  /* Bez čekání na dvojklik: klepnutí na odkaz nebo tlačítko reaguje hned. */
+  a, button {
+    touch-action: manipulation;
+  }
 }
 
 /* V base vrstvě, aby šel u nadpisů s tabIndex={-1} přepsat utilitou outline-none. */
