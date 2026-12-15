@@ -11,6 +11,8 @@ const DESKTOP = { src: "/foto/hero/montaz-hotova.webp", width: 1280, height: 720
 const MOBILE = { src: "/foto/lhotka.webp", width: 1600, height: 1200 };
 const VIDEO = "/foto/hero/montaz.mp4";
 const MD = "(min-width: 768px)";
+// Kdo video jednou dohrál, tomu se znovu samo nespustí (klient 14. 12. 2026); zůstane hotová hala a tlačítko.
+const SEEN = "hero-video-videno";
 
 export function HeroFoto({ lang }: { lang: Lang }) {
   const t = pick(lang);
@@ -24,7 +26,12 @@ export function HeroFoto({ lang }: { lang: Lang }) {
 
   // Video jen na počítači bez omezení pohybu a až po načtení stránky; první vykreslení nese fotku.
   useEffect(() => {
-    const start = () => setPlayVideo(window.matchMedia(`${MD} and (prefers-reduced-motion: no-preference)`).matches);
+    const start = () => {
+      let seen = false;
+      try { seen = localStorage.getItem(SEEN) === "1"; } catch {}
+      setPaused(seen);
+      setPlayVideo(window.matchMedia(`${MD} and (prefers-reduced-motion: no-preference)`).matches);
+    };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
     return () => window.removeEventListener("load", start);
@@ -46,7 +53,22 @@ export function HeroFoto({ lang }: { lang: Lang }) {
           <img {...img} alt="" className="absolute inset-0 h-full w-full object-cover" />
         </picture>
         {/* Bez smyčky (klient 10. 12. 2026): po stavbě haly zůstane stát poslední snímek s hotovou halou. */}
-        {playVideo && <video ref={video} src={VIDEO} muted playsInline autoPlay onEnded={() => setPaused(true)} aria-hidden className="absolute inset-0 h-full w-full object-cover" />}
+        {playVideo && (
+          <video
+            ref={video}
+            src={VIDEO}
+            poster={DESKTOP.src}
+            preload={paused ? "none" : "auto"}
+            muted
+            playsInline
+            onEnded={() => {
+              setPaused(true);
+              try { localStorage.setItem(SEEN, "1"); } catch {}
+            }}
+            aria-hidden
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
         {/* Lehká clona vlevo za textem (čitelnost drží hlavně stín písma), na mobilu odspodu. */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_70%_at_18%_32%,rgb(22_26_45/0.62)_0%,rgb(22_26_45/0.25)_55%,rgb(22_26_45/0)_80%)] max-md:bg-[linear-gradient(180deg,rgb(22_26_45/0.55)_0%,rgb(22_26_45/0.3)_55%,rgb(22_26_45/0.15)_100%)]" />
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-night/45 to-transparent" />
