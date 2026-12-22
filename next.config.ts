@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { skSegments } from "./src/lib/i18n";
+import { nelpetRedirects } from "./src/lib/nelpet-redirects";
 
 // Adresy současného webu (WordPress) a kam vedou na novém. 301 zachová pozice ve vyhledávání.
 const legacy: [string, string][] = [
@@ -58,7 +59,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      ...legacy.flatMap(([source, destination]) => [
+      ...[...legacy, ...nelpetRedirects].flatMap(([source, destination]) => [
         { source, destination, permanent: true },
         { source: `${source}/`, destination, permanent: true },
       ]),

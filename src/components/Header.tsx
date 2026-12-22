@@ -94,7 +94,7 @@ export function Header({ lang, halls }: { lang: Lang; halls: { slug: string; nam
 
   return (
     <>
-      <header data-dark className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-40 border-b border-white/15 bg-navy`}>
+      <header data-dark className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-40 border-b border-white/15 bg-brand`}>
         <div className={`${container} flex h-16 items-center justify-between gap-6`}>
           <Link
             href={home}

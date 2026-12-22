@@ -73,29 +73,30 @@ export function CookieConsent({ lang }: { lang: Lang }) {
     <div
       role="region"
       aria-label={t("Souhlas s cookies", "Súhlas s cookies")}
-      className="fixed inset-x-3 bottom-3 z-50 rounded-md border border-line bg-white p-5 text-ink shadow-[0_8px_30px_rgb(22_26_45/0.18)] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-[420px]"
+      className="fixed inset-x-3 bottom-3 z-50 rounded-md border border-line bg-white p-3.5 text-ink shadow-[0_8px_30px_rgb(22_26_45/0.18)] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-[420px] sm:p-5"
     >
-      <p className="text-[15px] leading-relaxed text-dim">
-        {t(
-          "Nezbytné cookies potřebuje web ke svému fungování. Analytické a reklamní použijeme jen s vaším souhlasem.",
-          "Nevyhnutné cookies potrebuje web na svoje fungovanie. Analytické a reklamné použijeme len s vaším súhlasom.",
-        )}{" "}
+      <p className="text-[13px] leading-snug text-dim sm:text-[15px] sm:leading-relaxed">
+        {/* Na mobilu jen podstatná věta, ať lišta nezakrývá tlačítka v úvodu a volby v poptávce. */}
+        <span className="max-sm:hidden">
+          {t("Nezbytné cookies potřebuje web ke svému fungování.", "Nevyhnutné cookies potrebuje web na svoje fungovanie.")}{" "}
+        </span>
+        {t("Analytické a reklamní cookies použijeme jen s vaším souhlasem.", "Analytické a reklamné cookies použijeme len s vaším súhlasom.")}{" "}
         <Link href={localize(lang, "/ochrana-osobnich-udaju#cookies")} className="font-semibold text-link underline underline-offset-4">
           {t("Více informací", "Viac informácií")}
         </Link>
       </p>
-      <div className="mt-4 grid grid-cols-2 gap-3">
+      <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3">
         <button
           type="button"
           onClick={() => decide("necessary")}
-          className="rounded-md border border-line px-4 py-3 text-[15px] font-semibold text-ink transition-colors hover:border-brand"
+          className="rounded-md border border-line min-h-11 px-3 py-2 text-[14px] font-semibold sm:px-4 sm:py-3 sm:text-[15px] text-ink transition-colors hover:border-brand"
         >
           {t("Jen nezbytné", "Len nevyhnutné")}
         </button>
         <button
           type="button"
           onClick={() => decide("all")}
-          className="rounded-md bg-brand px-4 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-deep"
+          className="rounded-md bg-brand min-h-11 px-3 py-2 text-[14px] font-semibold sm:px-4 sm:py-3 sm:text-[15px] text-white transition-colors hover:bg-deep"
         >
           {t("Přijmout vše", "Prijať všetko")}
         </button>
