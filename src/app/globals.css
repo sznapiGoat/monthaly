@@ -2,11 +2,12 @@
 
 @theme {
   /* Barvy podle logomanuálu 2025: tmavě modrá #2B3254 a světle modrá #1BAFFF. Night a deep jsou tmavší odstíny téže modré. */
-  --color-night: #1a1f38;
+  --color-night: #161a2d;
   --color-deep: #20253f;
   --color-brand: #2b3254;
   --color-azure: #1bafff;
-  /* Hlavní tlačítka podle návrhu úvodní strany od klienta (9. 12. 2026), jediná sytě modrá na webu. */
+  /* Hlavička a hlavní tlačítka podle návrhu úvodní strany od klienta (9. 12. 2026). */
+  --color-navy: #13305f;
   --color-royal: #1463e6;
   --color-royal-dark: #0f4fbd;
   --color-azure-soft: #8fd6ff;
@@ -76,7 +77,7 @@ body {
     outline: 2px solid var(--color-link);
     outline-offset: 3px;
   }
-  :where(.bg-night, .bg-deep, .bg-brand, #hero, dialog, [data-dark]) :focus-visible {
+  :where(.bg-night, .bg-deep, .bg-brand, .bg-navy, #hero, dialog, [data-dark]) :focus-visible {
     outline-color: var(--color-azure);
   }
   :where(.bg-azure) :focus-visible {

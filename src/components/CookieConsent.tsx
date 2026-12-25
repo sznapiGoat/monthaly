@@ -76,10 +76,9 @@ export function CookieConsent({ lang }: { lang: Lang }) {
       className="fixed inset-x-3 bottom-3 z-50 rounded-md border border-line bg-white p-3.5 text-ink shadow-[0_8px_30px_rgb(22_26_45/0.18)] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-[420px] sm:p-5"
     >
       <p className="text-[13px] leading-snug text-dim sm:text-[15px] sm:leading-relaxed">
-        <strong className="font-semibold text-ink">{t("Bez povolení nestavíme.", "Bez povolenia nestaviame.")}</strong>{" "}
         {t(
-          "Platí to i pro analytické a reklamní cookies, použijeme je jen s vaším souhlasem.",
-          "Platí to aj pre analytické a reklamné cookies, použijeme ich len s vaším súhlasom.",
+          "Nezbytné cookies potřebuje web ke svému fungování. Analytické a reklamní použijeme jen s vaším souhlasem.",
+          "Nevyhnutné cookies potrebuje web na svoje fungovanie. Analytické a reklamné použijeme len s vaším súhlasom.",
         )}{" "}
         <Link href={localize(lang, "/ochrana-osobnich-udaju#cookies")} className="font-semibold text-link underline underline-offset-4">
           {t("Více informací", "Viac informácií")}

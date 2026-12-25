@@ -230,7 +230,7 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
 
       {/* Jen u skladových hal: realizací je tam dost, takže z recenze není poznat, komu která hala patří. */}
       {hall.slug === "skladove-haly" && (
-        <Testimonials lang={lang} items={["Ing. Josef Paroubek", "Petr Hronek", "Jiří Hebelka"].map((name) => testimonials.find((x) => x.name === name)!)} />
+        <Testimonials lang={lang} items={["Petr Hronek", "Martin Mičánek", "Jiří Hebelka"].map((name) => testimonials.find((x) => x.name === name)!)} />
       )}
 
       {/* Otázky jsou o halách, u stanů je nemá smysl ukazovat. */}
