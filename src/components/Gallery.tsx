@@ -55,19 +55,21 @@ export function Gallery({ lang, photos }: { lang: Lang; photos: Photo[] }) {
     <>
       <ul className="grid gap-3 sm:grid-cols-2">
         {photos.map((ph, i) => {
+          // Lichý počet: první fotka přes oba sloupce, ať vedle poslední nezůstane prázdné místo.
+          const wide = i === 0 && photos.length % 2 === 1;
           return (
-            <li key={ph.src}>
+            <li key={ph.src} className={wide ? "sm:col-span-2" : undefined}>
               <button
                 type="button"
                 onClick={(e) => open(i, e.currentTarget)}
-                className="sd-reveal group relative block aspect-[4/3] h-full w-full overflow-clip rounded-md bg-mist outline-offset-4"
+                className={`sd-reveal group relative block aspect-[4/3] h-full w-full overflow-clip rounded-md bg-mist outline-offset-4 ${wide ? "sm:aspect-[16/9]" : ""}`}
                 aria-label={`${t("Zvětšit fotografii", "Zväčšiť fotografiu")}: ${ph.alt}`}
               >
                 <Image
                   src={ph.src}
                   alt={ph.alt}
                   fill
-                  sizes="(min-width: 1240px) 600px, (min-width: 640px) 50vw, 100vw"
+                  sizes={wide ? "(min-width: 1240px) 1200px, 100vw" : "(min-width: 1240px) 600px, (min-width: 640px) 50vw, 100vw"}
                   className="object-cover"
                 />
                 <span className="pointer-events-none absolute inset-0 rounded-md ring-0 ring-inset ring-azure transition-[box-shadow] group-hover:ring-4" />
