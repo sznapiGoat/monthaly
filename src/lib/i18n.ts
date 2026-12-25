@@ -24,6 +24,7 @@ export const skSegments: Record<string, string> = {
   realizace: "realizacie",
   "jak-pracujeme": "ako-pracujeme",
   poptavka: "dopyt",
+  "cena-montovane-haly": "cena-montovanej-haly",
   "ochrana-osobnich-udaju": "ochrana-osobnych-udajov",
   "mimosoudni-reseni-spotrebitelskych-sporu": "alternativne-riesenie-sporov",
 };

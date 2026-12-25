@@ -24,7 +24,7 @@ export function Privacy({ lang }: { lang: Lang }) {
       {
         h: "Poptávka a žádost o zavolání",
         p: [
-          "Když vyplníte poptávku, zpracováváme jméno, případně firmu, e-mail nebo telefon, místo stavby, údaje o plánované hale a vaši zprávu. U žádosti o zavolání jen jméno a telefon.",
+          "Když vyplníte poptávku, zpracováváme jméno, případně firmu, e-mail a telefon, místo stavby, údaje o plánované hale a vaši zprávu. U žádosti o zavolání jen jméno a telefon.",
           "Údaje používáme k tomu, abychom vám odpověděli, připravili nabídku a případně uzavřeli smlouvu. Právním základem je jednání o smlouvě na vaši žádost (čl. 6 odst. 1 písm. b) GDPR). Pokud poptáváte za firmu, zpracováváme vaše kontaktní údaje na základě našeho oprávněného zájmu komunikovat s ní (písm. f).",
           "Vyplnění je dobrovolné, bez kontaktu vám ale nemůžeme odpovědět. Automatizované rozhodování ani profilování nepoužíváme.",
         ],
@@ -76,7 +76,7 @@ export function Privacy({ lang }: { lang: Lang }) {
       {
         h: "Dopyt a žiadosť o zavolanie",
         p: [
-          "Keď vyplníte dopyt, spracúvame meno, prípadne firmu, e-mail alebo telefón, miesto stavby, údaje o plánovanej hale a vašu správu. Pri žiadosti o zavolanie len meno a telefón.",
+          "Keď vyplníte dopyt, spracúvame meno, prípadne firmu, e-mail a telefón, miesto stavby, údaje o plánovanej hale a vašu správu. Pri žiadosti o zavolanie len meno a telefón.",
           "Údaje používame na to, aby sme vám odpovedali, pripravili ponuku a prípadne uzavreli zmluvu. Právnym základom je rokovanie o zmluve na vašu žiadosť (čl. 6 ods. 1 písm. b) GDPR). Ak dopytujete za firmu, spracúvame vaše kontaktné údaje na základe nášho oprávneného záujmu komunikovať s ňou (písm. f).",
           "Vyplnenie je dobrovoľné, bez kontaktu vám však nemôžeme odpovedať. Automatizované rozhodovanie ani profilovanie nepoužívame.",
         ],

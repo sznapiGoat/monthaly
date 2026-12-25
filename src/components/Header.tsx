@@ -181,9 +181,9 @@ export function Header({ lang, halls }: { lang: Lang; halls: { slug: string; nam
               className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-white"
             >
               <span className="relative block h-3.5 w-6">
-                <span className={`absolute left-0 h-[2px] w-6 bg-current transition-transform ${open ? "top-1.5 rotate-45" : "top-0"}`} />
+                <span className={`absolute left-0 top-1.5 h-[2px] w-6 bg-current transition-transform ${open ? "rotate-45" : "-translate-y-1.5"}`} />
                 <span className={`absolute left-0 top-1.5 h-[2px] w-6 bg-current transition-opacity ${open ? "opacity-0" : ""}`} />
-                <span className={`absolute left-0 h-[2px] w-6 bg-current transition-transform ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
+                <span className={`absolute left-0 top-1.5 h-[2px] w-6 bg-current transition-transform ${open ? "-rotate-45" : "translate-y-1.5"}`} />
               </span>
             </button>
           </div>
@@ -191,7 +191,7 @@ export function Header({ lang, halls }: { lang: Lang; halls: { slug: string; nam
       </header>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[65px] z-30 overflow-y-auto overscroll-contain bg-white xl:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[65px] z-30 overflow-y-auto overscroll-contain bg-white transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none starting:-translate-y-2 starting:opacity-0 xl:hidden">
           <nav aria-label={t("Mobilní navigace", "Mobilná navigácia")} className={`${container} flex min-h-full flex-col py-6`}>
             <ul className="divide-y divide-line border-y border-line">
               {[{ href: home, label: t("Úvod", "Úvod") }, ...nav].map((item) => {

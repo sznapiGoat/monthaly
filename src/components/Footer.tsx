@@ -56,6 +56,9 @@ export function Footer({ lang }: { lang: Lang }) {
               <Link href={l("/jak-pracujeme")} className="hover:text-white">{t("Jak pracujeme", "Ako pracujeme")}</Link>
             </li>
             <li>
+              <Link href={l("/cena-montovane-haly")} className="hover:text-white">{t("Co ovlivňuje cenu", "Čo ovplyvňuje cenu")}</Link>
+            </li>
+            <li>
               <Link href={l("/kontakt")} className="hover:text-white">Kontakt</Link>
             </li>
             <li>

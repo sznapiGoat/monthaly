@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/haly", 0.8],
     ["/realizace", 0.8],
     ["/jak-pracujeme", 0.8],
+    ["/cena-montovane-haly", 0.8],
     ["/kontakt", 0.8],
     ["/poptavka", 0.8],
     ...halls.map((h): [string, number] => [`/haly/${h.slug}`, 0.9]),

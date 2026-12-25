@@ -441,6 +441,7 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
                     value={q.jmeno}
                     onChange={(e) => set("jmeno", e.target.value)}
                     maxLength={120}
+                    aria-required
                     aria-invalid={Boolean(errors.jmeno)}
                     aria-describedby={errors.jmeno ? "err-jmeno" : undefined}
                     className={input}
@@ -465,6 +466,7 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
                     onChange={(e) => set("email", e.target.value)}
                     placeholder={t("vas@email.cz", "vas@email.sk")}
                     maxLength={180}
+                    aria-required
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? "err-email" : undefined}
                     className={input}
@@ -485,6 +487,7 @@ export function QuoteForm({ lang, halls }: { lang: Lang; halls: { slug: string; 
                     onChange={(e) => set("telefon", e.target.value)}
                     placeholder={t("+420", "+421")}
                     maxLength={35}
+                    aria-required
                     aria-invalid={Boolean(errors.telefon)}
                     aria-describedby={errors.telefon ? "err-telefon" : undefined}
                     className={input}

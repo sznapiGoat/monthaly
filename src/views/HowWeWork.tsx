@@ -161,6 +161,9 @@ export function HowWeWork({ lang }: { lang: Lang }) {
                 "Cena, termíny aj príprava pozemku majú súvislosti. Prejdeme ich s vami vopred.",
               )}
             </p>
+            <Link href={l("/cena-montovane-haly")} className={`${link} mt-5 inline-block`}>
+              {t("Co ovlivňuje cenu haly", "Čo ovplyvňuje cenu haly")}
+            </Link>
           </div>
           <div className="lg:col-span-7">
             <Faq items={faq} />

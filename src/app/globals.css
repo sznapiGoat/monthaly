@@ -136,8 +136,14 @@ dialog::backdrop {
 .hero-in {
   animation: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+/* Hlavní nadpis je vidět hned a jen dojede na místo: neviditelný začátek by zdržel vykreslení hlavního obsahu (LCP). */
+@keyframes hero-rise {
+  from { transform: translateY(16px); }
+  to { transform: none; }
+}
+.hero-rise { animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-in { animation: none; }
+  .hero-in, .hero-rise { animation: none; }
 }
 
 /* Výkres → hala (úvod realizací): linky se nakreslí, objeví se kóty, pak pod výkresem fotka. */
