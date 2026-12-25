@@ -80,7 +80,7 @@ export function CallbackForm({ lang, tone = "light" }: { lang: Lang; tone?: "lig
         <button
           type="submit"
           disabled={status === "sending"}
-          className={`whitespace-nowrap rounded-md px-5 py-3 text-[15px] font-semibold transition-colors disabled:opacity-60 ${
+          className={`whitespace-nowrap rounded-md px-5 py-3 text-[15px] font-semibold transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] disabled:opacity-60 ${
             tone === "azure" ? "bg-night text-white hover:bg-brand" : "bg-brand text-white hover:bg-night"
           }`}
         >

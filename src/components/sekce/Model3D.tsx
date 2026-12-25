@@ -309,7 +309,7 @@ export function Model3D({ lang }: { lang: Lang }) {
         step={step}
         value={dims[key]}
         onChange={(e) => setDims((d) => ({ ...d, [key]: Number(e.target.value) }))}
-        className="h-6 w-full cursor-pointer accent-azure"
+        className="h-6 w-full cursor-pointer accent-azure pointer-coarse:h-11"
       />
       <span className="text-right font-mono tabular-nums text-white">{String(dims[key]).replace(".", ",")} m</span>
     </label>
@@ -319,7 +319,8 @@ export function Model3D({ lang }: { lang: Lang }) {
     <Sheet
       stamp={
         <div className="grid gap-4 p-4 sm:grid-cols-[1fr_auto] sm:items-end">
-          <div className="grid gap-1.5 text-[13px]">
+          {/* Na dotyku mají posuvníky výšku 44 px, ať se dobře chytají prstem. */}
+          <div className="grid gap-1.5 text-[13px] pointer-coarse:gap-0">
             {slider("w", t("Šířka", "Šírka"), 10, 40, 1)}
             {slider("l", t("Délka", "Dĺžka"), 15, 60, 5)}
             {slider("h", t("Boční výška", "Bočná výška"), 4, 10, 0.5)}

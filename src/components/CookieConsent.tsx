@@ -89,14 +89,14 @@ export function CookieConsent({ lang }: { lang: Lang }) {
         <button
           type="button"
           onClick={() => decide("necessary")}
-          className="rounded-md border border-line min-h-11 px-3 py-2 text-[14px] font-semibold sm:px-4 sm:py-3 sm:text-[15px] text-ink transition-colors hover:border-brand"
+          className="rounded-md border border-line min-h-11 px-3 py-2 text-[14px] font-semibold sm:px-4 sm:py-3 sm:text-[15px] text-ink transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] hover:border-brand"
         >
           {t("Jen nezbytné", "Len nevyhnutné")}
         </button>
         <button
           type="button"
           onClick={() => decide("all")}
-          className="rounded-md bg-brand min-h-11 px-3 py-2 text-[14px] font-semibold sm:px-4 sm:py-3 sm:text-[15px] text-white transition-colors hover:bg-deep"
+          className="rounded-md bg-brand min-h-11 px-3 py-2 text-[14px] font-semibold sm:px-4 sm:py-3 sm:text-[15px] text-white transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] hover:bg-deep"
         >
           {t("Přijmout vše", "Prijať všetko")}
         </button>

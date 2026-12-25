@@ -48,7 +48,7 @@ export function HeroText({ lang }: { lang: Lang }) {
           </Link>
           <Link
             href={l("/realizace")}
-            className="inline-flex items-center justify-center rounded-md border border-white/80 px-7 py-[15px] text-[16px] font-semibold text-white transition-colors hover:bg-white hover:text-brand"
+            className="inline-flex items-center justify-center rounded-md border border-white/80 px-7 py-[15px] text-[16px] font-semibold text-white transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] hover:bg-white hover:text-brand"
           >
             {t("Prohlédnout realizace", "Pozrieť realizácie")}
           </Link>
