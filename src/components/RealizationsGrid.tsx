@@ -104,7 +104,7 @@ export function RealizationsGrid({
             }}
             className={`${btn.ghost} w-full`}
           >
-            {t("Další realizace", "Ďalšie realizácie")} ({list.length - shown})
+            {t("Další realizace", "Ďalšie realizácie")}
           </button>
         </div>
       )}
