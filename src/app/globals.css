@@ -57,7 +57,7 @@ body {
 @layer base {
   h1, h2, h3 {
     overflow-wrap: anywhere;
-    hyphens: auto;
+    hyphens: manual;
   }
   /* Telefonní číslo se nikdy nesmí rozdělit na dva řádky (koncovka 623 na MacBooku, klient 10. 12. 2026). */
   a[href^="tel:"] {

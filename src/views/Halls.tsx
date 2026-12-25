@@ -49,7 +49,7 @@ export function Halls({ lang }: { lang: Lang }) {
           {hallGroups.map((g, gi) => (
             <section key={g.id} aria-labelledby={`skupina-${g.id}`}>
               <div className="flex flex-col gap-1 border-b border-line pb-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                <h2 id={`skupina-${g.id}`} className="break-words font-display text-[31px] [hyphens:auto] leading-[1.12] text-ink sm:text-[38px]">
+                <h2 id={`skupina-${g.id}`} className="break-words font-display text-[min(31px,7.9vw)] leading-[1.12] text-ink sm:text-[38px]">
                   {g.label}
                 </h2>
                 <p className="text-[15px] text-dim">{g.text}</p>

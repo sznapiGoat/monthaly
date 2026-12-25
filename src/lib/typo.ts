@@ -18,3 +18,6 @@ export function typoDeep<T>(value: T): T {
   }
   return value;
 }
+
+/** Je v nadpisu slovo, které se na mobilu nevejde na řádek (třeba „Poľnohospodárske“)? Pak dostane menší písmo, slova se nedělí. */
+export const hasLongWord = (text: unknown) => typeof text === "string" && /\p{L}{13,}/u.test(text);

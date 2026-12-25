@@ -10,6 +10,7 @@ import { Gallery } from "@/components/Gallery";
 import { Testimonials } from "@/components/Testimonials";
 import { getContent } from "@/lib/content";
 import { halls, testimonials } from "@/lib/data";
+import { hasLongWord } from "@/lib/typo";
 import { alternates, localize, pick, type Lang } from "@/lib/i18n";
 import { btn, container, link } from "@/lib/ui";
 
@@ -49,7 +50,7 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
         </div>
         <div className={`${container} grid gap-10 pb-14 pt-10 md:pb-20 lg:grid-cols-12 lg:items-center lg:gap-14 lg:pt-14`}>
           <div className="lg:col-span-5">
-            <h1 className="font-display text-[38px] leading-[0.98] text-ink min-[400px]:text-[45px] sm:text-[56px] lg:text-[60px]">{hall.heading ?? hall.name}</h1>
+            <h1 className={`font-display leading-[0.98] text-ink sm:text-[56px] lg:text-[60px] ${hasLongWord(hall.heading ?? hall.name) ? "text-[8.4vw]" : "text-[38px] min-[400px]:text-[45px]"}`}>{hall.heading ?? hall.name}</h1>
             <p className="mt-3 font-display text-[25px] font-medium leading-[1.23] text-ink sm:text-[29px]">{hall.tagline}</p>
             <p className="mt-6 text-[18px] leading-relaxed text-dim">{hall.lead}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -153,7 +154,7 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
       <section className="pb-20 md:pb-28">
         <div className={container}>
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <h2 className="font-display text-[38px] leading-[0.94] text-ink sm:text-[45px]">
+            <h2 className="font-display text-[min(38px,8.4vw)] leading-[0.94] text-ink sm:text-[45px]">
               {hall.name} {t("v obrazech", "v obrazoch")}
             </h2>
             <p className="text-[14px] text-dim">{t("Kliknutím fotografii zvětšíte.", "Kliknutím fotografiu zväčšíte.")}</p>
