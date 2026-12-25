@@ -30,8 +30,8 @@ export const rootMetadata = (lang: Lang): Metadata => {
       template: "%s | MontHaly",
     },
     description: t(
-      "Montované haly na míru pro sklady, sportoviště a jízdárny, ale i výrobu a zemědělství. Navrhneme halu pro vaše místo, spočítáme statiku a pošleme nezávaznou nabídku. Prohlédněte si skutečné realizace.",
-      "Montované haly na mieru pre sklady, športoviská a jazdiarne, ale aj výrobu a poľnohospodárstvo. Navrhneme halu pre vaše miesto, vypočítame statiku a pošleme nezáväznú ponuku. Pozrite si skutočné realizácie.",
+      "Montované haly na míru pro sklady, sportoviště a jízdárny, ale i výrobu a zemědělství. Jsme z Brna, haly stavíme v Česku i na Slovensku. Navrhneme halu pro vaše místo a pošleme nezávaznou nabídku.",
+      "Montované haly na mieru pre sklady, športoviská a jazdiarne, ale aj výrobu a poľnohospodárstvo. Sme z Brna, haly staviame na Slovensku aj v Česku. Navrhneme halu pre vaše miesto a pošleme nezáväznú ponuku.",
     ),
     alternates: alternates(lang, "/"),
     applicationName: "MontHaly",

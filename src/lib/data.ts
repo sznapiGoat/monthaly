@@ -51,6 +51,11 @@ export type Hall = {
   name: string;
   /** Nadpis stránky a titulek, když se má lišit od názvu v kartách (kontrola klienta 8. 12. 2026). */
   heading?: string;
+  /** Titulek a popis pro vyhledávače, když mají být jiné než nadpis a úvod stránky. */
+  metaTitle?: string;
+  metaDescription?: string;
+  /** Odkaz na příbuzný typ haly pro návštěvníky, kteří hledali něco vedlejšího. */
+  also?: { title: string; text: string; href: string; label: string };
   short: string;
   group: HallGroup;
   tagline: string;
@@ -179,6 +184,16 @@ const hallList: Hall[] = [
   {
     slug: "letecke-hangary",
     name: "Letecké hangáry",
+    // Lidé hledají hlavně „hangáry“, „montované hangáry“ a „skladovací hangáry“ (Search Console 12/2026). Texty k schválení klientem.
+    heading: "Montované hangáry na míru",
+    metaTitle: "Montované hangáry na míru, letecké i skladovací",
+    metaDescription: "Montované hangáry pro letadla, ultralighty i techniku. Vrata navrhneme podle rozpětí křídel a výšky letadla. Podívejte se na hangáry v Náchodě a Vyškově, každý jsme postavili za 3 dny.",
+    also: {
+      title: "Hledáte skladovací hangár?",
+      text: "Pro zboží, materiál nebo techniku navrhneme skladovou halu. Vrata a opláštění přizpůsobíme tomu, co budete ukládat.",
+      href: "/haly/skladove-haly",
+      label: "Skladové haly",
+    },
     short: "Letadla, ultralighty a zázemí.",
     group: "hangary-dalsi",
     tagline: "Hangár s vraty podle rozpětí křídel a výšky letadla.",
@@ -753,6 +768,47 @@ export const realizations: Realization[] = [
       p("libeznice.webp", "Bílá skladová hala s potiskem loga v Líbeznicích a paletami před vjezdem"),
       p("libeznice-1.webp", "Boční pohled na skladovou halu v Líbeznicích"),
       p("libeznice-2.webp", "Montáž konstrukce haly v Líbeznicích s jeřábem a plošinami"),
+    ],
+  },
+  // Brněnské haly z archivu nelpet.cz (č. 62 a 67), bez jmen zákazníků.
+  {
+    slug: "skladova-hala-brno-13x25",
+    areaM2: 325,
+    place: "Brno",
+    coords: [49.195, 16.608],
+    title: "Skladová hala v Brně, 13 × 25 m",
+    kind: "Skladová hala",
+    category: "skladove",
+    hallType: "skladove-haly",
+    dimensions: "13 × 25 × 6 m",
+    summary: "Skladová hala v Brně s výškou 6 m pro regály a vysokozdvižný vozík. Stěny jsou z plechu, střecha z plachty propouští denní světlo. Montáž za tři dny.",
+    notes: ["Výška 6 m pro regály", "Plechové stěny, plachtová střecha", "Montáž za 3 dny"],
+    year: 2021,
+    assemblyDays: 3,
+    use: "Skladování",
+    photos: [
+      p("skladova-hala-brno-13x25.webp", "Skladová hala v Brně s plechovými stěnami a vraty"),
+      p("skladova-hala-brno-13x25-1.webp", "Regály a vysokozdvižný vozík ve skladové hale v Brně"),
+    ],
+  },
+  {
+    slug: "skladova-hala-brno-15x40",
+    areaM2: 600,
+    place: "Brno",
+    coords: [49.195, 16.608],
+    title: "Skladová hala v Brně, 15 × 40 m",
+    kind: "Skladová hala",
+    category: "skladove",
+    hallType: "skladove-haly",
+    dimensions: "15 × 40 × 4 m",
+    summary: "Plachtová skladová hala v Brně s plochou 600 m² bez vnitřních sloupů. Montáž zabrala dva dny.",
+    notes: ["Plocha 600 m² bez vnitřních sloupů", "Plachtové opláštění", "Montáž za 2 dny"],
+    year: 2022,
+    assemblyDays: 2,
+    use: "Skladování",
+    photos: [
+      p("skladova-hala-brno-15x40.webp", "Bílá plachtová skladová hala v Brně"),
+      p("skladova-hala-brno-15x40-1.webp", "Interiér skladové haly v Brně bez vnitřních sloupů"),
     ],
   },
   {

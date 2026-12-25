@@ -20,8 +20,8 @@ export const hallMeta = (lang: Lang, slug: string): Metadata => {
   const hall = getContent(lang).getHall(slug);
   if (!hall) return {};
   return {
-    title: hall.heading ?? `${hall.name} ${pick(lang)("na míru", "na mieru")}`,
-    description: hall.lead,
+    title: hall.metaTitle ?? hall.heading ?? `${hall.name} ${pick(lang)("na míru", "na mieru")}`,
+    description: hall.metaDescription ?? hall.lead,
     alternates: alternates(lang, `/haly/${hall.slug}`),
     openGraph: { images: [{ url: hall.photos[0].src }] },
   };
@@ -125,6 +125,14 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
               ))}
             </ul>
           </div>
+          {hall.also && (
+            <p className="mt-8 max-w-[70ch] text-[17px] leading-relaxed text-dim">
+              <strong className="font-semibold text-ink">{hall.also.title}</strong> {hall.also.text}{" "}
+              <Link href={l(hall.also.href)} className={link}>
+                {hall.also.label}
+              </Link>
+            </p>
+          )}
         </div>
       </section>
 

@@ -2,7 +2,7 @@
 // Klíčem je slug, ať se nic nerozjede, když se v data.ts změní pořadí.
 import type { Hall, HallGroup, RealizationCategory } from "./data";
 
-type HallText = Pick<Hall, "name" | "heading" | "short" | "points" | "pointsNote" | "tagline" | "lead" | "features" | "uses" | "prompt" | "specs" | "offer"> & { alts: string[] };
+type HallText = Pick<Hall, "name" | "heading" | "metaTitle" | "metaDescription" | "also" | "short" | "points" | "pointsNote" | "tagline" | "lead" | "features" | "uses" | "prompt" | "specs" | "offer"> & { alts: string[] };
 type RealizationText = { title: string; kind: string; summary: string; notes: string[]; use?: string; alts: string[] };
 
 export const skHallGroups: Record<HallGroup, { label: string; text: string }> = {
@@ -102,6 +102,15 @@ export const skHalls: Record<string, HallText> = {
   },
   "letecke-hangary": {
     name: "Letecké hangáre",
+    heading: "Montované hangáre na mieru",
+    metaTitle: "Montované hangáre na mieru, letecké aj skladovacie",
+    metaDescription: "Montované hangáre pre lietadlá, ultraľahké lietadlá aj techniku. Brány navrhneme podľa rozpätia krídel a výšky lietadla. Pozrite si hangáre v Náchode a Vyškove, každý sme postavili za 3 dni.",
+    also: {
+      title: "Hľadáte skladovací hangár?",
+      text: "Pre tovar, materiál alebo techniku navrhneme skladovú halu. Brány a opláštenie prispôsobíme tomu, čo budete skladovať.",
+      href: "/haly/skladove-haly",
+      label: "Skladové haly",
+    },
     short: "Lietadlá, ultraľahké lietadlá a zázemie.",
     tagline: "Hangár s bránami podľa rozpätia krídel a výšky lietadla.",
     lead: "Pri hangári rozhoduje každý prejazd a každý meter. Konštrukciu a brány navrhneme podľa rozpätia krídel, výšky lietadla a spôsobu manipulácie na ploche.",
@@ -415,6 +424,22 @@ export const skRealizations: Record<string, RealizationText> = {
       "Bočný pohľad na skladovú halu v Líbezniciach",
       "Montáž konštrukcie haly v Líbezniciach so žeriavom a plošinami",
     ],
+  },
+  "skladova-hala-brno-13x25": {
+    title: "Skladová hala v Brne, 13 × 25 m",
+    kind: "Skladová hala",
+    summary: "Skladová hala v Brne s výškou 6 m pre regály a vysokozdvižný vozík. Steny sú z plechu, strecha z plachty prepúšťa denné svetlo. Montáž za tri dni.",
+    notes: ["Výška 6 m pre regály", "Plechové steny, plachtová strecha", "Montáž za 3 dni"],
+    use: "Skladovanie",
+    alts: ["Skladová hala v Brne s plechovými stenami a bránou", "Regály a vysokozdvižný vozík v skladovej hale v Brne"],
+  },
+  "skladova-hala-brno-15x40": {
+    title: "Skladová hala v Brne, 15 × 40 m",
+    kind: "Skladová hala",
+    summary: "Plachtová skladová hala v Brne s plochou 600 m² bez vnútorných stĺpov. Montáž trvala dva dni.",
+    notes: ["Plocha 600 m² bez vnútorných stĺpov", "Plachtové opláštenie", "Montáž za 2 dni"],
+    use: "Skladovanie",
+    alts: ["Biela plachtová skladová hala v Brne", "Interiér skladovej haly v Brne bez vnútorných stĺpov"],
   },
   "sportovni-hala-brno": {
     title: "Športová hala v Brne",
