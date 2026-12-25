@@ -98,7 +98,7 @@ export function CookieConsent({ lang }: { lang: Lang }) {
           onClick={() => decide("all")}
           className="rounded-md bg-brand min-h-11 px-3 py-2 text-[14px] font-semibold sm:px-4 sm:py-3 sm:text-[15px] text-white transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] hover:bg-deep"
         >
-          {t("Povoluji vše", "Povoľujem všetko")}
+          {t("Přijmout vše", "Prijať všetko")}
         </button>
       </div>
     </div>
