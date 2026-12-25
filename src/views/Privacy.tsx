@@ -39,7 +39,7 @@ export function Privacy({ lang }: { lang: Lang }) {
         id: "cookies",
         h: "Cookies a měření návštěvnosti",
         p: [
-          "Bez souhlasu ukládá web do prohlížeče jen vaši volbu ohledně cookies (položka cookie-consent). Zůstane tam, dokud ji nesmažete nebo nezměníte.",
+          "Bez souhlasu ukládá web do prohlížeče jen dvě věci: vaši volbu ohledně cookies (položka cookie-consent) a na počítači informaci, že jste už viděli úvodní video, aby se znovu nespouštělo samo (položka hero-video-videno). Nikam je neposíláme a zůstanou tam, dokud je v prohlížeči nesmažete.",
           "Pokud zvolíte Přijmout vše, načteme také analytické nástroje třetích stran, které nám ukazují, které stránky se čtou a odkud návštěvníci přicházejí. Ukládají do prohlížeče cookies s platností až 2 roky. Právním základem je váš souhlas.",
           "Reklamní nástroje, které měří účinnost reklamy, se načtou rovněž jen s vaším souhlasem. Souhlas můžete kdykoli odvolat odkazem Nastavení cookies v patičce webu.",
         ],
@@ -91,7 +91,7 @@ export function Privacy({ lang }: { lang: Lang }) {
         id: "cookies",
         h: "Cookies a meranie návštevnosti",
         p: [
-          "Bez súhlasu ukladá web do prehliadača len vašu voľbu týkajúcu sa cookies (položka cookie-consent). Zostane tam, kým ju nezmažete alebo nezmeníte.",
+          "Bez súhlasu ukladá web do prehliadača len dve veci: vašu voľbu týkajúcu sa cookies (položka cookie-consent) a na počítači informáciu, že ste už videli úvodné video, aby sa znova nespúšťalo samo (položka hero-video-videno). Nikam ich neposielame a zostanú tam, kým ich v prehliadači nevymažete.",
           "Ak zvolíte Prijať všetko, načítame aj analytické nástroje tretích strán, ktoré nám ukazujú, ktoré stránky sa čítajú a odkiaľ návštevníci prichádzajú. Ukladajú do prehliadača cookies s platnosťou až 2 roky. Právnym základom je váš súhlas.",
           "Reklamné nástroje, ktoré merajú účinnosť reklamy, sa načítajú rovnako len s vaším súhlasom. Súhlas môžete kedykoľvek odvolať odkazom Nastavenie cookies v pätičke webu.",
         ],
