@@ -129,6 +129,53 @@ dialog::backdrop {
   background: rgb(22 26 45 / 0.92);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  /* Časté otázky: odpověď se plynule rozbalí. Kde to prohlížeč neumí, otevře se hned jako dřív. */
+  @supports (interpolate-size: allow-keywords) {
+    .faq { interpolate-size: allow-keywords; }
+    .faq::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: block-size 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease-out, content-visibility 0.24s allow-discrete;
+    }
+    .faq[open]::details-content { block-size: auto; opacity: 1; }
+  }
+
+  /* Galerie: otevře a zavře se prolnutím, zavření rychleji. */
+  .gallery, .gallery::backdrop {
+    opacity: 0;
+    transition: opacity 0.14s ease-out, display 0.14s allow-discrete, overlay 0.14s allow-discrete;
+  }
+  .gallery[open], .gallery[open]::backdrop {
+    opacity: 1;
+    transition-duration: 0.2s;
+  }
+  @starting-style {
+    .gallery[open], .gallery[open]::backdrop { opacity: 0; }
+  }
+
+  /* Postup na úvodce: čára se s posouváním dokreslí od prvního kroku k poslednímu (na mobilu každý krok zvlášť). */
+  @supports (animation-timeline: view()) {
+    .step-line {
+      animation: step-draw linear both;
+      animation-timeline: view();
+      animation-range: cover 12% cover 40%;
+    }
+    @media (min-width: 768px) {
+      .steps { view-timeline: --steps; }
+      .step-line {
+        animation-timeline: --steps;
+        animation-range: cover calc(16% + var(--i) * 9%) cover calc(25% + var(--i) * 9%);
+      }
+    }
+  }
+}
+@keyframes step-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 /* Hero: nástup textu (nadpis, odstavec, tlačítka po sobě). */
 @keyframes hero-in {
   from { opacity: 0; transform: translateY(16px); }

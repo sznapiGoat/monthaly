@@ -85,7 +85,7 @@ export function Gallery({ lang, photos }: { lang: Lang; photos: Photo[] }) {
         onClick={(e) => {
           if (outsidePhoto(e)) dialog.current?.close();
         }}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-white"
+        className="gallery m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-white"
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between gap-4 px-5 py-4 text-[14px] sm:px-8">

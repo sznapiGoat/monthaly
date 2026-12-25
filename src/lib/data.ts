@@ -89,6 +89,8 @@ const hallList: Hall[] = [
     slug: "skladove-haly",
     name: "Skladové haly",
     heading: "Skladové haly na míru",
+    metaTitle: "Montované skladové haly na míru",
+    metaDescription: "Montované skladové haly na míru. Halu 15 × 30 m v Lhotce nad Bečvou jsme postavili za 2 dny. Podívejte se na fotky a napište nám, co potřebujete skladovat.",
     short: "Zboží, materiál a logistika.",
     group: "skladovani",
     tagline: "Sklad navržený podle zboží, techniky a manipulace.",
@@ -121,6 +123,7 @@ const hallList: Hall[] = [
     slug: "sportovni-haly",
     name: "Sportovní haly",
     heading: "Montované sportovní haly",
+    metaDescription: "Montované sportovní haly na míru, celoroční i sezónní. V Brně jsme postavili halu 25 × 38 m pro beachvolejbal, bez středových sloupů. Podívejte se na fotky.",
     short: "Trénink, zápasy a volný čas.",
     group: "sport-jezdectvi",
     tagline: "V létě otevřené boční stěny, v zimě komfortní zázemí pro sport.",
@@ -153,7 +156,7 @@ const hallList: Hall[] = [
     slug: "jezdecke-haly",
     name: "Jezdecké haly",
     heading: "Jezdecké haly a kryté jízdárny",
-    metaDescription: "Jezdecké haly a kryté jízdárny na míru. V Lojovicích jsme postavili jízdárnu 21,2 × 65 m, montáž trvala 2 týdny. Podívejte se na fotky a napište nám, jak velkou plochu potřebujete.",
+    metaDescription: "Jezdecké haly a kryté jízdárny na míru. V Lojovicích jsme postavili jízdárnu 21,2 × 65 m, montáž trvala 2 týdny. Podívejte se na fotky a napište nám.",
     short: "Kryté jízdárny a tréninkové areály.",
     group: "sport-jezdectvi",
     tagline: "Krytá jízdárna pro trénink bez ohledu na počasí.",
@@ -188,7 +191,7 @@ const hallList: Hall[] = [
     // Lidé hledají hlavně „hangáry“, „montované hangáry“ a „skladovací hangáry“ (Search Console 12/2026). Texty k schválení klientem.
     heading: "Montované hangáry na míru",
     metaTitle: "Montované hangáry na míru, letecké i skladovací",
-    metaDescription: "Montované hangáry pro letadla, ultralighty i techniku. Vrata navrhneme podle rozpětí křídel a výšky letadla. Podívejte se na hangáry v Náchodě a Vyškově, každý jsme postavili za 3 dny.",
+    metaDescription: "Montované hangáry na míru pro letadla, ultralighty i techniku. V Náchodě a Vyškově jsme každý postavili za 3 dny. Podívejte se na fotky a rozměry.",
     also: {
       title: "Hledáte skladovací hangár?",
       text: "Pro zboží, materiál nebo techniku navrhneme skladovou halu. Vrata a opláštění přizpůsobíme tomu, co budete ukládat.",
@@ -226,6 +229,7 @@ const hallList: Hall[] = [
   {
     slug: "vyrobni-haly",
     name: "Výrobní haly",
+    metaTitle: "Montované výrobní haly na míru",
     short: "Dílny, montáž a výroba.",
     group: "vyroba-zemedelstvi",
     tagline: "Hala navržená podle výrobního toku a technologií.",
@@ -258,6 +262,7 @@ const hallList: Hall[] = [
   {
     slug: "zemedelske-haly",
     name: "Zemědělské haly",
+    metaTitle: "Montované zemědělské haly na míru",
     short: "Technika, sklizeň a zásoby.",
     group: "vyroba-zemedelstvi",
     tagline: "Zázemí pro techniku, sklizeň a uskladnění plodin.",
@@ -319,6 +324,7 @@ const hallList: Hall[] = [
   {
     slug: "nuzkove-stany",
     name: "Nůžkové stany",
+    metaDescription: "Nůžkový stan postavíte během chvíle bez nářadí a převezete ho i v osobním autě. Konstrukce HEXAGON drží stabilitu i za méně příznivého počasí.",
     short: "Rychlé zastřešení na trhy a akce.",
     group: "hangary-dalsi",
     // Texty od klienta (2. 12. 2026), podklad tentino.cz. Nahrazují starší parametry ze záznamů nelpet.cz.

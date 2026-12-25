@@ -13,12 +13,30 @@ import { container, link, tap } from "@/lib/ui";
 
 export const realizationParams = () => realizations.map((r) => ({ slug: r.slug }));
 
+// Popis pro Google: celé věty ze souhrnu do 155 znaků (delší Google usekne), krátké doplní rozměry, montáž a výzva.
+const META_MAX = 155;
+const metaText = (lang: Lang, item: NonNullable<ReturnType<ReturnType<typeof getContent>["getRealization"]>>) => {
+  const t = pick(lang);
+  const [first, ...rest] = item.summary.split(/(?<=\.)\s+(?=\p{Lu})/u);
+  let out = first;
+  const add = (s: string) => {
+    if (out.length + 1 + s.length > META_MAX) return false;
+    out += ` ${s}`;
+    return true;
+  };
+  for (const s of rest) if (!add(s)) break;
+  if (item.dimensions && !/\d\s×\s\d/.test(out)) add(`${t("Rozměry", "Rozmery")} ${item.dimensions}.`);
+  if (item.assemblyDays && !/mont[áa]ž (za|trvala|zabrala|obou|oboch)|postav/i.test(out)) add(`${t("Montáž", "Montáž")} ${days(lang, item.assemblyDays)}.`);
+  add(t("Podívejte se na fotky.", "Pozrite si fotky."));
+  return out;
+};
+
 export const realizationMeta = (lang: Lang, slug: string): Metadata => {
   const item = getContent(lang).getRealization(slug);
   if (!item) return {};
   return {
     title: item.title,
-    description: item.summary,
+    description: metaText(lang, item),
     alternates: alternates(lang, `/realizace/${item.slug}`),
     openGraph: { images: [{ url: item.photos[0].src }] },
   };
@@ -47,10 +65,13 @@ export function Realization({ lang, slug }: { lang: Lang; slug: string }) {
     ...(item.assemblyDays ? [{ k: t("Montáž", "Montáž"), v: days(lang, item.assemblyDays) }] : []),
   ];
 
+  // Sloupce podle počtu údajů, ať poslední nezůstane sám na druhém řádku.
+  const cols = specs.length === 5 ? "md:grid-cols-3 lg:grid-cols-5" : specs.length === 6 || specs.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4";
+
   return (
     <>
       <PageIntro lang={lang} crumbs={[{ href: "/realizace", label: t("Realizace", "Realizácie") }, { label: item.place }]} title={item.title}>
-        <dl className="mt-10 grid grid-cols-2 border-t border-ink md:grid-cols-4">
+        <dl className={`mt-10 grid grid-cols-2 border-t border-ink ${cols}`}>
           {specs.map((s) => (
             <div key={s.k} className={`border-b border-line py-4 pr-4 ${"wide" in s ? "max-[479px]:col-span-2" : ""}`}>
               <dt className="text-[13px] text-dim">{s.k}</dt>

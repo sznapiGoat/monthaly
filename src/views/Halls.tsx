@@ -13,10 +13,10 @@ import { container, link, tap } from "@/lib/ui";
 export const hallsMeta = (lang: Lang): Metadata => {
   const t = pick(lang);
   return {
-    title: t("Montované haly podle využití: sklady, sport, jízdárny, výroba", "Montované haly podľa využitia: sklady, šport, jazdiarne, výroba"),
+    title: t("Montované haly: sklady, sport, jízdárny, výroba", "Montované haly: sklady, šport, jazdiarne, výroba"),
     description: t(
       "Montované haly podle účelu: sklady, sportovní haly a kryté jízdárny, výroba a zemědělství, hangáry a stany. Jakýkoli rozměr na míru podle využití a místa stavby.",
-      "Montované haly podľa účelu: sklady, športové haly a kryté jazdiarne, výroba a poľnohospodárstvo, hangáre a stany. Akýkoľvek rozmer na mieru podľa využitia a miesta stavby.",
+      "Montované haly podľa účelu: sklady, športové haly a kryté jazdiarne, výroba a poľnohospodárstvo, hangáre a stany. Každý rozmer na mieru.",
     ),
     alternates: alternates(lang, "/haly"),
   };

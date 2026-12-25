@@ -16,6 +16,8 @@ export const skHalls: Record<string, HallText> = {
   "skladove-haly": {
     name: "Skladové haly",
     heading: "Skladové haly na mieru",
+    metaTitle: "Montované skladové haly na mieru",
+    metaDescription: "Montované skladové haly na mieru. Halu 15 × 30 m v obci Lhotka nad Bečvou sme postavili za 2 dni. Pozrite si fotky a napíšte nám, čo potrebujete skladovať.",
     short: "Tovar, materiál a logistika.",
     tagline: "Sklad navrhnutý podľa tovaru, techniky a manipulácie.",
     lead: "Dobre navrhnutý sklad vám uľahčí každodennú prevádzku. Spoločne navrhneme rozmery, vjazdy a opláštenie podľa toho, čo skladujete a ako s materiálom manipulujete.",
@@ -45,6 +47,7 @@ export const skHalls: Record<string, HallText> = {
   "sportovni-haly": {
     name: "Športové haly",
     heading: "Montované športové haly",
+    metaDescription: "Montované športové haly na mieru, celoročné aj sezónne. V Brne sme postavili halu 25 × 38 m na plážový volejbal, bez stredových stĺpov. Pozrite si fotky.",
     short: "Tréning, zápasy a voľný čas.",
     tagline: "V lete otvorené bočné steny, v zime komfortné zázemie pre šport.",
     lead: "Na tréning, zápasy aj voľný čas. Športovú halu pripravíme okolo konkrétneho športu, potrebnej svetlej výšky a podmienok celoročnej alebo sezónnej prevádzky.",
@@ -74,7 +77,7 @@ export const skHalls: Record<string, HallText> = {
   "jezdecke-haly": {
     name: "Jazdecké haly",
     heading: "Jazdecké haly a kryté jazdiarne",
-    metaDescription: "Jazdecké haly a kryté jazdiarne na mieru. V Lojoviciach sme postavili jazdiareň 21,2 × 65 m, montáž trvala 2 týždne. Pozrite si fotky a napíšte nám, akú veľkú plochu potrebujete.",
+    metaDescription: "Jazdecké haly a kryté jazdiarne na mieru. V Lojoviciach sme postavili jazdiareň 21,2 × 65 m, montáž trvala 2 týždne. Pozrite si fotky a napíšte nám.",
     short: "Kryté jazdiarne a tréningové areály.",
     tagline: "Krytá jazdiareň na tréning bez ohľadu na počasie.",
     lead: "Krytá jazdiareň vytvára priestor na pravidelný tréning. Návrh prispôsobíme rozmerom jazdeckej plochy, prístupu do areálu a požiadavkám na svetlo a vetranie.",
@@ -105,7 +108,7 @@ export const skHalls: Record<string, HallText> = {
     name: "Letecké hangáre",
     heading: "Montované hangáre na mieru",
     metaTitle: "Montované hangáre na mieru, letecké aj skladovacie",
-    metaDescription: "Montované hangáre pre lietadlá, ultraľahké lietadlá aj techniku. Brány navrhneme podľa rozpätia krídel a výšky lietadla. Pozrite si hangáre v Náchode a Vyškove, každý sme postavili za 3 dni.",
+    metaDescription: "Montované hangáre na mieru pre lietadlá aj techniku. V Náchode a Vyškove sme každý postavili za 3 dni. Pozrite si fotky a rozmery.",
     also: {
       title: "Hľadáte skladovací hangár?",
       text: "Pre tovar, materiál alebo techniku navrhneme skladovú halu. Brány a opláštenie prispôsobíme tomu, čo budete skladovať.",
@@ -140,6 +143,7 @@ export const skHalls: Record<string, HallText> = {
   },
   "vyrobni-haly": {
     name: "Výrobné haly",
+    metaTitle: "Montované výrobné haly na mieru",
     short: "Dielne, montáž a výroba.",
     tagline: "Hala navrhnutá podľa výrobného toku a technológií.",
     lead: "Výrobná hala má nadväzovať na vašu prevádzku. Pri návrhu vychádzame z rozmiestnenia technológií, pohybu materiálu a požiadaviek na pracovné prostredie.",
@@ -169,6 +173,7 @@ export const skHalls: Record<string, HallText> = {
   },
   "zemedelske-haly": {
     name: "Poľnohospodárske haly",
+    metaTitle: "Montované poľnohospodárske haly na mieru",
     short: "Technika, zber úrody a zásoby.",
     tagline: "Zázemie pre techniku, zber úrody a uskladnenie plodín.",
     lead: "Pre techniku, zber úrody aj každodennú prácu. Poľnohospodárske haly pripravujeme s dôrazom na praktické vjazdy, vetranie a nadväznosť na hospodársky areál.",
@@ -224,6 +229,7 @@ export const skHalls: Record<string, HallText> = {
   },
   "nuzkove-stany": {
     name: "Nožnicové stany",
+    metaDescription: "Nožnicový stan postavíte za chvíľu bez náradia a prevezete ho aj v osobnom aute. Konštrukcia HEXAGON drží stabilitu aj pri menej priaznivom počasí.",
     short: "Rýchle zastrešenie na trhy a akcie.",
     tagline: "Rýchle zastrešenie na trhy, firemné akcie aj športové zázemie.",
     lead: "Stan postavíte za chvíľu bez použitia náradia a jednoducho ho prevezete aj v osobnom aute. Šesťuholníková konštrukcia HEXAGON zaisťuje spoľahlivú stabilitu aj pri menej priaznivých poveternostných podmienkach.",

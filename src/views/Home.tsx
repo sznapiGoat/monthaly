@@ -9,7 +9,7 @@ import { HeroText } from "@/components/sekce/HeroText";
 import { Model3D } from "@/components/sekce/Model3D";
 import { getContent } from "@/lib/content";
 import { testimonials } from "@/lib/data";
-import { areaText, localize, pick, type Lang } from "@/lib/i18n";
+import { absolute, areaText, localize, pick, type Lang } from "@/lib/i18n";
 import { nbsp } from "@/lib/typo";
 import { btn, container, link, tap } from "@/lib/ui";
 
@@ -89,8 +89,12 @@ export function Home({ lang }: { lang: Lang }) {
   // Pod třemi hlavními jen výběr, celý seznam je na stránce Realizace.
   const rest = realizations.filter((r) => !featured.some((f) => f.slug === r.slug)).slice(0, 8);
 
+  // Název webu, který Google ukáže nad adresou ve výsledcích.
+  const site = { "@context": "https://schema.org", "@type": "WebSite", name: "MontHaly", url: `${absolute(lang, "/")}/` };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(site) }} />
       {/* Hero */}
       <section id="hero" className="relative isolate overflow-clip bg-night pt-16 text-white">
         <HeroFoto lang={lang} />
@@ -274,10 +278,11 @@ export function Home({ lang }: { lang: Lang }) {
               )}
             </p>
           </div>
-          <ol className="mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
-            {steps.map((s) => (
-              <li key={s.title} className="relative pt-8">
+          <ol className="steps mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
+            {steps.map((s, i) => (
+              <li key={s.title} className="relative pt-8" style={{ "--i": i } as React.CSSProperties}>
                 <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-line" />
+                <span aria-hidden className="step-line absolute inset-x-0 top-0 h-px origin-left bg-azure" />
                 <span aria-hidden className="absolute -top-[4px] left-0 h-[9px] w-[9px] rounded-full bg-azure" />
                 <h3 className="text-[19px] font-bold leading-snug text-ink">{s.short}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-dim">{s.shortText}</p>
