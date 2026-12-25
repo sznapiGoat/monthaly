@@ -18,7 +18,7 @@ export function Testimonials({ lang, items, title }: { lang: Lang; items: Item[]
   return (
     <section aria-labelledby="hodnoceni" className="border-t border-line py-20 md:py-28">
       <div className={container}>
-        <h2 id="hodnoceni" className="scroll-mt-28 font-display text-[40px] leading-[0.95] text-ink sm:text-[51px]">
+        <h2 id="hodnoceni" className="font-display text-[40px] leading-[0.95] text-ink sm:text-[51px]">
           {title ?? t("Co říkají zákazníci", "Čo hovoria zákazníci")}
         </h2>
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">

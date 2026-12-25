@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { PageIntro } from "@/components/PageIntro";
 import { QuoteForm } from "@/components/QuoteForm";
 import { getContent } from "@/lib/content";
-import { testimonials } from "@/lib/data";
 import { alternates, pick, type Lang } from "@/lib/i18n";
 import { container } from "@/lib/ui";
 
@@ -22,7 +21,6 @@ export const quoteMeta = (lang: Lang): Metadata => {
 export function Quote({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const { halls } = getContent(lang);
-  const review = testimonials.find((x) => x.name === "Jiří Hebelka")!;
 
   return (
     <>
@@ -41,12 +39,6 @@ export function Quote({ lang }: { lang: Lang }) {
           <Suspense fallback={<div className="min-h-[600px]" />}>
             <QuoteForm lang={lang} halls={halls.map(({ slug, name }) => ({ slug, name }))} />
           </Suspense>
-          <figure className="mt-16 max-w-[62ch] border-t border-line pt-6">
-            <blockquote lang="cs" className="text-[17px] leading-relaxed text-ink">„{review.text}“</blockquote>
-            <figcaption className="mt-3 text-[14px] text-dim">
-              <span className="font-semibold text-ink">{review.name}</span>, {t("zákazník", "zákazník")}
-            </figcaption>
-          </figure>
         </div>
       </section>
     </>

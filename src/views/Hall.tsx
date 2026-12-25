@@ -228,11 +228,6 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
 
       {isTent && <Testimonials lang={lang} items={testimonials.filter((x) => x.topic === "stany")} title={t("Co říkají zákazníci o stanech", "Čo hovoria zákazníci o stanoch")} />}
 
-      {/* Jen u skladových hal: realizací je tam dost, takže z recenze není poznat, komu která hala patří. */}
-      {hall.slug === "skladove-haly" && (
-        <Testimonials lang={lang} items={["Petr Hronek", "Martin Mičánek", "Jiří Hebelka"].map((name) => testimonials.find((x) => x.name === name)!)} />
-      )}
-
       {/* Otázky jsou o halách, u stanů je nemá smysl ukazovat. */}
       {!isTent && (
       <section className="border-t border-line py-20 md:py-28">

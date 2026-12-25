@@ -84,7 +84,7 @@ export function Home({ lang }: { lang: Lang }) {
     },
   ];
 
-  const homeTestimonials = ["Petr Hronek", "Martin Mičánek", "Roman Šindelář", "Jiří Hebelka"];
+  const homeTestimonials = ["Martin Mičánek", "Petr Hronek", "Roman Šindelář", "Jiří Hebelka"];
   const featured = ["skladova-hala-lhotka-nad-becvou", "sportovni-hala-brno", "jezdecka-hala-lojovice"].map((s) => getRealization(s)!);
   // Pod třemi hlavními jen výběr, celý seznam je na stránce Realizace.
   const rest = realizations.filter((r) => !featured.some((f) => f.slug === r.slug)).slice(0, 8);
