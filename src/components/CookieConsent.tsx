@@ -76,11 +76,11 @@ export function CookieConsent({ lang }: { lang: Lang }) {
       className="fixed inset-x-3 bottom-3 z-50 rounded-md border border-line bg-white p-3.5 text-ink shadow-[0_8px_30px_rgb(22_26_45/0.18)] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-[420px] sm:p-5"
     >
       <p className="text-[13px] leading-snug text-dim sm:text-[15px] sm:leading-relaxed">
-        {/* Na mobilu jen podstatná věta, ať lišta nezakrývá tlačítka v úvodu a volby v poptávce. */}
-        <span className="max-sm:hidden">
-          {t("Nezbytné cookies potřebuje web ke svému fungování.", "Nevyhnutné cookies potrebuje web na svoje fungovanie.")}{" "}
-        </span>
-        {t("Analytické a reklamní cookies použijeme jen s vaším souhlasem.", "Analytické a reklamné cookies použijeme len s vaším súhlasom.")}{" "}
+        <strong className="font-semibold text-ink">{t("Bez povolení nestavíme.", "Bez povolenia nestaviame.")}</strong>{" "}
+        {t(
+          "Platí to i pro analytické a reklamní cookies, použijeme je jen s vaším souhlasem.",
+          "Platí to aj pre analytické a reklamné cookies, použijeme ich len s vaším súhlasom.",
+        )}{" "}
         <Link href={localize(lang, "/ochrana-osobnich-udaju#cookies")} className="font-semibold text-link underline underline-offset-4">
           {t("Více informací", "Viac informácií")}
         </Link>
@@ -98,7 +98,7 @@ export function CookieConsent({ lang }: { lang: Lang }) {
           onClick={() => decide("all")}
           className="rounded-md bg-brand min-h-11 px-3 py-2 text-[14px] font-semibold sm:px-4 sm:py-3 sm:text-[15px] text-white transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] hover:bg-deep"
         >
-          {t("Přijmout vše", "Prijať všetko")}
+          {t("Povoluji vše", "Povoľujem všetko")}
         </button>
       </div>
     </div>

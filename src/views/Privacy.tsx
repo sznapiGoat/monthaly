@@ -40,7 +40,7 @@ export function Privacy({ lang }: { lang: Lang }) {
         h: "Cookies a měření návštěvnosti",
         p: [
           "Bez souhlasu ukládá web do prohlížeče jen vaši volbu ohledně cookies (položka cookie-consent). Zůstane tam, dokud ji nesmažete nebo nezměníte.",
-          "Pokud zvolíte Přijmout vše, načteme také analytické nástroje třetích stran, které nám ukazují, které stránky se čtou a odkud návštěvníci přicházejí. Ukládají do prohlížeče cookies s platností až 2 roky. Právním základem je váš souhlas.",
+          "Pokud zvolíte Povoluji vše, načteme také analytické nástroje třetích stran, které nám ukazují, které stránky se čtou a odkud návštěvníci přicházejí. Ukládají do prohlížeče cookies s platností až 2 roky. Právním základem je váš souhlas.",
           "Reklamní nástroje, které měří účinnost reklamy, se načtou rovněž jen s vaším souhlasem. Souhlas můžete kdykoli odvolat odkazem Nastavení cookies v patičce webu.",
         ],
       },
@@ -92,7 +92,7 @@ export function Privacy({ lang }: { lang: Lang }) {
         h: "Cookies a meranie návštevnosti",
         p: [
           "Bez súhlasu ukladá web do prehliadača len vašu voľbu týkajúcu sa cookies (položka cookie-consent). Zostane tam, kým ju nezmažete alebo nezmeníte.",
-          "Ak zvolíte Prijať všetko, načítame aj analytické nástroje tretích strán, ktoré nám ukazujú, ktoré stránky sa čítajú a odkiaľ návštevníci prichádzajú. Ukladajú do prehliadača cookies s platnosťou až 2 roky. Právnym základom je váš súhlas.",
+          "Ak zvolíte Povoľujem všetko, načítame aj analytické nástroje tretích strán, ktoré nám ukazujú, ktoré stránky sa čítajú a odkiaľ návštevníci prichádzajú. Ukladajú do prehliadača cookies s platnosťou až 2 roky. Právnym základom je váš súhlas.",
           "Reklamné nástroje, ktoré merajú účinnosť reklamy, sa načítajú rovnako len s vaším súhlasom. Súhlas môžete kedykoľvek odvolať odkazom Nastavenie cookies v pätičke webu.",
         ],
       },
