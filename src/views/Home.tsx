@@ -11,7 +11,7 @@ import { getContent } from "@/lib/content";
 import { testimonials } from "@/lib/data";
 import { areaText, localize, pick, type Lang } from "@/lib/i18n";
 import { nbsp } from "@/lib/typo";
-import { btn, container, link } from "@/lib/ui";
+import { btn, container, link, tap } from "@/lib/ui";
 
 const h2 = "font-display text-[40px] leading-[0.95] text-ink sm:text-[51px]";
 const lead = "mt-5 max-w-[60ch] text-[17px] leading-relaxed text-dim";
@@ -251,7 +251,7 @@ export function Home({ lang }: { lang: Lang }) {
               </li>
             ))}
             <li className="flex items-center">
-              <Link href={l("/realizace")} className={link}>
+              <Link href={l("/realizace")} className={`${link} ${tap} self-start`}>
                 {t("Všechny realizace s fotografiemi", "Všetky realizácie s fotografiami")}
               </Link>
             </li>
@@ -316,10 +316,10 @@ export function Home({ lang }: { lang: Lang }) {
               <Faq items={[0, 1, 3, 5].map((i) => faq[i])} />
             </div>
             <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-              <Link href={l("/jak-pracujeme#otazky")} className={link}>
+              <Link href={l("/jak-pracujeme#otazky")} className={`${link} ${tap}`}>
                 {t("Všechny otázky", "Všetky otázky")}
               </Link>
-              <Link href={l("/kontakt")} className={link}>
+              <Link href={l("/kontakt")} className={`${link} ${tap}`}>
                 {t("Zeptejte se nás", "Opýtajte sa nás")}
               </Link>
             </div>

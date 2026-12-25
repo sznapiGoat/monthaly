@@ -8,7 +8,7 @@ import { getContent } from "@/lib/content";
 import type { HallGroup } from "@/lib/data";
 import { alternates, localize, pick, type Lang } from "@/lib/i18n";
 import { quoteOptions } from "@/lib/quote";
-import { container, link } from "@/lib/ui";
+import { container, link, tap } from "@/lib/ui";
 
 export const hallsMeta = (lang: Lang): Metadata => {
   const t = pick(lang);
@@ -122,7 +122,7 @@ export function Halls({ lang }: { lang: Lang }) {
                 "Opíšte, čo chcete zastrešiť. Prejdeme vhodnú veľkosť, varianty opláštenia a prípravu miesta.",
               )}
             </p>
-            <Link href={l("/jak-pracujeme#otazky")} className={`${link} mt-6 inline-block`}>
+            <Link href={l("/jak-pracujeme#otazky")} className={`${link} ${tap} mt-6 inline-block`}>
               {t("Všechny otázky", "Všetky otázky")}
             </Link>
           </div>

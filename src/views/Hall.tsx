@@ -12,7 +12,7 @@ import { getContent } from "@/lib/content";
 import { halls, testimonials } from "@/lib/data";
 import { hasLongWord } from "@/lib/typo";
 import { alternates, localize, pick, type Lang } from "@/lib/i18n";
-import { btn, container, link } from "@/lib/ui";
+import { btn, container, link, tap } from "@/lib/ui";
 
 export const hallParams = () => halls.map((h) => ({ slug: h.slug }));
 
@@ -144,7 +144,7 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
               <div>
                 <h2 className="font-display text-[38px] leading-[0.94] text-ink sm:text-[45px]">{t("Z praxe", "Z praxe")}</h2>
               </div>
-              <Link href={l("/realizace")} className={link}>
+              <Link href={l("/realizace")} className={`${link} ${tap} self-start`}>
                 {t("Všechny realizace", "Všetky realizácie")}
               </Link>
             </div>
@@ -203,6 +203,9 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
             <p className="mt-5 max-w-[40ch] text-[16px] leading-relaxed text-dim">
               {t("Konkrétní rozměry, opláštění a vybavení navrhneme pro vaši halu a místo stavby.", "Konkrétne rozmery, opláštenie a vybavenie navrhneme pre vašu halu a miesto stavby.")}
             </p>
+            <Link href={l("/cena-montovane-haly")} className={`${link} ${tap} mt-5 inline-block`}>
+              {t("Co ovlivňuje cenu haly", "Čo ovplyvňuje cenu haly")}
+            </Link>
           </div>
           <dl className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
             {specs.map((s) => (
@@ -239,7 +242,7 @@ export function Hall({ lang, slug }: { lang: Lang; slug: string }) {
             <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-dim">
               {t("Na co se zákazníci ptají, než pošlou poptávku.", "Na čo sa zákazníci pýtajú, než pošlú dopyt.")}
             </p>
-            <Link href={l("/jak-pracujeme#otazky")} className={`${link} mt-6 inline-block`}>
+            <Link href={l("/jak-pracujeme#otazky")} className={`${link} ${tap} mt-6 inline-block`}>
               {t("Všechny otázky", "Všetky otázky")}
             </Link>
           </div>

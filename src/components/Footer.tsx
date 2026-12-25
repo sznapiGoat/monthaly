@@ -35,10 +35,10 @@ export function Footer({ lang }: { lang: Lang }) {
 
         <div className="md:col-span-5 xl:col-span-3">
           <h2 className={heading}>{t("Montované haly", "Montované haly")}</h2>
-          <ul className="mt-5 space-y-2.5 text-[15px]">
+          <ul className="mt-3 text-[15px] md:mt-5 md:space-y-2.5">
             {halls.map((h) => (
               <li key={h.slug}>
-                <Link href={l(`/haly/${h.slug}`)} className="hover:text-white">
+                <Link href={l(`/haly/${h.slug}`)} className="block py-2.5 md:inline md:py-0 hover:text-white">
                   {h.name}
                 </Link>
               </li>
@@ -48,21 +48,21 @@ export function Footer({ lang }: { lang: Lang }) {
 
         <div className="md:col-span-3 xl:col-span-2">
           <h2 className={heading}>MontHaly</h2>
-          <ul className="mt-5 space-y-2.5 text-[15px]">
+          <ul className="mt-3 text-[15px] md:mt-5 md:space-y-2.5">
             <li>
-              <Link href={l("/realizace")} className="hover:text-white">{t("Realizace", "Realizácie")}</Link>
+              <Link href={l("/realizace")} className="block py-2.5 md:inline md:py-0 hover:text-white">{t("Realizace", "Realizácie")}</Link>
             </li>
             <li>
-              <Link href={l("/jak-pracujeme")} className="hover:text-white">{t("Jak pracujeme", "Ako pracujeme")}</Link>
+              <Link href={l("/jak-pracujeme")} className="block py-2.5 md:inline md:py-0 hover:text-white">{t("Jak pracujeme", "Ako pracujeme")}</Link>
             </li>
             <li>
-              <Link href={l("/cena-montovane-haly")} className="hover:text-white">{t("Cena haly", "Cena haly")}</Link>
+              <Link href={l("/cena-montovane-haly")} className="block py-2.5 md:inline md:py-0 hover:text-white">{t("Cena haly", "Cena haly")}</Link>
             </li>
             <li>
-              <Link href={l("/kontakt")} className="hover:text-white">Kontakt</Link>
+              <Link href={l("/kontakt")} className="block py-2.5 md:inline md:py-0 hover:text-white">Kontakt</Link>
             </li>
             <li>
-              <Link href={l("/poptavka")} className="hover:text-white">{t("Nezávazná poptávka", "Nezáväzný dopyt")}</Link>
+              <Link href={l("/poptavka")} className="block py-2.5 md:inline md:py-0 hover:text-white">{t("Nezávazná poptávka", "Nezáväzný dopyt")}</Link>
             </li>
           </ul>
         </div>
@@ -71,11 +71,11 @@ export function Footer({ lang }: { lang: Lang }) {
           <h2 className={heading}>{t("Jsme vám k dispozici", "Sme vám k dispozícii")}</h2>
           <a
             href={`tel:${company.phone}`}
-            className="mt-5 block whitespace-nowrap font-display text-[29px] leading-[0.9] tabular-nums md:text-[22px] lg:text-[29px] text-white hover:text-azure-soft"
+            className="mt-3 block whitespace-nowrap py-2 md:mt-5 md:py-0 font-display text-[29px] leading-[0.9] tabular-nums md:text-[22px] lg:text-[29px] text-white hover:text-azure-soft"
           >
             {company.phoneIntl}
           </a>
-          <a href={`mailto:${company.email}`} className="mt-3 block text-[15px] hover:text-white">
+          <a href={`mailto:${company.email}`} className="mt-1 block py-2.5 text-[15px] hover:text-white md:mt-3 md:py-0">
             {company.email}
           </a>
         </div>
@@ -91,14 +91,14 @@ export function Footer({ lang }: { lang: Lang }) {
               "Spoločnosť MontHaly s.r.o. je oprávneným používateľom značky NELPET, domén nelpet.cz a nelpet.sk a právnym nástupcom portfólia realizácií spoločnosti NELPET s.r.o.",
             )}
           </p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href={l("/ochrana-osobnich-udaju")} className="hover:text-white">
+          <div className="flex flex-wrap gap-x-6 md:gap-y-2">
+            <Link href={l("/ochrana-osobnich-udaju")} className="py-2.5 md:py-0 hover:text-white">
               {t("Ochrana osobních údajů", "Ochrana osobných údajov")}
             </Link>
-            <Link href={l("/mimosoudni-reseni-spotrebitelskych-sporu")} className="hover:text-white">
+            <Link href={l("/mimosoudni-reseni-spotrebitelskych-sporu")} className="py-2.5 md:py-0 hover:text-white">
               {t("Spotřebitelské spory", "Spotrebiteľské spory")}
             </Link>
-            <CookieSettingsButton className="text-left hover:text-white" label={t("Nastavení cookies", "Nastavenie cookies")} />
+            <CookieSettingsButton className="py-2.5 text-left md:py-0 hover:text-white" label={t("Nastavení cookies", "Nastavenie cookies")} />
           </div>
         </div>
       </div>

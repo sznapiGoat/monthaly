@@ -153,6 +153,7 @@ const hallList: Hall[] = [
     slug: "jezdecke-haly",
     name: "Jezdecké haly",
     heading: "Jezdecké haly a kryté jízdárny",
+    metaDescription: "Jezdecké haly a kryté jízdárny na míru. V Lojovicích jsme postavili jízdárnu 21,2 × 65 m, montáž trvala 2 týdny. Podívejte se na fotky a napište nám, jak velkou plochu potřebujete.",
     short: "Kryté jízdárny a tréninkové areály.",
     group: "sport-jezdectvi",
     tagline: "Krytá jízdárna pro trénink bez ohledu na počasí.",

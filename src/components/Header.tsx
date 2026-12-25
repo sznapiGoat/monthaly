@@ -15,7 +15,7 @@ function LangSwitch({ lang, pathname, light }: { lang: Lang; pathname: string; l
     <div className="flex items-center gap-1 text-[14px] font-semibold" aria-label={pick(lang)("Jazyk", "Jazyk")} role="group">
       {(["cs", "sk"] as const).map((l) =>
         l === lang ? (
-          <span key={l} aria-current="true" className={`rounded px-1.5 py-1 underline decoration-2 underline-offset-[9px] ${light ? "text-white" : "text-ink"}`}>
+          <span key={l} aria-current="true" className={`rounded px-1.5 py-1 underline decoration-2 max-xl:px-3 max-xl:py-3 underline-offset-[9px] ${light ? "text-white" : "text-ink"}`}>
             {l === "cs" ? "CZ" : "SK"}
           </span>
         ) : (
@@ -25,7 +25,7 @@ function LangSwitch({ lang, pathname, light }: { lang: Lang; pathname: string; l
             hrefLang={l}
             lang={l}
             aria-label={l === "cs" ? "CZ, česky" : "SK, slovensky"}
-            className={`rounded px-1.5 py-1 underline-offset-4 hover:underline ${light ? "text-white/85 hover:text-white" : "text-dim hover:text-brand"}`}
+            className={`rounded px-1.5 py-1 underline-offset-4 max-xl:px-3 max-xl:py-3 hover:underline ${light ? "text-white/85 hover:text-white" : "text-dim hover:text-brand"}`}
           >
             {l === "cs" ? "CZ" : "SK"}
           </a>

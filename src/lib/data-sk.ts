@@ -74,6 +74,7 @@ export const skHalls: Record<string, HallText> = {
   "jezdecke-haly": {
     name: "Jazdecké haly",
     heading: "Jazdecké haly a kryté jazdiarne",
+    metaDescription: "Jazdecké haly a kryté jazdiarne na mieru. V Lojoviciach sme postavili jazdiareň 21,2 × 65 m, montáž trvala 2 týždne. Pozrite si fotky a napíšte nám, akú veľkú plochu potrebujete.",
     short: "Kryté jazdiarne a tréningové areály.",
     tagline: "Krytá jazdiareň na tréning bez ohľadu na počasie.",
     lead: "Krytá jazdiareň vytvára priestor na pravidelný tréning. Návrh prispôsobíme rozmerom jazdeckej plochy, prístupu do areálu a požiadavkám na svetlo a vetranie.",

@@ -8,7 +8,7 @@ import { toSummary, VYKRES_SLUG } from "@/components/sekce/types";
 import { VykresSheet } from "@/components/sekce/Vykres";
 import { getContent } from "@/lib/content";
 import { alternates, days, localize, pick, type Lang } from "@/lib/i18n";
-import { btn, container, link } from "@/lib/ui";
+import { btn, container, link, tap } from "@/lib/ui";
 
 export const howWeWorkMeta = (lang: Lang): Metadata => {
   const t = pick(lang);
@@ -161,7 +161,7 @@ export function HowWeWork({ lang }: { lang: Lang }) {
                 "Cena, termíny aj príprava pozemku majú súvislosti. Prejdeme ich s vami vopred.",
               )}
             </p>
-            <Link href={l("/cena-montovane-haly")} className={`${link} mt-5 inline-block`}>
+            <Link href={l("/cena-montovane-haly")} className={`${link} ${tap} mt-5 inline-block`}>
               {t("Co ovlivňuje cenu haly", "Čo ovplyvňuje cenu haly")}
             </Link>
           </div>

@@ -6,7 +6,7 @@ import { MapaRealizaci } from "@/components/sekce/MapaRealizaci";
 import { toSummary } from "@/components/sekce/types";
 import { getContent } from "@/lib/content";
 import { alternates, localize, pick, type Lang } from "@/lib/i18n";
-import { btn, container } from "@/lib/ui";
+import { btn, container, tap } from "@/lib/ui";
 
 export const contactMeta = (lang: Lang): Metadata => ({
   title: "Kontakt",
@@ -41,7 +41,7 @@ export function Contact({ lang }: { lang: Lang }) {
               <a href={`tel:${sales.phone}`} className="mt-6 block text-[30px] font-semibold tabular-nums text-ink hover:text-brand sm:text-[34px]">
                 {sales.phoneLabel}
               </a>
-              <a href={`mailto:${company.email}`} className="mt-1 block text-[18px] text-dim hover:text-brand">
+              <a href={`mailto:${company.email}`} className="block py-2 text-[18px] text-dim hover:text-brand">
                 {company.email}
               </a>
             </div>
@@ -64,7 +64,7 @@ export function Contact({ lang }: { lang: Lang }) {
                     </th>
                     <td className="hidden py-4 pr-4 text-dim sm:table-cell">{c.role}</td>
                     <td className="py-4 text-right">
-                      <a href={`tel:${c.phone}`} className="tabular-nums text-ink hover:text-brand">
+                      <a href={`tel:${c.phone}`} className={`${tap} inline-block tabular-nums text-ink hover:text-brand`}>
                         {c.phoneLabel}
                       </a>
                       <span className="block text-[13px] text-dim sm:hidden">{c.role}</span>

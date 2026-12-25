@@ -9,7 +9,7 @@ import { Gallery } from "@/components/Gallery";
 import { getContent } from "@/lib/content";
 import { realizations } from "@/lib/data";
 import { alternates, areaText, days, localize, pick, type Lang } from "@/lib/i18n";
-import { container, link } from "@/lib/ui";
+import { container, link, tap } from "@/lib/ui";
 
 export const realizationParams = () => realizations.map((r) => ({ slug: r.slug }));
 
@@ -78,7 +78,7 @@ export function Realization({ lang, slug }: { lang: Lang; slug: string }) {
             {hall && (
               <p className="mt-6 text-[15px] text-dim">
                 {t("Typ haly", "Typ haly")}:{" "}
-                <Link href={l(`/haly/${hall.slug}`)} className={link}>
+                <Link href={l(`/haly/${hall.slug}`)} className={`${link} ${tap}`}>
                   {hall.name}
                 </Link>
               </p>
@@ -126,7 +126,7 @@ export function Realization({ lang, slug }: { lang: Lang; slug: string }) {
 
       <nav aria-label={t("Další realizace", "Ďalšia realizácia")} className="border-y border-line">
         <div className={`${container} flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between`}>
-          <Link href={l("/realizace")} className={link}>
+          <Link href={l("/realizace")} className={`${link} ${tap} self-start`}>
             {t("Zpět na všechny realizace", "Späť na všetky realizácie")}
           </Link>
           <NextLink href={l(`/realizace/${next.slug}`)} label={t("Další realizace", "Ďalšia realizácia")} title={next.place} className="sm:text-right" />
